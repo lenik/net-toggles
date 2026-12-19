@@ -59,7 +59,9 @@ msgstr "輸出版本資訊並結束\n"
 msgid ""
 "In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
 "  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
-msgstr "TUI：↑↓/jk 移動，g/G 首/末，Space/Enter 切換，\n  m 改 metric，/ CIDR↔點分遮罩，[/] 移動前綴，r 重新整理，q 結束。\n"
+msgstr ""
+"TUI：↑↓/jk 移動，g/G 首/末，Space/Enter 切換，\n"
+"  m 改 metric，/ CIDR↔點分遮罩，[/] 移動前綴，r 重新整理，q 結束。\n"
 
 #: src/routetoggle.py:66
 #, python-brace-format
@@ -72,10 +74,8 @@ msgid "Copyright (C) {year} {author}\n"
 msgstr "著作權 (C) {year} {author}\n"
 
 #: src/routetoggle.py:72
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"授權條款 AGPL-3.0-or-later：<https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "授權條款 AGPL-3.0-or-later：<https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/routetoggle.py:73
 msgid "This is free software: you are free to change and redistribute it.\n"
@@ -86,9 +86,7 @@ msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "本專案反對 AI 剝削與 AI 霸權。\n"
 
 #: src/routetoggle.py:77
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "本專案拒絕無腦 MIT 式授權與政治天真的 BSD 式授權。\n"
 
 #: src/routetoggle.py:81
@@ -132,8 +130,7 @@ msgid "(no routes)"
 msgstr "（無路由）"
 
 #: src/routetoggle.py:281
-msgid ""
-"↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
+msgid "↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
 msgstr "↑↓/jk  g/G  Space 切換  m metric  / cidr  [] 前綴  r 重新整理  q 結束"
 
 #: src/routetoggle.py:318

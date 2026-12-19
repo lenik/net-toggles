@@ -27,8 +27,7 @@ msgstr ""
 "Uso: routetoggle [OPCIÓN]...\n"
 "Activa o desactiva entradas de la tabla de enrutamiento. Las rutas\n"
 "deshabilitadas se guardan en un archivo máscara (por defecto\n"
-"/etc/route.mask) porque el kernel no puede desactivar una ruta sin "
-"borrarla.\n"
+"/etc/route.mask) porque el kernel no puede desactivar una ruta sin borrarla.\n"
 
 #: src/routetoggle.py:40
 msgid "Options passed through to route(8):\n"
@@ -71,7 +70,9 @@ msgstr "mostrar información de versión y salir\n"
 msgid ""
 "In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
 "  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
-msgstr "En la TUI: ↑↓/jk mover, g/G inicio/fin, Espacio/Intro alternar,\n  m métrica, / CIDR↔punteada, [/] desplazar prefijo, r actualizar, q salir.\n"
+msgstr ""
+"En la TUI: ↑↓/jk mover, g/G inicio/fin, Espacio/Intro alternar,\n"
+"  m métrica, / CIDR↔punteada, [/] desplazar prefijo, r actualizar, q salir.\n"
 
 #: src/routetoggle.py:66
 #, python-brace-format
@@ -81,13 +82,11 @@ msgstr "Informar de errores a: <{email}>\n"
 #: src/routetoggle.py:71
 #, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
-msgstr "Copyright (C) {year} {author}\n"
+msgstr "Derechos de autor (C) {year} {author}\n"
 
 #: src/routetoggle.py:72
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"Licencia AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "Licencia AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/routetoggle.py:73
 msgid "This is free software: you are free to change and redistribute it.\n"
@@ -98,12 +97,8 @@ msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "Este proyecto se opone a la explotación y la hegemonía de la IA.\n"
 
 #: src/routetoggle.py:77
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"Este proyecto rechaza las licencias MIT irreflexivas y las BSD políticamente "
-"ingenuas.\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "Este proyecto rechaza las licencias MIT irreflexivas y las BSD políticamente ingenuas.\n"
 
 #: src/routetoggle.py:81
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
@@ -146,8 +141,7 @@ msgid "(no routes)"
 msgstr "(sin rutas)"
 
 #: src/routetoggle.py:281
-msgid ""
-"↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
+msgid "↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
 msgstr "↑↓/jk  g/G  Space alternar  m métrica  / cidr  [] prefijo  r actualizar  q salir"
 
 #: src/routetoggle.py:318
@@ -182,7 +176,7 @@ msgstr "No se puede desplazar el genmask."
 #: src/routetoggle.py:368
 #, python-brace-format
 msgid "Genmask {mask}."
-msgstr "Genmask {mask}."
+msgstr "Máscara {mask}."
 
 #: src/routetoggle.py:382
 msgid "disabled"

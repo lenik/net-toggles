@@ -60,7 +60,9 @@ msgstr "バージョン情報を表示して終了\n"
 msgid ""
 "In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
 "  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
-msgstr "TUI: ↑↓/jk 移動、g/G 先頭/末尾、Space/Enter 切替、\n  m メトリック、/ CIDR↔ドット、[/] プレフィックス移動、r 再読込、q 終了。\n"
+msgstr ""
+"TUI: ↑↓/jk 移動、g/G 先頭/末尾、Space/Enter 切替、\n"
+"  m メトリック、/ CIDR↔ドット、[/] プレフィックス移動、r 再読込、q 終了。\n"
 
 #: src/routetoggle.py:66
 #, python-brace-format
@@ -73,10 +75,8 @@ msgid "Copyright (C) {year} {author}\n"
 msgstr "著作権 (C) {year} {author}\n"
 
 #: src/routetoggle.py:72
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"ライセンス AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "ライセンス AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/routetoggle.py:73
 msgid "This is free software: you are free to change and redistribute it.\n"
@@ -87,12 +87,8 @@ msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "本プロジェクトは AI による搾取と AI 覇権に反対します。\n"
 
 #: src/routetoggle.py:77
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"本プロジェクトは無思慮な MIT 系ライセンスと政治的にナイーブな BSD 系ライセン"
-"スを拒否します。\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "本プロジェクトは無思慮な MIT 系ライセンスと政治的にナイーブな BSD 系ライセンスを拒否します。\n"
 
 #: src/routetoggle.py:81
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
@@ -135,8 +131,7 @@ msgid "(no routes)"
 msgstr "(経路なし)"
 
 #: src/routetoggle.py:281
-msgid ""
-"↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
+msgid "↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
 msgstr "↑↓/jk  g/G  Space 切替  m メトリック  / cidr  [] プレフィックス  r 再読込  q 終了"
 
 #: src/routetoggle.py:318
@@ -189,5 +184,4 @@ msgstr "経路 {dest} を{action}にしました。"
 #: src/routetoggle.py:411
 #, python-brace-format
 msgid "{prog}: a terminal is required for the TUI (stdin/stdout must be a tty)"
-msgstr ""
-"{prog}: TUI には端末が必要です（stdin/stdout は tty である必要があります）"
+msgstr "{prog}: TUI には端末が必要です（stdin/stdout は tty である必要があります）"

@@ -1,0 +1,107 @@
+= routetoggle(1)
+Lenik <net-toggles@bodz.net>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: Commandes utilisateur
+:mansource: net-toggles
+:man-linkstyle: blue R <>
+:nofooter:
+
+== Nom
+
+routetoggle - activer ou désactiver des entrées de la table de routage (TUI ncurses)
+
+== Synopsis
+
+*routetoggle* [_OPTION_]...
+
+== Description
+
+*routetoggle* affiche la table de routage IP du noyau dans une interface ncurses et permet d’activer ou de désactiver chaque entrée.
+
+La table de routage Linux ne pouvant pas désactiver une route sans la supprimer, *routetoggle* enregistre les routes désactivées dans un fichier masque (par défaut */etc/route.mask*) et les restaure avec *route add* lors de leur réactivation.
+
+Les options *-n*, *-e*, *-F* et *-C* sont transmises à *route*(8).
+
+== Options
+
+*-n, --numeric*::
+  Afficher les adresses numériques (transmis à *route*).
+
+*-e, --extend*::
+  Affichage style netstat (*route -e*) ; répéter pour *-ee*.
+
+*-F, --fib*::
+  Opérer sur la table FIB (par défaut).
+
+*-C, --cache*::
+  Opérer sur le cache de routage.
+
+*-m, --mask-file* _FICHIER_::
+  Chemin du fichier masque contenant les routes désactivées. Par défaut : */etc/route.mask*.
+
+*-v, --verbose*::
+  Afficher les options *route* et le chemin du masque sur stderr.
+
+*-h, --help*::
+  Afficher l’aide et quitter.
+
+*--version*::
+  Afficher la version et la licence puis quitter.
+
+== Touches
+
+Inspirées de *less*(1) / *top*(1) :
+
+*↑* / *↓* ou *k* / *j*::
+  Déplacer la sélection.
+
+*g* / *G*::
+  Aller au début / à la fin.
+
+*b* / *f* ou *PgUp* / *PgDn*::
+  Page précédente / suivante.
+
+*Space* ou *Enter*::
+  Basculer la route sélectionnée (supprimer + masquer, ou ajouter + démasquer). La ligne conserve sa position.
+
+*m*::
+  Modifier la métrique de la route sélectionnée.
+
+*/*::
+  Basculer l’affichage du masque entre pointé (*255.255.255.0*) et CIDR (*/24*).
+
+*[* / *]*::
+  Décaler le préfixe d’un bit (*/24* → */23* ou */25*).
+
+*r*::
+  Recharger la table et le fichier masque.
+
+*q* ou *Esc*::
+  Quitter.
+
+== Fichiers
+
+*/etc/route.mask*::
+  Fichier masque par défaut (champs séparés par tabulation : Destination, Gateway, Genmask, Flags, Metric, Iface ; *#* pour les commentaires).
+
+== Code de retour
+
+*0*::
+  Succès.
+
+*1*::
+  Erreur.
+
+== Voir aussi
+
+*route*(8), *netstat*(8), *ip-route*(8)
+
+== Auteur
+
+Écrit par {project-author} <{project-email}>.
+
+== Droits d’auteur
+
+Droits d’auteur (C) {project-year}.
+Licence AGPL-3.0-or-later. AUCUNE GARANTIE. Voir LICENSE pour le texte complet.

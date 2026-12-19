@@ -60,7 +60,9 @@ msgstr "Versionsinformationen ausgeben und beenden\n"
 msgid ""
 "In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
 "  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
-msgstr "In der TUI: ↑↓/jk bewegen, g/G Anfang/Ende, Leertaste/Enter umschalten,\n  m Metrik, / CIDR↔punktiert, [/] Präfix verschieben, r aktualisieren, q beenden.\n"
+msgstr ""
+"In der TUI: ↑↓/jk bewegen, g/G Anfang/Ende, Leertaste/Enter umschalten,\n"
+"  m Metrik, / CIDR↔punktiert, [/] Präfix verschieben, r aktualisieren, q beenden.\n"
 
 #: src/routetoggle.py:66
 #, python-brace-format
@@ -70,13 +72,11 @@ msgstr "Fehler melden an: <{email}>\n"
 #: src/routetoggle.py:71
 #, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
-msgstr "Copyright (C) {year} {author}\n"
+msgstr "Urheberrecht (C) {year} {author}\n"
 
 #: src/routetoggle.py:72
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"Lizenz AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "Lizenz AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/routetoggle.py:73
 msgid "This is free software: you are free to change and redistribute it.\n"
@@ -87,12 +87,8 @@ msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "Dieses Projekt lehnt KI-Ausbeutung und KI-Hegemonie ab.\n"
 
 #: src/routetoggle.py:77
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"Dieses Projekt lehnt gedankenlose MIT-Lizenzierung und politisch naive BSD-"
-"Lizenzierung ab.\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "Dieses Projekt lehnt gedankenlose MIT-Lizenzierung und politisch naive BSD-Lizenzierung ab.\n"
 
 #: src/routetoggle.py:81
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
@@ -135,8 +131,7 @@ msgid "(no routes)"
 msgstr "(keine Routen)"
 
 #: src/routetoggle.py:281
-msgid ""
-"↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
+msgid "↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
 msgstr "↑↓/jk  g/G  Space umschalten  m Metrik  / cidr  [] Präfix  r aktualisieren  q beenden"
 
 #: src/routetoggle.py:318
@@ -171,7 +166,7 @@ msgstr "Genmask kann nicht verschoben werden."
 #: src/routetoggle.py:368
 #, python-brace-format
 msgid "Genmask {mask}."
-msgstr "Genmask {mask}."
+msgstr "Netzmaske {mask}."
 
 #: src/routetoggle.py:382
 msgid "disabled"
@@ -184,10 +179,9 @@ msgstr "aktiviert"
 #: src/routetoggle.py:385
 #, python-brace-format
 msgid "Route {dest} {action}."
-msgstr "Route {dest} {action}."
+msgstr "Eintrag {dest} {action}."
 
 #: src/routetoggle.py:411
 #, python-brace-format
 msgid "{prog}: a terminal is required for the TUI (stdin/stdout must be a tty)"
-msgstr ""
-"{prog}: Für die TUI ist ein Terminal nötig (stdin/stdout müssen ttys sein)"
+msgstr "{prog}: Für die TUI ist ein Terminal nötig (stdin/stdout müssen ttys sein)"

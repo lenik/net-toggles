@@ -70,7 +70,9 @@ msgstr "mostrar informação de versão e sair\n"
 msgid ""
 "In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
 "  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
-msgstr "Na TUI: ↑↓/jk mover, g/G início/fim, Espaço/Enter alternar,\n  m métrica, / CIDR↔pontilhada, [/] deslocar prefixo, r atualizar, q sair.\n"
+msgstr ""
+"Na TUI: ↑↓/jk mover, g/G início/fim, Espaço/Enter alternar,\n"
+"  m métrica, / CIDR↔pontilhada, [/] deslocar prefixo, r atualizar, q sair.\n"
 
 #: src/routetoggle.py:66
 #, python-brace-format
@@ -80,13 +82,11 @@ msgstr "Reportar erros para: <{email}>\n"
 #: src/routetoggle.py:71
 #, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
-msgstr "Copyright (C) {year} {author}\n"
+msgstr "Direitos de autor (C) {year} {author}\n"
 
 #: src/routetoggle.py:72
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"Licença AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "Licença AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/routetoggle.py:73
 msgid "This is free software: you are free to change and redistribute it.\n"
@@ -97,12 +97,8 @@ msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "Este projeto opõe-se à exploração e à hegemonia da IA.\n"
 
 #: src/routetoggle.py:77
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"Este projeto rejeita licenciamento MIT irrefletido e BSD politicamente "
-"ingénuo.\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "Este projeto rejeita licenciamento MIT irrefletido e BSD politicamente ingénuo.\n"
 
 #: src/routetoggle.py:81
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
@@ -145,8 +141,7 @@ msgid "(no routes)"
 msgstr "(sem rotas)"
 
 #: src/routetoggle.py:281
-msgid ""
-"↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
+msgid "↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
 msgstr "↑↓/jk  g/G  Espaço alternar  m métrica  / cidr  [] prefixo  r atualizar  q sair"
 
 #: src/routetoggle.py:318
@@ -181,7 +176,7 @@ msgstr "Não é possível deslocar o genmask."
 #: src/routetoggle.py:368
 #, python-brace-format
 msgid "Genmask {mask}."
-msgstr "Genmask {mask}."
+msgstr "Máscara {mask}."
 
 #: src/routetoggle.py:382
 msgid "disabled"

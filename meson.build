@@ -37,26 +37,22 @@ pkgdocdir = datadir / 'doc' / meson.project_name()
 
 subdir('po')
 
-routetoggle_exe = custom_target(
-    'routetoggle',
-    input: 'src/routetoggle.py',
+routetoggle_conf = configuration_data()
+routetoggle_conf.set('VERSION', meson.project_version())
+
+routetoggle_exe = configure_file(
+    input: 'src/routetoggle.py.in',
     output: 'routetoggle',
-    command: [
-        py,
-        '-c',
-        'import os, shutil, sys; shutil.copyfile(sys.argv[1], sys.argv[2]); os.chmod(sys.argv[2], 0o755)',
-        '@INPUT@',
-        '@OUTPUT@',
-    ],
-    build_by_default: true,
+    configuration: routetoggle_conf,
     install: true,
     install_dir: bindir,
+    install_mode: 'rwxr-xr-x',
 )
 
-commons_mod = custom_target(
-    'commons',
-    input: 'src/commons.py',
-    output: 'commons.py',
+route_core_mod = custom_target(
+    'route_core',
+    input: 'src/route_core.py',
+    output: 'route_core.py',
     command: ['cp', '@INPUT@', '@OUTPUT@'],
     build_by_default: true,
     install: true,
@@ -97,6 +93,27 @@ custom_target(
     install_dir: mandir / 'man1',
 )
 
+foreach lang : ['ar', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'zh_CN']
+    custom_target(
+        'routetoggle-man-' + lang,
+        input: 'man' / lang / 'routetoggle.adoc',
+        output: 'routetoggle-' + lang + '.1',
+        command: [
+            asciidoctor,
+            '-b', 'manpage',
+            '-a', 'project-version=' + meson.project_version(),
+            '-a', 'project-year=@0@'.format(project_year),
+            '-a', 'project-author=' + project_author,
+            '-a', 'project-email=' + project_email,
+            '-o', '@OUTPUT@',
+            '@INPUT@',
+        ],
+        build_by_default: true,
+        install: true,
+        install_dir: mandir / lang / 'man1',
+    )
+endforeach
+
 test(
     'python-unit',
     py,
@@ -132,17 +149,9 @@ run_target(
     'install-symlinks',
     command: [
         'bash',
-        '-euc', '''
-            prefix="@0@"
-            bindir="@1@"
-            datadir="@2@"
-            mandir="@3@"
-            mkdir -p "$bindir" "$datadir/bash-completion/completions" "$mandir/man1"
-            sudo ln -sfn "@BUILD_ROOT@/routetoggle" "$bindir/routetoggle"
-            sudo ln -sfn "@BUILD_ROOT@/routetoggle.1" "$mandir/man1/routetoggle.1"
-            sudo ln -sfn "@SOURCE_ROOT@/routetoggle.bash" "$datadir/bash-completion/completions/routetoggle"
-            printf "Symlinks installed under %s\n" "$prefix"
-        '''.format(get_option('prefix'), bindir, datadir, mandir),
+        meson.project_source_root() / 'scripts' / 'install-symlinks.sh',
+        meson.project_source_root(),
+        meson.project_build_root(),
     ],
 )
 
@@ -150,20 +159,8 @@ run_target(
     'uninstall-symlinks',
     command: [
         'bash',
-        '-euc', '''
-            prefix="@0@"
-            bindir="@1@"
-            datadir="@2@"
-            mandir="@3@"
-            for p in "$bindir/routetoggle" "$mandir/man1/routetoggle.1" "$datadir/bash-completion/completions/routetoggle"
-            do
-                if [ -L "$p" ]; then
-                    sudo rm -f "$p"
-                    printf "Removed %s\n" "$p"
-                else
-                    printf "Skipped (not a symlink): %s\n" "$p"
-                fi
-            done
-        '''.format(get_option('prefix'), bindir, datadir, mandir),
+        meson.project_source_root() / 'scripts' / 'uninstall-symlinks.sh',
+        meson.project_source_root(),
+        meson.project_build_root(),
     ],
 )

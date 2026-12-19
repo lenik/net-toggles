@@ -17,8 +17,7 @@ msgstr ""
 "Usage : routetoggle [OPTION]...\n"
 "Active ou désactive des entrées de la table de routage. Les routes\n"
 "désactivées sont stockées dans un fichier masque (par défaut\n"
-"/etc/route.mask) car le noyau ne peut pas désactiver une route sans la "
-"supprimer.\n"
+"/etc/route.mask) car le noyau ne peut pas désactiver une route sans la supprimer.\n"
 
 #: src/routetoggle.py:40
 msgid "Options passed through to route(8):\n"
@@ -61,7 +60,9 @@ msgstr "afficher les informations de version et quitter\n"
 msgid ""
 "In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
 "  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
-msgstr "Dans le TUI : ↑↓/jk déplacer, g/G début/fin, Espace/Entrée basculer,\n  m métrique, / CIDR↔pointé, [/] décaler le préfixe, r actualiser, q quitter.\n"
+msgstr ""
+"Dans le TUI : ↑↓/jk déplacer, g/G début/fin, Espace/Entrée basculer,\n"
+"  m métrique, / CIDR↔pointé, [/] décaler le préfixe, r actualiser, q quitter.\n"
 
 #: src/routetoggle.py:66
 #, python-brace-format
@@ -71,30 +72,23 @@ msgstr "Signaler les bogues à : <{email}>\n"
 #: src/routetoggle.py:71
 #, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
-msgstr "Copyright (C) {year} {author}\n"
+msgstr "Droits d’auteur (C) {year} {author}\n"
 
 #: src/routetoggle.py:72
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"Licence AGPL-3.0-or-later : <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "Licence AGPL-3.0-or-later : <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/routetoggle.py:73
 msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr ""
-"Ceci est un logiciel libre : vous pouvez le modifier et le redistribuer.\n"
+msgstr "Ceci est un logiciel libre : vous pouvez le modifier et le redistribuer.\n"
 
 #: src/routetoggle.py:74
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "Ce projet s’oppose à l’exploitation et à l’hégémonie de l’IA.\n"
 
 #: src/routetoggle.py:77
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"Ce projet rejette les licences MIT sans réflexion et les licences BSD "
-"politiquement naïves.\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "Ce projet rejette les licences MIT sans réflexion et les licences BSD politiquement naïves.\n"
 
 #: src/routetoggle.py:81
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
@@ -137,8 +131,7 @@ msgid "(no routes)"
 msgstr "(aucune route)"
 
 #: src/routetoggle.py:281
-msgid ""
-"↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
+msgid "↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
 msgstr "↑↓/jk  g/G  Espace basculer  m métrique  / cidr  [] préfixe  r actualiser  q quitter"
 
 #: src/routetoggle.py:318
@@ -173,7 +166,7 @@ msgstr "Impossible de décaler le genmask."
 #: src/routetoggle.py:368
 #, python-brace-format
 msgid "Genmask {mask}."
-msgstr "Genmask {mask}."
+msgstr "Masque {mask}."
 
 #: src/routetoggle.py:382
 msgid "disabled"
@@ -186,11 +179,9 @@ msgstr "activée"
 #: src/routetoggle.py:385
 #, python-brace-format
 msgid "Route {dest} {action}."
-msgstr "Route {dest} {action}."
+msgstr "Entrée {dest} {action}."
 
 #: src/routetoggle.py:411
 #, python-brace-format
 msgid "{prog}: a terminal is required for the TUI (stdin/stdout must be a tty)"
-msgstr ""
-"{prog} : un terminal est requis pour le TUI (stdin/stdout doivent être des "
-"tty)"
+msgstr "{prog} : un terminal est requis pour le TUI (stdin/stdout doivent être des tty)"

@@ -70,7 +70,9 @@ msgstr "visa versionsinformation och avsluta\n"
 msgid ""
 "In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
 "  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
-msgstr "I TUI: ↑↓/jk flytta, g/G början/slut, Blanksteg/Enter växla,\n  m metrik, / CIDR↔prickad, [/] förskjut prefix, r uppdatera, q avsluta.\n"
+msgstr ""
+"I TUI: ↑↓/jk flytta, g/G början/slut, Blanksteg/Enter växla,\n"
+"  m metrik, / CIDR↔prickad, [/] förskjut prefix, r uppdatera, q avsluta.\n"
 
 #: src/routetoggle.py:66
 #, python-brace-format
@@ -80,13 +82,11 @@ msgstr "Rapportera fel till: <{email}>\n"
 #: src/routetoggle.py:71
 #, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
-msgstr "Copyright (C) {year} {author}\n"
+msgstr "Upphovsrätt (C) {year} {author}\n"
 
 #: src/routetoggle.py:72
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"Licens AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "Licens AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/routetoggle.py:73
 msgid "This is free software: you are free to change and redistribute it.\n"
@@ -97,12 +97,8 @@ msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "Detta projekt motsätter sig AI-exploatering och AI-hegemoni.\n"
 
 #: src/routetoggle.py:77
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"Detta projekt avvisar tanklös MIT-licensiering och politiskt naiv BSD-"
-"licensiering.\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "Detta projekt avvisar tanklös MIT-licensiering och politiskt naiv BSD-licensiering.\n"
 
 #: src/routetoggle.py:81
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
@@ -138,15 +134,14 @@ msgstr "routetoggle — växla routingposter"
 #: src/routetoggle.py:238
 #, python-brace-format
 msgid "mask: {path}"
-msgstr "mask: {path}"
+msgstr "maskfil: {path}"
 
 #: src/routetoggle.py:259
 msgid "(no routes)"
 msgstr "(inga rutter)"
 
 #: src/routetoggle.py:281
-msgid ""
-"↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
+msgid "↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
 msgstr "↑↓/jk  g/G  Blanksteg växla  m metrik  / cidr  [] prefix  r uppdatera  q avsluta"
 
 #: src/routetoggle.py:318
@@ -181,7 +176,7 @@ msgstr "Kan inte förskjuta genmask."
 #: src/routetoggle.py:368
 #, python-brace-format
 msgid "Genmask {mask}."
-msgstr "Genmask {mask}."
+msgstr "Nätmask {mask}."
 
 #: src/routetoggle.py:382
 msgid "disabled"

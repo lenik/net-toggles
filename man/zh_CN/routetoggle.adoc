@@ -1,0 +1,121 @@
+= routetoggle(1)
+Lenik <net-toggles@bodz.net>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: 用户命令
+:mansource: net-toggles
+:man-linkstyle: blue R <>
+:nofooter:
+
+== 名称
+
+routetoggle - 启用或禁用路由表条目（ncurses TUI）
+
+== 概要
+
+*routetoggle* [_选项_]...
+
+== 描述
+
+*routetoggle* 在 ncurses 文本界面中显示内核 IP 路由表，并允许逐条启用或禁用路由。
+
+Linux 路由表无法就地禁用某条路由，只能将其删除。*routetoggle* 会将被禁用的条目暂存到掩码文件（默认 */etc/route.mask*），重新启用时再通过 *route add* 恢复。
+
+显示选项 *-n*、*-e*、*-F* 和 *-C* 会直接传给 *route*(8)。
+
+== 选项
+
+*-n, --numeric*::
+  显示数字地址（传给 *route*）。
+  即使未指定，*routetoggle* 也会默认加上 *-n* 以保持列宽稳定。
+
+*-e, --extend*::
+  使用 netstat 风格显示（*route -e*）。
+  传两次（或使用 *-ee*）可启用完整的 *-ee* 格式。
+
+*-F, --fib*::
+  操作 FIB 路由表（传给 *route*；默认）。
+
+*-C, --cache*::
+  操作路由缓存（传给 *route*）。
+
+*-m, --mask-file* _FILE_::
+  保存已禁用路由的掩码文件路径。
+  默认：*/etc/route.mask*。
+
+*-v, --verbose*::
+  将传给 *route* 的选项和掩码文件路径输出到标准错误。
+
+*-h, --help*::
+  显示用法摘要并退出。
+
+*--version*::
+  显示版本和许可证信息并退出。
+
+== 按键
+
+按键尽量贴近 *less*(1) / *top*(1) 习惯。
+
+*↑* / *↓* 或 *k* / *j*::
+  移动选中行。
+
+*g* / *G*::
+  跳到首行 / 末行。
+
+*b* / *f* 或 *PgUp* / *PgDn*::
+  向上 / 向下翻页。
+
+*Space* 或 *Enter*::
+  切换选中路由（删除并写入掩码，或添加并移出掩码）。
+  禁用或启用后尽量保持原位置。
+
+*m*::
+  编辑选中路由的 metric。
+
+*/*::
+  在点分格式（*255.255.255.0*）与 CIDR（*/24*）之间切换子网掩码显示。
+
+*[* / *]*::
+  将掩码前缀长度左移/右移一位（*/24* → */23* 或 */25*）。
+
+*r*::
+  重新加载路由表与掩码文件。
+
+*q* 或 *Esc*::
+  退出。
+
+== 文件
+
+*/etc/route.mask*::
+  默认掩码文件。每行为制表符分隔的字段：
+  Destination、Gateway、Genmask、Flags、Metric、Iface。
+  以 *#* 开头的行为注释。
+
+== 退出状态
+
+*0*::
+  成功。
+
+*1*::
+  发生错误（无效选项、*route* 执行失败或 TUI 错误）。
+
+== 注意
+
+修改路由表通常需要 root 权限。
+写入 */etc/route.mask* 也需要相应权限；非 root 测试时请用 *--mask-file* 指定可写路径。
+
+== 参见
+
+*route*(8), *netstat*(8), *ip-route*(8)
+
+== 作者
+
+由 {project-author} <{project-email}> 编写。
+
+== 版权
+
+Copyright (C) {project-year}.
+采用 AGPL-3.0-or-later 许可。
+这是自由软件：你可以依据 GNU Affero 通用公共许可证条款自由修改并重新分发。
+在法律允许范围内，不提供任何担保。
+完整许可文本及补充条款见源码中的 LICENSE 文件（本项目反对 AI 剥削与 AI 霸权，拒绝无脑 MIT 式与政治天真的 BSD 式许可证）。

@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from commons import (
+from route_core import (
     RouteEntry,
     RouteViewItem,
     apply_route_update,
@@ -132,7 +132,7 @@ class ToggleTests(unittest.TestCase):
         entry = parse_route_table(SAMPLE_ROUTE_N)[0]
         with tempfile.TemporaryDirectory() as td:
             path = Path(td) / "route.mask"
-            with mock.patch("commons.run_route_mod") as mod:
+            with mock.patch("route_core.run_route_mod") as mod:
                 disable_route(entry, path, ["-n"])
                 mod.assert_called_once_with("del", entry, ["-n"])
             loaded = load_mask_file(path)
@@ -144,7 +144,7 @@ class ToggleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             path = Path(td) / "route.mask"
             with mock.patch(
-                "commons.run_route_mod", side_effect=OSError("permission denied")
+                "route_core.run_route_mod", side_effect=OSError("permission denied")
             ):
                 with self.assertRaises(OSError):
                     disable_route(entry, path, [])
@@ -155,7 +155,7 @@ class ToggleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             path = Path(td) / "route.mask"
             save_mask_file(path, [entry])
-            with mock.patch("commons.run_route_mod") as mod:
+            with mock.patch("route_core.run_route_mod") as mod:
                 enable_route(entry, path, [])
                 mod.assert_called_once_with("add", entry, [])
             self.assertEqual(load_mask_file(path), [])
@@ -190,11 +190,30 @@ class GenmaskTests(unittest.TestCase):
             self.assertEqual(loaded[0].metric, "9")
 
 
+def _load_routetoggle():
+    try:
+        import routetoggle  # type: ignore[import-not-found]
+        return routetoggle
+    except ModuleNotFoundError:
+        import importlib.machinery
+        import importlib.util
+
+        src = Path(__file__).resolve().parent.parent / "src" / "routetoggle.py.in"
+        loader = importlib.machinery.SourceFileLoader("routetoggle", str(src))
+        spec = importlib.util.spec_from_loader("routetoggle", loader)
+        assert spec is not None
+        mod = importlib.util.module_from_spec(spec)
+        import sys
+        sys.modules["routetoggle"] = mod
+        loader.exec_module(mod)
+        return mod
+
+
 class CliParseTests(unittest.TestCase):
     def test_parse_options(self) -> None:
-        from routetoggle import parse_args
+        rt = _load_routetoggle()
 
-        opt = parse_args(["-n", "-e", "--extend", "-F", "-m", "/tmp/x.mask"])
+        opt = rt.parse_args(["-n", "-e", "--extend", "-F", "-m", "/tmp/x.mask"])
         assert not isinstance(opt, int)
         self.assertIn("-n", opt.route_opts)
         self.assertIn("-ee", opt.route_opts)
@@ -205,11 +224,11 @@ class CliParseTests(unittest.TestCase):
         import io
         from unittest import mock
 
-        import routetoggle
+        rt = _load_routetoggle()
 
         buf = io.StringIO()
-        with mock.patch.object(routetoggle.sys, "stdout", buf):
-            self.assertEqual(routetoggle.parse_args(["--help"]), 0)
+        with mock.patch.object(rt.sys, "stdout", buf):
+            self.assertEqual(rt.parse_args(["--help"]), 0)
         self.assertIn("Usage: routetoggle", buf.getvalue())
 
 

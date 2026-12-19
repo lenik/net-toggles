@@ -1,0 +1,107 @@
+= routetoggle(1)
+Lenik <net-toggles@bodz.net>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: Benutzerbefehle
+:mansource: net-toggles
+:man-linkstyle: blue R <>
+:nofooter:
+
+== Name
+
+routetoggle - Routingtabellen-Einträge aktivieren oder deaktivieren (ncurses-TUI)
+
+== Übersicht
+
+*routetoggle* [_OPTION_]...
+
+== Beschreibung
+
+*routetoggle* zeigt die Kernel-IP-Routingtabelle in einer ncurses-Oberfläche an und schaltet einzelne Einträge ein oder aus.
+
+Da die Linux-Routingtabelle eine Route nicht direkt deaktivieren kann, speichert *routetoggle* deaktivierte Einträge in einer Maskendatei (Standard */etc/route.mask*) und stellt sie beim Aktivieren mit *route add* wieder her.
+
+Die Anzeigeoptionen *-n*, *-e*, *-F* und *-C* werden an *route*(8) weitergereicht.
+
+== Optionen
+
+*-n, --numeric*::
+  Numerische Adressen anzeigen (an *route* durchgereicht).
+
+*-e, --extend*::
+  Anzeige im netstat-Stil (*route -e*); doppelt für *-ee*.
+
+*-F, --fib*::
+  Auf der FIB-Routingtabelle arbeiten (Standard).
+
+*-C, --cache*::
+  Auf dem Routing-Cache arbeiten.
+
+*-m, --mask-file* _DATEI_::
+  Pfad zur Maskendatei für deaktivierte Routen. Standard: */etc/route.mask*.
+
+*-v, --verbose*::
+  Gewählte *route*-Optionen und Maskenpfad auf stderr ausgeben.
+
+*-h, --help*::
+  Hilfe anzeigen und beenden.
+
+*--version*::
+  Versions- und Lizenzinformationen anzeigen und beenden.
+
+== Tasten
+
+Angelehnt an *less*(1) / *top*(1):
+
+*↑* / *↓* oder *k* / *j*::
+  Auswahl bewegen.
+
+*g* / *G*::
+  Zum ersten / letzten Eintrag springen.
+
+*b* / *f* oder *PgUp* / *PgDn*::
+  Seitenweise blättern.
+
+*Space* oder *Enter*::
+  Ausgewählte Route umschalten (löschen + maskieren, bzw. hinzufügen + demaskieren). Die Zeile bleibt an ihrer Position.
+
+*m*::
+  Metrik der ausgewählten Route bearbeiten.
+
+*/*::
+  Netzmasken-Anzeige zwischen punktiert (*255.255.255.0*) und CIDR (*/24*) umschalten.
+
+*[* / *]*::
+  Präfixlänge um 1 Bit nach links/rechts verschieben (*/24* → */23* oder */25*).
+
+*r*::
+  Tabelle und Maskendatei neu laden.
+
+*q* oder *Esc*::
+  Beenden.
+
+== Dateien
+
+*/etc/route.mask*::
+  Standard-Maskendatei (tabulatorgetrennt: Destination, Gateway, Genmask, Flags, Metric, Iface; *#* leitet Kommentare ein).
+
+== Rückgabewert
+
+*0*::
+  Erfolg.
+
+*1*::
+  Fehler.
+
+== Siehe auch
+
+*route*(8), *netstat*(8), *ip-route*(8)
+
+== Autor
+
+Geschrieben von {project-author} <{project-email}>.
+
+== Urheberrecht
+
+Urheberrecht (C) {project-year}.
+Lizenz AGPL-3.0-or-later. Es besteht KEINE GEWÄHRLEISTUNG. Vollständiger Text siehe LICENSE.

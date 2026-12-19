@@ -20,11 +20,26 @@ ARCH=${4:?arch}
 OUTDIR=${5:-"dist/el-${EL}-${ARCH}"}
 
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+# Directory name may be a monorepo leaf (zfr/); prefer Debian Source / RPM spec.
 NAME=$(basename "$ROOT")
+if [ -f "$ROOT/debian/control" ]; then
+  src=$(sed -n 's/^Source:[[:space:]]*//p' "$ROOT/debian/control" | head -n1 | tr -d '[:space:]')
+  [ -n "$src" ] && NAME=$src
+fi
 VERSION=$(head -n1 "$ROOT/VERSION" 2>/dev/null | tr -d '[:space:]' | sed 's/^v//')
 VERSION=${VERSION:-0.0.0}
 RPM_VERSION=${VERSION//-/_}
 SPEC="$ROOT/packaging/rpm/${NAME}.spec"
+if [ ! -f "$SPEC" ]; then
+  # Fall back to the sole *.spec under packaging/rpm/
+  shopt -s nullglob
+  specs=("$ROOT"/packaging/rpm/*.spec)
+  shopt -u nullglob
+  if [ "${#specs[@]}" -eq 1 ]; then
+    SPEC=${specs[0]}
+    NAME=$(basename "$SPEC" .spec)
+  fi
+fi
 
 if [ ! -f "$SPEC" ]; then
   echo "build-rpm: missing $SPEC" >&2
@@ -32,7 +47,14 @@ if [ ! -f "$SPEC" ]; then
 fi
 
 STAGE=$(mktemp -d)
-trap 'rm -rf "$STAGE"' EXIT
+_cleanup_stage() {
+  # rpmbuild runs as root inside Docker; host rm cannot delete those files.
+  if [ -d "$STAGE" ]; then
+    docker run --rm -v "$STAGE:/work" alpine:3.20 sh -c 'rm -rf /work/*' >/dev/null 2>&1 || true
+    rm -rf "$STAGE" 2>/dev/null || true
+  fi
+}
+trap _cleanup_stage EXIT
 mkdir -p "$OUTDIR"
 OUTDIR=$(cd "$OUTDIR" && pwd)
 
@@ -55,6 +77,26 @@ for p in "$ROOT"/packaging/rpm/*.patch; do
   cp -a "$p" "$STAGE/SOURCES/"
 done
 shopt -u nullglob
+# Python 3.9 alias patch helper (also lives inside the source tarball after overlay).
+if [ -f "$ROOT/scripts/ci/patch-py39-aliases.py" ]; then
+  cp -a "$ROOT/scripts/ci/patch-py39-aliases.py" "$STAGE/SOURCES/"
+fi
+# Cursor agent rules (meson install expects ../.cursor/rules from package root).
+mkdir -p "$STAGE/SOURCES/cursor-rules"
+if [ -d "$ROOT/../.cursor/rules" ]; then
+  cp -a "$ROOT/../.cursor/rules/." "$STAGE/SOURCES/cursor-rules/" || true
+fi
+for rule in version.mdc author.mdc translations.mdc proxy.mdc; do
+  [ -f "$STAGE/SOURCES/cursor-rules/$rule" ] || printf '# stub for CI packaging\n' >"$STAGE/SOURCES/cursor-rules/$rule"
+done
+mkdir -p "$STAGE/SOURCES/cursor-docs"
+for doc in README.md README-zh_CN.md; do
+  if [ -f "$ROOT/../$doc" ]; then
+    cp -a "$ROOT/../$doc" "$STAGE/SOURCES/cursor-docs/$doc"
+  else
+    printf '# stub for CI packaging\n' >"$STAGE/SOURCES/cursor-docs/$doc"
+  fi
+done
 
 {
   printf '%s\n' "%global version ${RPM_VERSION}" "%global srcversion ${VERSION}" ""
@@ -151,10 +193,25 @@ if [[ -f /rpmbuild/debian-build-deps.txt ]]; then
   done < /rpmbuild/debian-build-deps.txt
 fi
 # Always pull common C library -devel packages used by bas-c-like projects.
-RPM_EXTRA+=(glib2-devel libcurl-devel libicu-devel gettext asciidoctor bash)
+RPM_EXTRA+=(glib2-devel libcurl-devel libicu-devel gettext asciidoctor bash po4a)
 # Unique
 mapfile -t RPM_EXTRA < <(printf "%s\n" "${RPM_EXTRA[@]}" | awk "NF && !seen[\$0]++")
 $PM -y install "${RPM_EXTRA[@]}" 2>/dev/null || true
+
+# asciidoctor: not always packaged for every EL arch (e.g. el9 aarch64).
+if ! command -v asciidoctor >/dev/null 2>&1; then
+  $PM -y install ruby rubygems 2>/dev/null || true
+  if command -v gem >/dev/null 2>&1; then
+    gem install --no-document asciidoctor || true
+    gem_bindir=$(ruby -e "print Gem.bindir" 2>/dev/null || true)
+    [ -n "${gem_bindir:-}" ] && [ -d "$gem_bindir" ] && export PATH="$gem_bindir:$PATH"
+    user_bindir=$(ruby -e "print Gem.user_dir" 2>/dev/null || true)
+    [ -n "${user_bindir:-}" ] && [ -d "$user_bindir/bin" ] && export PATH="$user_bindir/bin:$PATH"
+  fi
+fi
+if ! command -v asciidoctor >/dev/null 2>&1; then
+  echo "build-rpm: asciidoctor missing after dnf/gem; meson man pages will fail" >&2
+fi
 
 # Optional prebuilt dependency rpms (never nested-build other projects).
 if ls /rpmbuild/deps/*.rpm >/dev/null 2>&1; then
@@ -162,6 +219,47 @@ if ls /rpmbuild/deps/*.rpm >/dev/null 2>&1; then
 fi
 command -v meson >/dev/null
 command -v ninja >/dev/null || command -v ninja-build >/dev/null
+
+# Python 3.9: PEP604 unions used as *runtime* type aliases (not annotations).
+if ls /rpmbuild/SOURCES/${NAME}-*.tar.xz >/dev/null 2>&1; then
+  src_tar=$(ls /rpmbuild/SOURCES/${NAME}-*.tar.xz | head -n1)
+  fixdir=$(mktemp -d)
+  tar -C "$fixdir" -xJf "$src_tar"
+  tree=$(find "$fixdir" -mindepth 1 -maxdepth 1 -type d | head -n1)
+  if [ -n "$tree" ]; then
+    if [ -f /rpmbuild/SOURCES/patch-py39-aliases.py ]; then
+      python3 /rpmbuild/SOURCES/patch-py39-aliases.py "$tree" || true
+    elif [ -f "$tree/scripts/ci/patch-py39-aliases.py" ]; then
+      python3 "$tree/scripts/ci/patch-py39-aliases.py" "$tree" || true
+    fi
+    tar -C "$fixdir" -cJf "$src_tar" "$(basename "$tree")"
+  fi
+  rm -rf "$fixdir"
+fi
+
+# meson install expects ../.cursor/rules next to the extracted source tree.
+mkdir -p /rpmbuild/BUILD/.cursor/rules
+if ls /rpmbuild/SOURCES/cursor-rules/* >/dev/null 2>&1; then
+  cp -a /rpmbuild/SOURCES/cursor-rules/. /rpmbuild/BUILD/.cursor/rules/
+fi
+# ../README*.md relative to extracted source
+if ls /rpmbuild/SOURCES/cursor-docs/* >/dev/null 2>&1; then
+  cp -a /rpmbuild/SOURCES/cursor-docs/. /rpmbuild/BUILD/
+fi
+
+# EL8: system python is 3.6; distro meson is 0.58. Install meson with
+# python3.9 and export PYTHONPATH so rpmbuild %build can import mesonbuild.
+# NOTE: inside bash -lc single quotes — no apostrophes in this block.
+if [[ "${EL}" == "8" ]]; then
+  $PM -y install python39 python39-pip python39-setuptools 2>/dev/null || true
+  python3.9 -m pip install --no-cache-dir "meson>=0.61,<1.5"
+  export PYTHONPATH="$(python3.9 -c "import pathlib, mesonbuild; print(pathlib.Path(mesonbuild.__file__).resolve().parent.parent)")"
+  if [ -x /usr/local/bin/meson ]; then
+    ln -sfn /usr/local/bin/meson /usr/bin/meson
+  fi
+  echo "PYTHONPATH=$PYTHONPATH"
+  /usr/bin/meson --version
+fi
 
 rpmbuild --define "_topdir /rpmbuild" -bb /rpmbuild/SPECS/${NAME}.spec || \
   rpmbuild --define "_topdir /rpmbuild" --nodeps -bb /rpmbuild/SPECS/${NAME}.spec

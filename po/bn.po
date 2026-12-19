@@ -69,7 +69,9 @@ msgstr "সংস্করণ তথ্য দেখিয়ে প্রস্
 msgid ""
 "In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
 "  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
-msgstr "TUI-তে: ↑↓/jk সরান, g/G শুরু/শেষ, Space/Enter টগল,\n  m মেট্রিক, / CIDR↔ডটেড, [/] প্রিফিক্স সরান, r রিফ্রেশ, q প্রস্থান।\n"
+msgstr ""
+"TUI-তে: ↑↓/jk সরান, g/G শুরু/শেষ, Space/Enter টগল,\n"
+"  m মেট্রিক, / CIDR↔ডটেড, [/] প্রিফিক্স সরান, r রিফ্রেশ, q প্রস্থান।\n"
 
 #: src/routetoggle.py:66
 #, python-brace-format
@@ -82,10 +84,8 @@ msgid "Copyright (C) {year} {author}\n"
 msgstr "কপিরাইট (C) {year} {author}\n"
 
 #: src/routetoggle.py:72
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"লাইসেন্স AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "লাইসেন্স AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/routetoggle.py:73
 msgid "This is free software: you are free to change and redistribute it.\n"
@@ -96,12 +96,8 @@ msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "এই প্রকল্প AI শোষণ ও AI আধিপত্যের বিরোধী।\n"
 
 #: src/routetoggle.py:77
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"এই প্রকল্প নির্বিচার MIT-শৈলীর ও রাজনৈতিকভাবে সরল BSD-শৈলীর লাইসেন্স প্রত্যাখ্যান "
-"করে।\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "এই প্রকল্প নির্বিচার MIT-শৈলীর ও রাজনৈতিকভাবে সরল BSD-শৈলীর লাইসেন্স প্রত্যাখ্যান করে।\n"
 
 #: src/routetoggle.py:81
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
@@ -144,8 +140,7 @@ msgid "(no routes)"
 msgstr "(কোনো রুট নেই)"
 
 #: src/routetoggle.py:281
-msgid ""
-"↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
+msgid "↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
 msgstr "↑↓/jk  g/G  Space টগল  m মেট্রিক  / cidr  [] প্রিফিক্স  r রিফ্রেশ  q প্রস্থান"
 
 #: src/routetoggle.py:318

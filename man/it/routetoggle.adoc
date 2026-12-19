@@ -1,0 +1,107 @@
+= routetoggle(1)
+Lenik <net-toggles@bodz.net>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: Comandi utente
+:mansource: net-toggles
+:man-linkstyle: blue R <>
+:nofooter:
+
+== Nome
+
+routetoggle - abilita o disabilita voci della tabella di routing (TUI ncurses)
+
+== Sinossi
+
+*routetoggle* [_OPZIONE_]...
+
+== Descrizione
+
+*routetoggle* mostra la tabella di routing IP del kernel in un’interfaccia ncurses e permette di abilitare o disabilitare singole voci.
+
+Poiché la tabella di routing Linux non consente di disabilitare una rotta senza eliminarla, *routetoggle* salva le rotte disabilitate in un file maschera (predefinito */etc/route.mask*) e le ripristina con *route add* alla riattivazione.
+
+Le opzioni *-n*, *-e*, *-F* e *-C* sono inoltrate a *route*(8).
+
+== Opzioni
+
+*-n, --numeric*::
+  Mostra indirizzi numerici (inoltrato a *route*).
+
+*-e, --extend*::
+  Visualizzazione stile netstat (*route -e*); ripetere per *-ee*.
+
+*-F, --fib*::
+  Opera sulla tabella FIB (predefinito).
+
+*-C, --cache*::
+  Opera sulla cache di routing.
+
+*-m, --mask-file* _FILE_::
+  Percorso del file maschera per le rotte disabilitate. Predefinito: */etc/route.mask*.
+
+*-v, --verbose*::
+  Stampa le opzioni *route* e il percorso della maschera su stderr.
+
+*-h, --help*::
+  Mostra l’aiuto ed esce.
+
+*--version*::
+  Mostra versione e licenza ed esce.
+
+== Tasti
+
+In stile *less*(1) / *top*(1):
+
+*↑* / *↓* o *k* / *j*::
+  Sposta la selezione.
+
+*g* / *G*::
+  Vai alla prima / ultima voce.
+
+*b* / *f* o *PgUp* / *PgDn*::
+  Pagina precedente / successiva.
+
+*Space* o *Enter*::
+  Attiva/disattiva la rotta selezionata mantenendo la posizione della riga.
+
+*m*::
+  Modifica la metrica della rotta selezionata.
+
+*/*::
+  Alterna la maschera tra punteggiata (*255.255.255.0*) e CIDR (*/24*).
+
+*[* / *]*::
+  Sposta il prefisso di un bit (*/24* → */23* o */25*).
+
+*r*::
+  Ricarica la tabella e il file maschera.
+
+*q* o *Esc*::
+  Esci.
+
+== File
+
+*/etc/route.mask*::
+  File maschera predefinito (campi separati da tabulazione: Destination, Gateway, Genmask, Flags, Metric, Iface; *#* per i commenti).
+
+== Stato di uscita
+
+*0*::
+  Successo.
+
+*1*::
+  Errore.
+
+== Vedere anche
+
+*route*(8), *netstat*(8), *ip-route*(8)
+
+== Autore
+
+Scritto da {project-author} <{project-email}>.
+
+== Diritti d’autore
+
+Diritti d’autore (C) {project-year}.
+Licenza AGPL-3.0-or-later. NON VI È ALCUNA GARANTIA. Vedere LICENSE per il testo completo.

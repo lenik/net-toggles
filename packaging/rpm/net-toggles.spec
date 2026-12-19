@@ -4,14 +4,17 @@
 %{!?version:%global version 0.0.0}
 %{!?srcversion:%global srcversion %{version}}
 
+%global debug_package %{nil}
+
 Name:           net-toggles
 Version:        %{version}
 Release:        1%{?dist}
-Summary:        Meson-based CLI project template with example app
+Summary:        Toggle utilities for network routing tables
 
 License:        AGPL-3.0-or-later
+BuildArch:      noarch
 URL:            https://github.com/lenik/net-toggles
-Packager:       Lenik <net-toggles@bodz.net>
+Packager:       Lenik (谢继雷) <net-toggles@bodz.net>
 Source0:        %{name}-%{srcversion}.tar.xz
 
 BuildRequires:  meson
@@ -21,11 +24,12 @@ BuildRequires:  gettext
 BuildRequires:  asciidoctor
 
 Requires:       python3
+Requires:       net-tools
 
 %description
-net-toggles is a template repository for small Python command-line utilities.
-It currently ships the routetoggle example application and Debian packaging
-metadata, and includes Python unittest integration.
+net-toggles provides small tools to enable or disable network configuration
+entries. The routetoggle program is an ncurses TUI that toggles kernel
+routing-table entries, storing disabled routes in /etc/route.mask.
 
 %prep
 %setup -q -n %{name}-%{srcversion}
@@ -46,12 +50,12 @@ meson install -C build --destdir=%{buildroot}
 
 %files
 %{_bindir}/routetoggle
-%{_bindir}/common_lib.py
+%{_bindir}/route_core.py
 %{_datadir}/bash-completion/completions/routetoggle
 %{_mandir}/man1/routetoggle.1*
-%{_datadir}/doc/%{name}/
+%{_mandir}/*/man1/routetoggle*.1*
 %{_datadir}/locale/*/LC_MESSAGES/net-toggles.mo
-
+%{_datadir}/doc/net-toggles/
 %changelog
 * Thu Aug 20 2026 Lenik <net-toggles@bodz.net>
 - Align spec with debian/control (Meson, AGPL-3.0-or-later).

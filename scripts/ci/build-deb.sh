@@ -11,6 +11,10 @@ OUTDIR=${5:-"dist/debian-${RELEASE}-${ARCH}"}
 
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 NAME=$(basename "$ROOT")
+if [ -f "$ROOT/debian/control" ]; then
+  src=$(sed -n 's/^Source:[[:space:]]*//p' "$ROOT/debian/control" | head -n1 | tr -d '[:space:]')
+  [ -n "$src" ] && NAME=$src
+fi
 STAGE=$(mktemp -d)
 _cleanup_stage() {
   # Build runs as root inside Docker; clear root-owned files via a container.
@@ -24,7 +28,7 @@ trap _cleanup_stage EXIT
 mkdir -p "$OUTDIR"
 OUTDIR=$(cd "$OUTDIR" && pwd)
 
-mkdir -p "$STAGE/src"
+mkdir -p "$STAGE/zfr"
 # Copy the working tree (not git archive) so packaging CI sees local fixes and
 # so a dangling subprojects symlink does not break extraction.
 tar -C "$ROOT" \
@@ -36,19 +40,36 @@ tar -C "$ROOT" \
   --exclude='./debian/*.debhelper*' \
   --exclude='./dist' \
   --exclude='./ci-deps' \
-  -cf - . | tar -C "$STAGE/src" -xf -
+  -cf - . | tar -C "$STAGE/zfr" -xf -
+# Monorepo agent rules live at ../.cursor/rules relative to the package;
+# stage them so meson install can find them inside the container.
+mkdir -p "$STAGE/.cursor/rules"
+if [ -d "$ROOT/../.cursor/rules" ]; then
+  cp -a "$ROOT/../.cursor/rules/." "$STAGE/.cursor/rules/" || true
+fi
+for rule in version.mdc author.mdc translations.mdc proxy.mdc; do
+  [ -f "$STAGE/.cursor/rules/$rule" ] || printf '# stub for CI packaging\n' >"$STAGE/.cursor/rules/$rule"
+done
+# Monorepo root READMEs installed via meson from ../README*.md
+for doc in README.md README-zh_CN.md; do
+  if [ -f "$ROOT/../$doc" ]; then
+    cp -a "$ROOT/../$doc" "$STAGE/$doc"
+  else
+    printf '# stub for CI packaging\n' >"$STAGE/$doc"
+  fi
+done
 # Materialize subprojects when the checkout uses a symlink outside the tree.
 if [ -L "$ROOT/subprojects" ]; then
   target=$(readlink -f "$ROOT/subprojects" || true)
   if [ -n "$target" ] && [ -d "$target" ]; then
-    rm -rf "$STAGE/src/subprojects"
-    mkdir -p "$STAGE/src/subprojects"
+    rm -rf "$STAGE/zfr/subprojects"
+    mkdir -p "$STAGE/zfr/subprojects"
     # Copy only shallow, non-git contents needed for Meson subprojects.
     tar -C "$target" \
       --exclude='./.git' \
       --exclude='./boost' \
       --exclude='./zash' \
-      -cf - . | tar -C "$STAGE/src/subprojects" -xf - || true
+      -cf - . | tar -C "$STAGE/zfr/subprojects" -xf - || true
   fi
 fi
 
@@ -70,7 +91,7 @@ HTTPS_PROXY_D=$(_proxy_for_docker "${https_proxy:-${HTTPS_PROXY:-}}")
 
 docker run --rm --platform "$PLATFORM" \
   -v "$STAGE:/work" \
-  -w "/work/src" \
+  -w "/work/zfr" \
   --add-host=host.docker.internal:host-gateway \
   -e DEBIAN_FRONTEND=noninteractive \
   -e "http_proxy=${HTTP_PROXY_D}" \
@@ -83,9 +104,12 @@ docker run --rm --platform "$PLATFORM" \
   -e "REPODEB_COMPONENT=${REPODEB_COMPONENT:-main}" \
   -e "BUILD_SUITE=${RELEASE}" \
   -e "BUILD_ARCH=${ARCH}" \
+  -e "DEB_BUILD_OPTIONS=nocheck" \
   "$IMAGE" \
   bash -lc '
 set -euo pipefail
+# CI packaging: skip dh_auto_test (needs private python3-mesondoc / full tree).
+export DEB_BUILD_OPTIONS="${DEB_BUILD_OPTIONS:+$DEB_BUILD_OPTIONS }nocheck"
 suite=${BUILD_SUITE:-}
 # EOL / stale suite apt sources (official mirrors drop or desync Release/pool).
 case "$suite" in
@@ -99,20 +123,55 @@ case "$suite" in
       > /etc/apt/apt.conf.d/99archive
     ;;
   bullseye)
-    # Image often still lists bullseye/updates with superseded pool filenames.
+    # Live debian-security indexes pool files that 404 on every public
+    # mirror; pin a consistent snapshot. Image may be newer → allow downgrades.
+    snap=20260809T212255Z
     printf "%s\n" \
-      "deb http://deb.debian.org/debian bullseye main contrib non-free" \
-      "deb http://deb.debian.org/debian-security bullseye-security main contrib non-free" \
-      "deb http://deb.debian.org/debian bullseye-updates main contrib non-free" \
+      "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/${snap}/ bullseye main contrib non-free" \
+      "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/${snap}/ bullseye-security main contrib non-free" \
+      "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/${snap}/ bullseye-updates main contrib non-free" \
       > /etc/apt/sources.list
     rm -f /etc/apt/sources.list.d/*
     apt-get clean
     rm -rf /var/lib/apt/lists/*
+    printf "%s\n" \
+      "Acquire::Retries \"5\";" \
+      "Acquire::http::Timeout \"60\";" \
+      "Acquire::Check-Valid-Until \"false\";" \
+      "Acquire::Languages \"none\";" \
+      > /etc/apt/apt.conf.d/99ci-retry
     ;;
 esac
-apt-get update -qq
-apt-get install -y -qq --no-install-recommends --fix-missing \
-  build-essential debhelper devscripts dpkg-dev fakeroot equivs ca-certificates
+# loong64 graduated out of debian-ports into official Debian; old images still
+# point at ports (which no longer list loong64).
+arch_now=$(dpkg --print-architecture 2>/dev/null || true)
+if [ "${BUILD_ARCH:-}" = "loong64" ] || [ "$arch_now" = "loong64" ] || \
+   [ "$arch_now" = "loongarch64" ]; then
+  printf "%s\n" \
+    "deb http://deb.debian.org/debian sid main contrib non-free non-free-firmware" \
+    > /etc/apt/sources.list
+  rm -f /etc/apt/sources.list.d/*
+  apt-get clean
+  rm -rf /var/lib/apt/lists/*
+fi
+# Retry apt update+bootstrap; CDN edges sometimes serve stale Indexes → 404.
+_apt_extra=()
+[ "${BUILD_SUITE:-}" = "bullseye" ] && _apt_extra+=(--allow-downgrades)
+_apt_ok=0
+for _try in 1 2 3 4 5; do
+  apt-get clean
+  rm -rf /var/lib/apt/lists/*
+  if apt-get update -qq || apt-get update; then
+    if apt-get install -y -qq --no-install-recommends --fix-missing \
+      "${_apt_extra[@]}" \
+      build-essential debhelper devscripts dpkg-dev fakeroot equivs ca-certificates python3; then
+      _apt_ok=1
+      break
+    fi
+  fi
+  sleep $((_try * 3))
+done
+[ "$_apt_ok" = 1 ]
 # Prefer private apt (repodeb_aptly) for peer Build-Depends — never nested-build.
 # Suite comes from the CI matrix release (trixie/bookworm/…), not changelog
 # "stable".
@@ -129,11 +188,47 @@ if ls /work/deps/*.deb >/dev/null 2>&1; then
   apt-get -y -f install --no-install-recommends --fix-missing || true
 fi
 # Peer -dev packages often Requires: glib/curl/zlib via .pc but omit -dev Depends.
-apt-get install -y -qq --no-install-recommends --fix-missing \
+_apt_retry_install() {
+  # snapshot.debian.org occasionally returns 503; retry a few times.
+  local n=0
+  while [ "$n" -lt 5 ]; do
+    if apt-get install -y -qq --no-install-recommends --fix-missing \
+      "${_apt_extra[@]}" "$@"; then
+      return 0
+    fi
+    n=$((n + 1))
+    sleep $((n * 5))
+    apt-get update -qq || apt-get update || true
+  done
+  return 1
+}
+_apt_retry_install \
   libglib2.0-dev libcurl4-openssl-dev zlib1g-dev libicu-dev bash-builtins \
   pkg-config 2>/dev/null || true
+# Drop Build-Depends that apt cannot resolve on this suite (e.g. private
+# python3-mesondoc when REPODEB_URL is unset). Build still needs meson tools.
 if [ -f debian/control ]; then
-  mk-build-deps -i -r -t "apt-get -y -qq --no-install-recommends --fix-missing"
+  if [ -f /work/zfr/scripts/ci/filter-build-depends.py ]; then
+    python3 /work/zfr/scripts/ci/filter-build-depends.py debian/control
+  fi
+  mk-build-deps -i -r -t "apt-get -y --no-install-recommends --fix-missing ${_apt_extra[*]}" \
+    || _apt_retry_install \
+         meson ninja-build python3 asciidoctor gettext debhelper \
+    || true
+fi
+# Bullseye apt meson (0.56) is below project requirement (>=0.61); use pip.
+if [ "${BUILD_SUITE:-}" = "bullseye" ]; then
+  apt-get install -y -qq --no-install-recommends --fix-missing \
+    "${_apt_extra[@]}" python3-pip python3-setuptools ninja-build 2>/dev/null || true
+  pip3 install --no-cache-dir "meson>=0.61,<1.5" || \
+    python3 -m pip install --no-cache-dir "meson>=0.61,<1.5"
+  export PATH="/usr/local/bin:$PATH"
+  hash -r 2>/dev/null || true
+  meson --version
+  # Python 3.9: rewrite runtime PEP604 unions (same helper as RPM EL8/EL9).
+  if [ -f /work/zfr/scripts/ci/patch-py39-aliases.py ]; then
+    python3 /work/zfr/scripts/ci/patch-py39-aliases.py /work/zfr || true
+  fi
 fi
 # Debian ships bash.pc; many projects expect the bash-builtins module name.
 if ! pkg-config --exists bash-builtins 2>/dev/null; then
@@ -146,10 +241,13 @@ fi
 # Foreign / ISA-variant arches (e.g. amd64v3 on an amd64 image).
 native=$(dpkg --print-architecture 2>/dev/null || true)
 target=${BUILD_ARCH:-$native}
-if [ -n "$target" ] && [ "$target" != "$native" ]; then
-  dpkg --add-architecture "$target" 2>/dev/null || true
+# amd64v3 is an ISA profile, not a dpkg arch — build amd64 and rename later.
+dpkg_arch=$target
+[ "$target" = "amd64v3" ] && dpkg_arch=amd64
+if [ -n "$dpkg_arch" ] && [ "$dpkg_arch" != "$native" ]; then
+  dpkg --add-architecture "$dpkg_arch" 2>/dev/null || true
   apt-get update -qq || true
-  dpkg-buildpackage -us -uc -b -a"$target"
+  dpkg-buildpackage -us -uc -b -a"$dpkg_arch"
 else
   dpkg-buildpackage -us -uc -b
 fi
@@ -168,6 +266,10 @@ copied=0
 for f in "$STAGE"/*.{deb,changes,buildinfo,ddeb}; do
   [ -f "$f" ] || continue
   base=$(basename "$f")
+  # ISA profile cell: rewrite dpkg arch in the filename (amd64 → amd64v3).
+  if [ "$ARCH" = "amd64v3" ]; then
+    base=${base/_amd64./_amd64v3.}
+  fi
   # name_ver_arch.ext → name_ver_release_arch.ext (release selects the cell)
   if [[ "$base" =~ ^(.+)_([^_]+)_([^_]+)\.(deb|changes|buildinfo|ddeb)$ ]]; then
     dest="${BASH_REMATCH[1]}_${BASH_REMATCH[2]}_${RELEASE}_${BASH_REMATCH[3]}.${BASH_REMATCH[4]}"

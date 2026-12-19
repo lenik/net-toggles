@@ -10,7 +10,7 @@ import sys
 from dataclasses import dataclass, field
 from typing import Sequence, TextIO
 
-from commons import (
+from route_core import (
     DEFAULT_MASK_FILE,
     RouteViewItem,
     apply_route_update,
@@ -67,7 +67,7 @@ def usage(out: TextIO) -> None:
 
 
 def version(out: TextIO) -> None:
-    out.write("routetoggle 0.1.0\n")
+    out.write("routetoggle @VERSION@\n")
     out.write(_("Copyright (C) {year} {author}\n").format(year=2026, author="Lenik"))
     out.write(_("License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"))
     out.write(_("This is free software: you are free to change and redistribute it.\n"))

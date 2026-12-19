@@ -69,7 +69,9 @@ msgstr "ورژن کی معلومات دکھائیں اور خارج ہوں\n"
 msgid ""
 "In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
 "  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
-msgstr "TUI میں: ↑↓/jk منتقل، g/G شروع/آخر، Space/Enter ٹوگل،\n  m میٹرک، / CIDR↔نقطہ دار، [/] سابقہ ہٹائیں، r تازہ، q خروج۔\n"
+msgstr ""
+"TUI میں: ↑↓/jk منتقل، g/G شروع/آخر، Space/Enter ٹوگل،\n"
+"  m میٹرک، / CIDR↔نقطہ دار، [/] سابقہ ہٹائیں، r تازہ، q خروج۔\n"
 
 #: src/routetoggle.py:66
 #, python-brace-format
@@ -82,10 +84,8 @@ msgid "Copyright (C) {year} {author}\n"
 msgstr "کاپی رائٹ (C) {year} {author}\n"
 
 #: src/routetoggle.py:72
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"لائسنس AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "لائسنس AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/routetoggle.py:73
 msgid "This is free software: you are free to change and redistribute it.\n"
@@ -96,12 +96,8 @@ msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "โครงการนี้คัดค้านการแสวงหาประโยชน์และอำนาจนำของ AI\n"
 
 #: src/routetoggle.py:77
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"یہ منصوبہ بے سوچے MIT طرز اور سیاسی طور پر سادہ لوح BSD طرز لائسنسنگ مسترد "
-"کرتا ہے۔\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "یہ منصوبہ بے سوچے MIT طرز اور سیاسی طور پر سادہ لوح BSD طرز لائسنسنگ مسترد کرتا ہے۔\n"
 
 #: src/routetoggle.py:81
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
@@ -144,8 +140,7 @@ msgid "(no routes)"
 msgstr "(کوئی راستہ نہیں)"
 
 #: src/routetoggle.py:281
-msgid ""
-"↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
+msgid "↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
 msgstr "↑↓/jk  g/G  Space ٹوگل  m میٹرک  / cidr  [] سابقہ  r تازہ  q خروج"
 
 #: src/routetoggle.py:318
