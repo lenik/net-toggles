@@ -25,6 +25,7 @@ BuildRequires:  asciidoctor
 
 Requires:       python3
 Requires:       net-tools
+Requires:       iproute
 
 %description
 net-toggles provides small tools to enable or disable network configuration
@@ -50,11 +51,16 @@ meson install -C build --destdir=%{buildroot}
 
 %files
 %{_bindir}/routetoggle
+%{_bindir}/iftoggle
+%{_bindir}/hoststoggle
 %{_bindir}/route_core.py
+%{_bindir}/route_ops.py
+%{_bindir}/route_tui.py
 %{_datadir}/bash-completion/completions/routetoggle
 %{_mandir}/man1/routetoggle.1*
 %{_mandir}/*/man1/routetoggle*.1*
 %{_datadir}/locale/*/LC_MESSAGES/net-toggles.mo
+%{_datadir}/net-toggles/
 %{_datadir}/doc/net-toggles/
 %changelog
 * Thu Aug 20 2026 Lenik <net-toggles@bodz.net>

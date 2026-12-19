@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: net-toggles 3b1f339-dirty\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-11 12:32+0800\n"
+"POT-Creation-Date: 2026-12-19 19:11+0800\n"
 "PO-Revision-Date: 2026-04-24 22:31+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,181 +16,310 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/routetoggle.py:33
+#: src/routetoggle.py.in:42
 msgid ""
-"Usage: routetoggle [OPTION]...\n"
+"Usage: routetoggle [OPTION]... [COMMAND [ARG]...]\n"
 "Toggle routing-table entries on or off. Disabled routes are stored in a\n"
 "mask file (default /etc/route.mask) because the kernel table cannot\n"
 "disable a route without deleting it.\n"
 msgstr ""
-"వాడుక: routetoggle [ఎంపిక]...\n"
+"వాడుక: routetoggle [ఎంపిక]... [ఆదేశం [ఆర్గ్]...]\n"
 "రూటింగ్ పట్టిక ఎంట్రీలను ఆన్/ఆఫ్ చేయండి. నిలిపివేసిన మార్గాలు\n"
 "మాస్క్ ఫైలులో నిల్వవుతాయి (డిఫాల్ట్ /etc/route.mask), ఎందుకంటే\n"
 "కెర్నల్ పట్టిక తొలగించకుండా మార్గాన్ని నిలిపివేయలేదు.\n"
 
-#: src/routetoggle.py:40
+#: src/routetoggle.py.in:49
 msgid "Options passed through to route(8):\n"
 msgstr "route(8)కు పంపే ఎంపికలు:\n"
 
-#: src/routetoggle.py:42
+#: src/routetoggle.py.in:51
 msgid "show numerical addresses\n"
 msgstr "సంఖ్యా చిరునామాలను చూపు\n"
 
-#: src/routetoggle.py:44
+#: src/routetoggle.py.in:53
 msgid "use netstat-style display (-e); repeat for -ee\n"
 msgstr "netstat శైలి ప్రదర్శన (-e); -ee కోసం మళ్లీ\n"
 
-#: src/routetoggle.py:46
+#: src/routetoggle.py.in:55
 msgid "operate on the FIB routing table (default)\n"
 msgstr "FIB రూటింగ్ పట్టికపై పని చేయి (డిఫాల్ట్)\n"
 
-#: src/routetoggle.py:48
+#: src/routetoggle.py.in:57
 msgid "operate on the routing cache\n"
 msgstr "రూటింగ్ కాష్‌పై పని చేయి\n"
 
-#: src/routetoggle.py:51
+#: src/routetoggle.py.in:59
+msgid "select address family (inet or inet6)\n"
+msgstr "చిరునామా కుటుంబాన్ని ఎంచుకోండి (inet లేదా inet6)\n"
+
+#: src/routetoggle.py.in:62
+msgid "backend: auto, route, or ip (default: auto)\n"
+msgstr "బ్యాకెండ్: auto, route, లేదా ip (డిఫాల్ట్: auto)\n"
+
+#: src/routetoggle.py.in:64
+msgid "routing table name or id (uses ip backend)\n"
+msgstr "రూటింగ్ పట్టిక పేరు లేదా ఐడి (ip బ్యాకెండ్ ఉపయోగిస్తుంది)\n"
+
+#: src/routetoggle.py.in:66
 #, python-brace-format
 msgid "file for disabled routes (default: {path})\n"
 msgstr "నిలిపివేసిన మార్గాల ఫైలు (డిఫాల్ట్: {path})\n"
 
-#: src/routetoggle.py:53
+#: src/routetoggle.py.in:68
 msgid "repeat for more verbose logging\n"
 msgstr "మరింత వివరమైన లాగ్ కోసం మళ్లీ\n"
 
-#: src/routetoggle.py:55
+#: src/routetoggle.py.in:70
 msgid "display this help and exit\n"
 msgstr "ఈ సహాయాన్ని చూపి నిష్క్రమించు\n"
 
-#: src/routetoggle.py:57
+#: src/routetoggle.py.in:72
 msgid "output version information and exit\n"
 msgstr "సంస్కరణ సమాచారం చూపి నిష్క్రమించు\n"
 
-#: src/routetoggle.py:61
+#: src/routetoggle.py.in:74
+msgid "Commands (non-interactive CLI mode; default opens TUI):\n"
+msgstr "ఆదేశాలు (నాన్-ఇంటరాక్టివ్ CLI; డిఫాల్ట్ TUI తెరుస్తుంది):\n"
+
+#: src/routetoggle.py.in:76
+msgid "print active and masked routes\n"
+msgstr "యాక్టివ్ మరియు మాస్క్ చేసిన మార్గాలను చూపు\n"
+
+#: src/routetoggle.py.in:78
+msgid "disable matching active route(s) into mask file\n"
+msgstr "సరిపోలిన యాక్టివ్ మార్గాలను మాస్క్ ఫైలులో నిలిపివేయి\n"
+
+#: src/routetoggle.py.in:80
+msgid "re-enable matching masked route(s)\n"
+msgstr "సరిపోలిన మాస్క్ మార్గాలను తిరిగి ఆన్ చేయి\n"
+
+#: src/routetoggle.py.in:82
+msgid "delete active routes listed in mask file\n"
+msgstr "మాస్క్ ఫైలులో ఉన్న యాక్టివ్ మార్గాలను తొలగించు\n"
+
+#: src/routetoggle.py.in:86
 msgid ""
 "In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
-"  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
+"  m metric, / CIDR↔dotted, [/] prefix, s filter, o/O sort,\n"
+"  a add, e edit gw/dev, d delete, r refresh, q quit.\n"
 msgstr ""
 "TUIలో: ↑↓/jk కదుపు, g/G మొదలు/చివర, Space/Enter టాగుల్,\n"
-"  m మెట్రిక్, / CIDR↔డాటెడ్, [/] ప్రిఫిక్స్ జరుపు, r రిఫ్రెష్, q నిష్క్రమణ.\n"
+"  m మెట్రిక్, / CIDR↔డాటెడ్, [/] ప్రిఫిక్స్, s ఫిల్టర్, o/O క్రమం,\n"
+"  a చేర్చు, e సవరణ, d తొలగించు, r రిఫ్రెష్, q నిష్క్రమణ.\n"
 
-#: src/routetoggle.py:66
+#: src/routetoggle.py.in:92
 #, python-brace-format
 msgid "Report bugs to: <{email}>\n"
 msgstr "బగ్‌లను నివేదించండి: <{email}>\n"
 
-#: src/routetoggle.py:71
+#: src/routetoggle.py.in:97
 #, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
 msgstr "కాపీరైట్ (C) {year} {author}\n"
 
-#: src/routetoggle.py:72
+#: src/routetoggle.py.in:98
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "లైసెన్స్ AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/routetoggle.py:73
+#: src/routetoggle.py.in:99
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "ఇది స్వేచ్ఛా సాఫ్ట్‌వేర్: మీరు మార్చి పునఃపంపిణీ చేయవచ్చు.\n"
 
-#: src/routetoggle.py:74
+#: src/routetoggle.py.in:100
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "ఈ ప్రాజెక్టు AI దోపిడీకి, AI ఆధిపత్యానికి వ్యతిరేకం.\n"
 
-#: src/routetoggle.py:77
+#: src/routetoggle.py.in:103
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "ఈ ప్రాజెక్టు నిర్విచార MIT-శైలి లైసెన్సింగ్‌ను, రాజకీయంగా అమాయక BSD-శైలిని తిరస్కరిస్తుంది.\n"
 
-#: src/routetoggle.py:81
+#: src/routetoggle.py.in:107
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "చట్టం అనుమతించిన మేరకు ఎలాంటి వారంటీ లేదు.\n"
 
-#: src/routetoggle.py:130
+#: src/routetoggle.py.in:171 src/routetoggle.py.in:182
+#: src/routetoggle.py.in:201 src/routetoggle.py.in:212
 #, python-brace-format
 msgid "routetoggle: option requires an argument: {opt}"
 msgstr "routetoggle: ఎంపికకు ఆర్గ్యుమెంట్ కావాలి: {opt}"
 
-#: src/routetoggle.py:139
+#: src/routetoggle.py.in:175
+msgid "routetoggle: unsupported family: {fam}"
+msgstr "routetoggle: మద్దతు లేని కుటుంబం: {fam}"
+
+#: src/routetoggle.py.in:186 src/routetoggle.py.in:194
+msgid "routetoggle: invalid backend: {b}"
+msgstr "routetoggle: చెల్లని బ్యాకెండ్: {b}"
+
+#: src/routetoggle.py.in:224
 #, python-brace-format
 msgid "routetoggle: unrecognized option: {opt}"
 msgstr "routetoggle: గుర్తించని ఎంపిక: {opt}"
 
-#: src/routetoggle.py:140
+#: src/routetoggle.py.in:225
 msgid "Try 'routetoggle --help' for more information."
 msgstr "మరిన్ని వివరాలకు 'routetoggle --help' ప్రయత్నించండి."
 
-#: src/routetoggle.py:173
-msgid "Metric: "
-msgstr "మెట్రిక్: "
+#: src/routetoggle.py.in:261
+#, python-brace-format
+msgid "Applied mask file: disabled {n} route(s).\n"
+msgstr "మాస్క్ ఫైల్ వర్తింపబడింది: {n} మార్గం(లు) నిలిపివేయబడ్డాయి.\n"
 
-#: src/routetoggle.py:223
+#: src/routetoggle.py.in:265
+msgid "routetoggle: {cmd} requires a target\n"
+msgstr "routetoggle: {cmd}కు లక్ష్యం కావాలి\n"
+
+#: src/routetoggle.py.in:281
+msgid "routetoggle: no matching route for '{target}'\n"
+msgstr "routetoggle: '{target}'కు సరిపోయే మార్గం లేదు\n"
+
+#: src/routetoggle.py.in:293
+msgid "Updated {n} route(s).\n"
+msgstr "{n} మార్గం(లు) నవీకరించబడ్డాయి.\n"
+
+#: src/routetoggle.py.in:296
+msgid "routetoggle: unknown command: {cmd}\n"
+msgstr "routetoggle: తెలియని ఆదేశం: {cmd}\n"
+
+#: src/routetoggle.py.in:380
 #, python-brace-format
 msgid "Loaded {n} route(s)."
 msgstr "{n} మార్గం(లు) లోడయ్యాయి."
 
-#: src/routetoggle.py:237
-msgid "routetoggle — toggle routing entries"
-msgstr "routetoggle — రూటింగ్ ఎంట్రీలను టాగుల్ చేయి"
+#: src/routetoggle.py.in:401
+#, python-brace-format
+msgid "routetoggle ({fam}) — sort:{sort}"
+msgstr "routetoggle ({fam}) — క్రమం:{sort}"
 
-#: src/routetoggle.py:238
+#: src/routetoggle.py.in:404
 #, python-brace-format
 msgid "mask: {path}"
 msgstr "మాస్క్: {path}"
 
-#: src/routetoggle.py:259
+#: src/routetoggle.py.in:425
 msgid "(no routes)"
 msgstr "(మార్గాలు లేవు)"
 
-#: src/routetoggle.py:281
-msgid "↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
-msgstr "↑↓/jk  g/G  Space టాగుల్  m మెట్రిక్  / cidr  [] ప్రిఫిక్స్  r రిఫ్రెష్  q నిష్క్రమణ"
+#: src/routetoggle.py.in:447
+msgid "↑↓/jk Space toggle  m metric  / cidr  [] pfx  s filter  o/O sort  a add  e edit  d del  r ref  q quit"
+msgstr "↑↓/jk Space టాగుల్  m మెట్రిక్  / cidr  [] pfx  s ఫిల్టర్  o/O క్రమం  a చేర్చు  e సవరణ  d తొలగించు  r రిఫ్రెష్  q నిష్క్రమణ"
 
-#: src/routetoggle.py:318
+#: src/routetoggle.py.in:484
 msgid "Refreshed."
 msgstr "రిఫ్రెష్ అయింది."
 
-#: src/routetoggle.py:323
+#: src/routetoggle.py.in:489
 msgid "Genmask display: CIDR (/24)."
 msgstr "జెన్‌మాస్క్ ప్రదర్శన: CIDR (/24)."
 
-#: src/routetoggle.py:325
+#: src/routetoggle.py.in:491
 msgid "Genmask display: dotted (255.255.255.0)."
 msgstr "జెన్‌మాస్క్ ప్రదర్శన: డాటెడ్ (255.255.255.0)."
 
-#: src/routetoggle.py:335
+#: src/routetoggle.py.in:496
+msgid "Filter: "
+msgstr "ఫిల్టర్: "
+
+#: src/routetoggle.py.in:501
+#, python-brace-format
+msgid "Filter: {q}"
+msgstr "ఫిల్టర్: {q}"
+
+#: src/routetoggle.py.in:503
+msgid "Filter cleared."
+msgstr "ఫిల్టర్ తొలగించబడింది."
+
+#: src/routetoggle.py.in:509
+#, python-brace-format
+msgid "Sort by {key}."
+msgstr "{key} ప్రకారం క్రమం."
+
+#: src/routetoggle.py.in:514
+msgid "Sort order reversed."
+msgstr "క్రమం తిప్పబడింది."
+
+#: src/routetoggle.py.in:519
+msgid "Add route (dest[/pfx] [gw G] [metric M] [dev I]): "
+msgstr "మార్గం చేర్చు (dest[/pfx] [gw G] [metric M] [dev I]): "
+
+#: src/routetoggle.py.in:522
+msgid "Add route cancelled."
+msgstr "మార్గం చేర్చడం రద్దు."
+
+#: src/routetoggle.py.in:530
+#, python-brace-format
+msgid "Added route {dest}."
+msgstr "మార్గం {dest} చేర్చబడింది."
+
+#: src/routetoggle.py.in:540
+msgid "Gateway Iface: "
+msgstr "గేట్‌వే ఇంటర్‌ఫేస్: "
+
+#: src/routetoggle.py.in:542 src/routetoggle.py.in:547
+msgid "Edit cancelled."
+msgstr "సవరణ రద్దు."
+
+#: src/routetoggle.py.in:562
+#, python-brace-format
+msgid "Updated route {dest}."
+msgstr "మార్గం {dest} నవీకరించబడింది."
+
+#: src/routetoggle.py.in:576
+#, python-brace-format
+msgid "Delete active route {dest} without masking? [y/N]: "
+msgstr "మాస్క్ చేయకుండా యాక్టివ్ మార్గం {dest} తొలగించాలా? [y/N]: "
+
+#: src/routetoggle.py.in:581
+msgid "Delete cancelled."
+msgstr "తొలగింపు రద్దు."
+
+#: src/routetoggle.py.in:592
+#, python-brace-format
+msgid "Deleted route {dest}."
+msgstr "మార్గం {dest} తొలగించబడింది."
+
+#: src/routetoggle.py.in:602
+msgid "Metric: "
+msgstr "మెట్రిక్: "
+
+#: src/routetoggle.py.in:605
 msgid "Metric edit cancelled."
 msgstr "మెట్రిక్ సవరణ రద్దు."
 
-#: src/routetoggle.py:339
-msgid "Invalid metric."
-msgstr "చెల్లని మెట్రిక్."
-
-#: src/routetoggle.py:347
+#: src/routetoggle.py.in:618
 #, python-brace-format
 msgid "Metric set to {metric}."
 msgstr "మెట్రిక్ {metric}కు సెట్ అయింది."
 
-#: src/routetoggle.py:360
+#: src/routetoggle.py.in:630
 msgid "Cannot shift genmask."
 msgstr "జెన్‌మాస్క్‌ను జరపలేము."
 
-#: src/routetoggle.py:368
+#: src/routetoggle.py.in:644
 #, python-brace-format
 msgid "Genmask {mask}."
 msgstr "జెన్‌మాస్క్ {mask}."
 
-#: src/routetoggle.py:382
+#: src/routetoggle.py.in:665
 msgid "disabled"
 msgstr "నిలిపివేయబడింది"
 
-#: src/routetoggle.py:382
+#: src/routetoggle.py.in:665
 msgid "enabled"
 msgstr "ప్రారంభించబడింది"
 
-#: src/routetoggle.py:385
+#: src/routetoggle.py.in:667
 #, python-brace-format
 msgid "Route {dest} {action}."
 msgstr "మార్గం {dest} {action}."
 
-#: src/routetoggle.py:411
+#: src/routetoggle.py.in:695
 #, python-brace-format
 msgid "{prog}: a terminal is required for the TUI (stdin/stdout must be a tty)"
 msgstr "{prog}: TUIకి టెర్మినల్ అవసరం (stdin/stdout tty అయి ఉండాలి)"
+
+#~ msgid "routetoggle — toggle routing entries"
+#~ msgstr "routetoggle — రూటింగ్ ఎంట్రీలను టాగుల్ చేయి"
+
+#~ msgid "Invalid metric."
+#~ msgstr "చెల్లని మెట్రిక్."

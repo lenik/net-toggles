@@ -12,6 +12,7 @@ Architecture: all
 Depends:
     python3,
     net-tools,
+    iproute2,
     ${misc:Depends}
 Description: Toggle utilities for network routing tables
  net-toggles provides small tools to enable or disable network configuration

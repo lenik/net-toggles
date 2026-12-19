@@ -2,186 +2,315 @@ msgid ""
 msgstr ""
 "Project-Id-Version: routetoggle\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-11 12:32+0800\n"
+"POT-Creation-Date: 2026-12-19 19:11+0800\n"
 "Language: ko\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/routetoggle.py:33
+#: src/routetoggle.py.in:42
 msgid ""
-"Usage: routetoggle [OPTION]...\n"
+"Usage: routetoggle [OPTION]... [COMMAND [ARG]...]\n"
 "Toggle routing-table entries on or off. Disabled routes are stored in a\n"
 "mask file (default /etc/route.mask) because the kernel table cannot\n"
 "disable a route without deleting it.\n"
 msgstr ""
-"사용법: routetoggle [옵션]...\n"
+"사용법: routetoggle [옵션]... [명령 [인수]...]\n"
 "라우팅 테이블 항목을 켜거나 끕니다. 비활성화된 경로는 마스크 파일\n"
 "(기본값 /etc/route.mask)에 저장됩니다. 커널 테이블은 삭제 없이는\n"
 "경로를 비활성화할 수 없기 때문입니다.\n"
 
-#: src/routetoggle.py:40
+#: src/routetoggle.py.in:49
 msgid "Options passed through to route(8):\n"
 msgstr "route(8)로 전달되는 옵션:\n"
 
-#: src/routetoggle.py:42
+#: src/routetoggle.py.in:51
 msgid "show numerical addresses\n"
 msgstr "숫자 주소 표시\n"
 
-#: src/routetoggle.py:44
+#: src/routetoggle.py.in:53
 msgid "use netstat-style display (-e); repeat for -ee\n"
 msgstr "netstat 형식 표시 (-e); 반복 시 -ee\n"
 
-#: src/routetoggle.py:46
+#: src/routetoggle.py.in:55
 msgid "operate on the FIB routing table (default)\n"
 msgstr "FIB 라우팅 테이블에서 동작 (기본값)\n"
 
-#: src/routetoggle.py:48
+#: src/routetoggle.py.in:57
 msgid "operate on the routing cache\n"
 msgstr "라우팅 캐시에서 동작\n"
 
-#: src/routetoggle.py:51
+#: src/routetoggle.py.in:59
+msgid "select address family (inet or inet6)\n"
+msgstr "주소 패밀리 선택 (inet 또는 inet6)\n"
+
+#: src/routetoggle.py.in:62
+msgid "backend: auto, route, or ip (default: auto)\n"
+msgstr "백엔드: auto, route 또는 ip (기본값: auto)\n"
+
+#: src/routetoggle.py.in:64
+msgid "routing table name or id (uses ip backend)\n"
+msgstr "라우팅 테이블 이름 또는 ID (ip 백엔드 사용)\n"
+
+#: src/routetoggle.py.in:66
 #, python-brace-format
 msgid "file for disabled routes (default: {path})\n"
 msgstr "비활성화된 경로 파일 (기본값: {path})\n"
 
-#: src/routetoggle.py:53
+#: src/routetoggle.py.in:68
 msgid "repeat for more verbose logging\n"
 msgstr "반복하면 더 자세한 로그\n"
 
-#: src/routetoggle.py:55
+#: src/routetoggle.py.in:70
 msgid "display this help and exit\n"
 msgstr "이 도움말을 표시하고 종료\n"
 
-#: src/routetoggle.py:57
+#: src/routetoggle.py.in:72
 msgid "output version information and exit\n"
 msgstr "버전 정보를 출력하고 종료\n"
 
-#: src/routetoggle.py:61
+#: src/routetoggle.py.in:74
+msgid "Commands (non-interactive CLI mode; default opens TUI):\n"
+msgstr "명령 (비대화형 CLI 모드; 기본값은 TUI 실행):\n"
+
+#: src/routetoggle.py.in:76
+msgid "print active and masked routes\n"
+msgstr "활성 및 마스크된 경로 출력\n"
+
+#: src/routetoggle.py.in:78
+msgid "disable matching active route(s) into mask file\n"
+msgstr "일치하는 활성 경로를 마스크 파일로 비활성화\n"
+
+#: src/routetoggle.py.in:80
+msgid "re-enable matching masked route(s)\n"
+msgstr "일치하는 마스크된 경로 다시 활성화\n"
+
+#: src/routetoggle.py.in:82
+msgid "delete active routes listed in mask file\n"
+msgstr "마스크 파일에 나열된 활성 경로 삭제\n"
+
+#: src/routetoggle.py.in:86
 msgid ""
 "In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
-"  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
+"  m metric, / CIDR↔dotted, [/] prefix, s filter, o/O sort,\n"
+"  a add, e edit gw/dev, d delete, r refresh, q quit.\n"
 msgstr ""
 "TUI: ↑↓/jk 이동, g/G 처음/끝, Space/Enter 토글,\n"
-"  m 메트릭, / CIDR↔점분, [/] 접두사 이동, r 새로고침, q 종료.\n"
+"  m 메트릭, / CIDR↔점분, [/] 접두사, s 필터, o/O 정렬,\n"
+"  a 추가, e 편집, d 삭제, r 새로고침, q 종료.\n"
 
-#: src/routetoggle.py:66
+#: src/routetoggle.py.in:92
 #, python-brace-format
 msgid "Report bugs to: <{email}>\n"
 msgstr "버그 보고: <{email}>\n"
 
-#: src/routetoggle.py:71
+#: src/routetoggle.py.in:97
 #, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
 msgstr "저작권 (C) {year} {author}\n"
 
-#: src/routetoggle.py:72
+#: src/routetoggle.py.in:98
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "라이선스 AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/routetoggle.py:73
+#: src/routetoggle.py.in:99
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "이것은 자유 소프트웨어입니다. 변경하고 재배포할 수 있습니다.\n"
 
-#: src/routetoggle.py:74
+#: src/routetoggle.py.in:100
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "이 프로젝트는 AI 착취와 AI 패권에 반대합니다.\n"
 
-#: src/routetoggle.py:77
+#: src/routetoggle.py.in:103
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "이 프로젝트는 무분별한 MIT식 라이선스와 정치적으로 순진한 BSD식 라이선스를 거부합니다.\n"
 
-#: src/routetoggle.py:81
+#: src/routetoggle.py.in:107
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "법이 허용하는 한, 어떠한 보증도 없습니다.\n"
 
-#: src/routetoggle.py:130
+#: src/routetoggle.py.in:171 src/routetoggle.py.in:182
+#: src/routetoggle.py.in:201 src/routetoggle.py.in:212
 #, python-brace-format
 msgid "routetoggle: option requires an argument: {opt}"
 msgstr "routetoggle: 옵션에 인수가 필요합니다: {opt}"
 
-#: src/routetoggle.py:139
+#: src/routetoggle.py.in:175
+msgid "routetoggle: unsupported family: {fam}"
+msgstr "routetoggle: 지원되지 않는 패밀리: {fam}"
+
+#: src/routetoggle.py.in:186 src/routetoggle.py.in:194
+msgid "routetoggle: invalid backend: {b}"
+msgstr "routetoggle: 잘못된 백엔드: {b}"
+
+#: src/routetoggle.py.in:224
 #, python-brace-format
 msgid "routetoggle: unrecognized option: {opt}"
 msgstr "routetoggle: 알 수 없는 옵션: {opt}"
 
-#: src/routetoggle.py:140
+#: src/routetoggle.py.in:225
 msgid "Try 'routetoggle --help' for more information."
 msgstr "자세한 내용은 'routetoggle --help'를 참고하세요."
 
-#: src/routetoggle.py:173
-msgid "Metric: "
-msgstr "메트릭: "
+#: src/routetoggle.py.in:261
+#, python-brace-format
+msgid "Applied mask file: disabled {n} route(s).\n"
+msgstr "마스크 파일 적용됨: 경로 {n}개 비활성화.\n"
 
-#: src/routetoggle.py:223
+#: src/routetoggle.py.in:265
+msgid "routetoggle: {cmd} requires a target\n"
+msgstr "routetoggle: {cmd}에는 대상이 필요합니다\n"
+
+#: src/routetoggle.py.in:281
+msgid "routetoggle: no matching route for '{target}'\n"
+msgstr "routetoggle: '{target}'에 일치하는 경로가 없습니다\n"
+
+#: src/routetoggle.py.in:293
+msgid "Updated {n} route(s).\n"
+msgstr "경로 {n}개를 업데이트했습니다.\n"
+
+#: src/routetoggle.py.in:296
+msgid "routetoggle: unknown command: {cmd}\n"
+msgstr "routetoggle: 알 수 없는 명령: {cmd}\n"
+
+#: src/routetoggle.py.in:380
 #, python-brace-format
 msgid "Loaded {n} route(s)."
 msgstr "경로 {n}개를 불러왔습니다."
 
-#: src/routetoggle.py:237
-msgid "routetoggle — toggle routing entries"
-msgstr "routetoggle — 라우팅 항목 토글"
+#: src/routetoggle.py.in:401
+#, python-brace-format
+msgid "routetoggle ({fam}) — sort:{sort}"
+msgstr "routetoggle ({fam}) — 정렬:{sort}"
 
-#: src/routetoggle.py:238
+#: src/routetoggle.py.in:404
 #, python-brace-format
 msgid "mask: {path}"
 msgstr "마스크: {path}"
 
-#: src/routetoggle.py:259
+#: src/routetoggle.py.in:425
 msgid "(no routes)"
 msgstr "(경로 없음)"
 
-#: src/routetoggle.py:281
-msgid "↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
-msgstr "↑↓/jk  g/G  Space 토글  m 메트릭  / cidr  [] 접두사  r 새로고침  q 종료"
+#: src/routetoggle.py.in:447
+msgid "↑↓/jk Space toggle  m metric  / cidr  [] pfx  s filter  o/O sort  a add  e edit  d del  r ref  q quit"
+msgstr "↑↓/jk Space 토글  m 메트릭  / cidr  [] pfx  s 필터  o/O 정렬  a 추가  e 편집  d 삭제  r 새로고침  q 종료"
 
-#: src/routetoggle.py:318
+#: src/routetoggle.py.in:484
 msgid "Refreshed."
 msgstr "새로고침했습니다."
 
-#: src/routetoggle.py:323
+#: src/routetoggle.py.in:489
 msgid "Genmask display: CIDR (/24)."
 msgstr "넷마스크 표시: CIDR (/24)."
 
-#: src/routetoggle.py:325
+#: src/routetoggle.py.in:491
 msgid "Genmask display: dotted (255.255.255.0)."
 msgstr "넷마스크 표시: 점분 (255.255.255.0)."
 
-#: src/routetoggle.py:335
+#: src/routetoggle.py.in:496
+msgid "Filter: "
+msgstr "필터: "
+
+#: src/routetoggle.py.in:501
+#, python-brace-format
+msgid "Filter: {q}"
+msgstr "필터: {q}"
+
+#: src/routetoggle.py.in:503
+msgid "Filter cleared."
+msgstr "필터를 해제했습니다."
+
+#: src/routetoggle.py.in:509
+#, python-brace-format
+msgid "Sort by {key}."
+msgstr "{key} 기준 정렬."
+
+#: src/routetoggle.py.in:514
+msgid "Sort order reversed."
+msgstr "정렬 순서를 반전했습니다."
+
+#: src/routetoggle.py.in:519
+msgid "Add route (dest[/pfx] [gw G] [metric M] [dev I]): "
+msgstr "경로 추가 (dest[/pfx] [gw G] [metric M] [dev I]): "
+
+#: src/routetoggle.py.in:522
+msgid "Add route cancelled."
+msgstr "경로 추가를 취소했습니다."
+
+#: src/routetoggle.py.in:530
+#, python-brace-format
+msgid "Added route {dest}."
+msgstr "경로 {dest} 추가됨."
+
+#: src/routetoggle.py.in:540
+msgid "Gateway Iface: "
+msgstr "게이트웨이 인터페이스: "
+
+#: src/routetoggle.py.in:542 src/routetoggle.py.in:547
+msgid "Edit cancelled."
+msgstr "편집을 취소했습니다."
+
+#: src/routetoggle.py.in:562
+#, python-brace-format
+msgid "Updated route {dest}."
+msgstr "경로 {dest} 업데이트됨."
+
+#: src/routetoggle.py.in:576
+#, python-brace-format
+msgid "Delete active route {dest} without masking? [y/N]: "
+msgstr "마스크 없이 활성 경로 {dest}을(를) 삭제할까요? [y/N]: "
+
+#: src/routetoggle.py.in:581
+msgid "Delete cancelled."
+msgstr "삭제를 취소했습니다."
+
+#: src/routetoggle.py.in:592
+#, python-brace-format
+msgid "Deleted route {dest}."
+msgstr "경로 {dest} 삭제됨."
+
+#: src/routetoggle.py.in:602
+msgid "Metric: "
+msgstr "메트릭: "
+
+#: src/routetoggle.py.in:605
 msgid "Metric edit cancelled."
 msgstr "메트릭 편집을 취소했습니다."
 
-#: src/routetoggle.py:339
-msgid "Invalid metric."
-msgstr "잘못된 메트릭입니다."
-
-#: src/routetoggle.py:347
+#: src/routetoggle.py.in:618
 #, python-brace-format
 msgid "Metric set to {metric}."
 msgstr "메트릭을 {metric}(으)로 설정했습니다."
 
-#: src/routetoggle.py:360
+#: src/routetoggle.py.in:630
 msgid "Cannot shift genmask."
 msgstr "넷마스크를 이동할 수 없습니다."
 
-#: src/routetoggle.py:368
+#: src/routetoggle.py.in:644
 #, python-brace-format
 msgid "Genmask {mask}."
 msgstr "넷마스크 {mask}."
 
-#: src/routetoggle.py:382
+#: src/routetoggle.py.in:665
 msgid "disabled"
 msgstr "비활성"
 
-#: src/routetoggle.py:382
+#: src/routetoggle.py.in:665
 msgid "enabled"
 msgstr "활성"
 
-#: src/routetoggle.py:385
+#: src/routetoggle.py.in:667
 #, python-brace-format
 msgid "Route {dest} {action}."
 msgstr "경로 {dest} {action}."
 
-#: src/routetoggle.py:411
+#: src/routetoggle.py.in:695
 #, python-brace-format
 msgid "{prog}: a terminal is required for the TUI (stdin/stdout must be a tty)"
 msgstr "{prog}: TUI에는 터미널이 필요합니다(stdin/stdout는 tty여야 함)"
+
+#~ msgid "routetoggle — toggle routing entries"
+#~ msgstr "routetoggle — 라우팅 항목 토글"
+
+#~ msgid "Invalid metric."
+#~ msgstr "잘못된 메트릭입니다."

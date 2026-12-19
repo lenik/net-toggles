@@ -2,186 +2,315 @@ msgid ""
 msgstr ""
 "Project-Id-Version: routetoggle\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-11 12:32+0800\n"
+"POT-Creation-Date: 2026-12-19 19:11+0800\n"
 "Language: de\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/routetoggle.py:33
+#: src/routetoggle.py.in:42
 msgid ""
-"Usage: routetoggle [OPTION]...\n"
+"Usage: routetoggle [OPTION]... [COMMAND [ARG]...]\n"
 "Toggle routing-table entries on or off. Disabled routes are stored in a\n"
 "mask file (default /etc/route.mask) because the kernel table cannot\n"
 "disable a route without deleting it.\n"
 msgstr ""
-"Aufruf: routetoggle [OPTION]...\n"
+"Aufruf: routetoggle [OPTION]... [BEFEHL [ARG]...]\n"
 "Routingtabellen-Einträge ein- oder ausschalten. Deaktivierte Routen\n"
 "werden in einer Maskendatei gespeichert (Standard: /etc/route.mask),\n"
 "weil die Kernel-Tabelle eine Route nicht ohne Löschen deaktivieren kann.\n"
 
-#: src/routetoggle.py:40
+#: src/routetoggle.py.in:49
 msgid "Options passed through to route(8):\n"
 msgstr "An route(8) durchgereichte Optionen:\n"
 
-#: src/routetoggle.py:42
+#: src/routetoggle.py.in:51
 msgid "show numerical addresses\n"
 msgstr "numerische Adressen anzeigen\n"
 
-#: src/routetoggle.py:44
+#: src/routetoggle.py.in:53
 msgid "use netstat-style display (-e); repeat for -ee\n"
 msgstr "Anzeige im netstat-Stil (-e); wiederholen für -ee\n"
 
-#: src/routetoggle.py:46
+#: src/routetoggle.py.in:55
 msgid "operate on the FIB routing table (default)\n"
 msgstr "auf der FIB-Routingtabelle arbeiten (Standard)\n"
 
-#: src/routetoggle.py:48
+#: src/routetoggle.py.in:57
 msgid "operate on the routing cache\n"
 msgstr "auf dem Routing-Cache arbeiten\n"
 
-#: src/routetoggle.py:51
+#: src/routetoggle.py.in:59
+msgid "select address family (inet or inet6)\n"
+msgstr "Adressfamilie wählen (inet oder inet6)\n"
+
+#: src/routetoggle.py.in:62
+msgid "backend: auto, route, or ip (default: auto)\n"
+msgstr "Backend: auto, route oder ip (Standard: auto)\n"
+
+#: src/routetoggle.py.in:64
+msgid "routing table name or id (uses ip backend)\n"
+msgstr "Name oder ID der Routingtabelle (nutzt ip-Backend)\n"
+
+#: src/routetoggle.py.in:66
 #, python-brace-format
 msgid "file for disabled routes (default: {path})\n"
 msgstr "Datei für deaktivierte Routen (Standard: {path})\n"
 
-#: src/routetoggle.py:53
+#: src/routetoggle.py.in:68
 msgid "repeat for more verbose logging\n"
 msgstr "für ausführlichere Protokolle wiederholen\n"
 
-#: src/routetoggle.py:55
+#: src/routetoggle.py.in:70
 msgid "display this help and exit\n"
 msgstr "diese Hilfe anzeigen und beenden\n"
 
-#: src/routetoggle.py:57
+#: src/routetoggle.py.in:72
 msgid "output version information and exit\n"
 msgstr "Versionsinformationen ausgeben und beenden\n"
 
-#: src/routetoggle.py:61
+#: src/routetoggle.py.in:74
+msgid "Commands (non-interactive CLI mode; default opens TUI):\n"
+msgstr "Befehle (nicht-interaktiver CLI-Modus; Standard öffnet TUI):\n"
+
+#: src/routetoggle.py.in:76
+msgid "print active and masked routes\n"
+msgstr "aktive und maskierte Routen ausgeben\n"
+
+#: src/routetoggle.py.in:78
+msgid "disable matching active route(s) into mask file\n"
+msgstr "passende aktive Route(n) in Maskendatei deaktivieren\n"
+
+#: src/routetoggle.py.in:80
+msgid "re-enable matching masked route(s)\n"
+msgstr "passende maskierte Route(n) wieder aktivieren\n"
+
+#: src/routetoggle.py.in:82
+msgid "delete active routes listed in mask file\n"
+msgstr "in der Maskendatei gelistete aktive Routen löschen\n"
+
+#: src/routetoggle.py.in:86
 msgid ""
 "In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
-"  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
+"  m metric, / CIDR↔dotted, [/] prefix, s filter, o/O sort,\n"
+"  a add, e edit gw/dev, d delete, r refresh, q quit.\n"
 msgstr ""
 "In der TUI: ↑↓/jk bewegen, g/G Anfang/Ende, Leertaste/Enter umschalten,\n"
-"  m Metrik, / CIDR↔punktiert, [/] Präfix verschieben, r aktualisieren, q beenden.\n"
+"  m Metrik, / CIDR↔punktiert, [/] Präfix, s Filter, o/O Sortieren,\n"
+"  a hinzufügen, e bearbeiten, d löschen, r aktualisieren, q beenden.\n"
 
-#: src/routetoggle.py:66
+#: src/routetoggle.py.in:92
 #, python-brace-format
 msgid "Report bugs to: <{email}>\n"
 msgstr "Fehler melden an: <{email}>\n"
 
-#: src/routetoggle.py:71
+#: src/routetoggle.py.in:97
 #, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
 msgstr "Urheberrecht (C) {year} {author}\n"
 
-#: src/routetoggle.py:72
+#: src/routetoggle.py.in:98
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "Lizenz AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/routetoggle.py:73
+#: src/routetoggle.py.in:99
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "Dies ist freie Software: Sie dürfen sie ändern und weitergeben.\n"
 
-#: src/routetoggle.py:74
+#: src/routetoggle.py.in:100
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "Dieses Projekt lehnt KI-Ausbeutung und KI-Hegemonie ab.\n"
 
-#: src/routetoggle.py:77
+#: src/routetoggle.py.in:103
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "Dieses Projekt lehnt gedankenlose MIT-Lizenzierung und politisch naive BSD-Lizenzierung ab.\n"
 
-#: src/routetoggle.py:81
+#: src/routetoggle.py.in:107
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "Es besteht KEINE GEWÄHRLEISTUNG, soweit gesetzlich zulässig.\n"
 
-#: src/routetoggle.py:130
+#: src/routetoggle.py.in:171 src/routetoggle.py.in:182
+#: src/routetoggle.py.in:201 src/routetoggle.py.in:212
 #, python-brace-format
 msgid "routetoggle: option requires an argument: {opt}"
 msgstr "routetoggle: Option erfordert ein Argument: {opt}"
 
-#: src/routetoggle.py:139
+#: src/routetoggle.py.in:175
+msgid "routetoggle: unsupported family: {fam}"
+msgstr "routetoggle: nicht unterstützte Familie: {fam}"
+
+#: src/routetoggle.py.in:186 src/routetoggle.py.in:194
+msgid "routetoggle: invalid backend: {b}"
+msgstr "routetoggle: ungültiges Backend: {b}"
+
+#: src/routetoggle.py.in:224
 #, python-brace-format
 msgid "routetoggle: unrecognized option: {opt}"
 msgstr "routetoggle: unbekannte Option: {opt}"
 
-#: src/routetoggle.py:140
+#: src/routetoggle.py.in:225
 msgid "Try 'routetoggle --help' for more information."
 msgstr "Weitere Informationen: „routetoggle --help“."
 
-#: src/routetoggle.py:173
-msgid "Metric: "
-msgstr "Metrik: "
+#: src/routetoggle.py.in:261
+#, python-brace-format
+msgid "Applied mask file: disabled {n} route(s).\n"
+msgstr "Maskendatei angewendet: {n} Route(n) deaktiviert.\n"
 
-#: src/routetoggle.py:223
+#: src/routetoggle.py.in:265
+msgid "routetoggle: {cmd} requires a target\n"
+msgstr "routetoggle: {cmd} erfordert ein Ziel\n"
+
+#: src/routetoggle.py.in:281
+msgid "routetoggle: no matching route for '{target}'\n"
+msgstr "routetoggle: keine passende Route für „{target}“\n"
+
+#: src/routetoggle.py.in:293
+msgid "Updated {n} route(s).\n"
+msgstr "{n} Route(n) aktualisiert.\n"
+
+#: src/routetoggle.py.in:296
+msgid "routetoggle: unknown command: {cmd}\n"
+msgstr "routetoggle: unbekannter Befehl: {cmd}\n"
+
+#: src/routetoggle.py.in:380
 #, python-brace-format
 msgid "Loaded {n} route(s)."
 msgstr "{n} Route(n) geladen."
 
-#: src/routetoggle.py:237
-msgid "routetoggle — toggle routing entries"
-msgstr "routetoggle — Routingeinträge umschalten"
+#: src/routetoggle.py.in:401
+#, python-brace-format
+msgid "routetoggle ({fam}) — sort:{sort}"
+msgstr "routetoggle ({fam}) — Sortierung:{sort}"
 
-#: src/routetoggle.py:238
+#: src/routetoggle.py.in:404
 #, python-brace-format
 msgid "mask: {path}"
 msgstr "Maske: {path}"
 
-#: src/routetoggle.py:259
+#: src/routetoggle.py.in:425
 msgid "(no routes)"
 msgstr "(keine Routen)"
 
-#: src/routetoggle.py:281
-msgid "↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
-msgstr "↑↓/jk  g/G  Space umschalten  m Metrik  / cidr  [] Präfix  r aktualisieren  q beenden"
+#: src/routetoggle.py.in:447
+msgid "↑↓/jk Space toggle  m metric  / cidr  [] pfx  s filter  o/O sort  a add  e edit  d del  r ref  q quit"
+msgstr "↑↓/jk Space umsch.  m Metrik  / cidr  [] Präf.  s Filter  o/O Sort  a neu  e bearb.  d lösch.  r akt.  q Ende"
 
-#: src/routetoggle.py:318
+#: src/routetoggle.py.in:484
 msgid "Refreshed."
 msgstr "Aktualisiert."
 
-#: src/routetoggle.py:323
+#: src/routetoggle.py.in:489
 msgid "Genmask display: CIDR (/24)."
 msgstr "Genmask-Anzeige: CIDR (/24)."
 
-#: src/routetoggle.py:325
+#: src/routetoggle.py.in:491
 msgid "Genmask display: dotted (255.255.255.0)."
 msgstr "Genmask-Anzeige: punktiert (255.255.255.0)."
 
-#: src/routetoggle.py:335
+#: src/routetoggle.py.in:496
+msgid "Filter: "
+msgstr "Suchfilter: "
+
+#: src/routetoggle.py.in:501
+#, python-brace-format
+msgid "Filter: {q}"
+msgstr "Suchfilter: {q}"
+
+#: src/routetoggle.py.in:503
+msgid "Filter cleared."
+msgstr "Filter gelöscht."
+
+#: src/routetoggle.py.in:509
+#, python-brace-format
+msgid "Sort by {key}."
+msgstr "Sortiert nach {key}."
+
+#: src/routetoggle.py.in:514
+msgid "Sort order reversed."
+msgstr "Sortierreihenfolge umgekehrt."
+
+#: src/routetoggle.py.in:519
+msgid "Add route (dest[/pfx] [gw G] [metric M] [dev I]): "
+msgstr "Route hinzufügen (dest[/pfx] [gw G] [metric M] [dev I]): "
+
+#: src/routetoggle.py.in:522
+msgid "Add route cancelled."
+msgstr "Hinzufügen abgebrochen."
+
+#: src/routetoggle.py.in:530
+#, python-brace-format
+msgid "Added route {dest}."
+msgstr "Route {dest} hinzugefügt."
+
+#: src/routetoggle.py.in:540
+msgid "Gateway Iface: "
+msgstr "Gateway Schnittstelle: "
+
+#: src/routetoggle.py.in:542 src/routetoggle.py.in:547
+msgid "Edit cancelled."
+msgstr "Bearbeitung abgebrochen."
+
+#: src/routetoggle.py.in:562
+#, python-brace-format
+msgid "Updated route {dest}."
+msgstr "Route {dest} aktualisiert."
+
+#: src/routetoggle.py.in:576
+#, python-brace-format
+msgid "Delete active route {dest} without masking? [y/N]: "
+msgstr "Aktive Route {dest} ohne Maskieren löschen? [y/N]: "
+
+#: src/routetoggle.py.in:581
+msgid "Delete cancelled."
+msgstr "Löschen abgebrochen."
+
+#: src/routetoggle.py.in:592
+#, python-brace-format
+msgid "Deleted route {dest}."
+msgstr "Route {dest} gelöscht."
+
+#: src/routetoggle.py.in:602
+msgid "Metric: "
+msgstr "Metrik: "
+
+#: src/routetoggle.py.in:605
 msgid "Metric edit cancelled."
 msgstr "Metrikbearbeitung abgebrochen."
 
-#: src/routetoggle.py:339
-msgid "Invalid metric."
-msgstr "Ungültige Metrik."
-
-#: src/routetoggle.py:347
+#: src/routetoggle.py.in:618
 #, python-brace-format
 msgid "Metric set to {metric}."
 msgstr "Metrik auf {metric} gesetzt."
 
-#: src/routetoggle.py:360
+#: src/routetoggle.py.in:630
 msgid "Cannot shift genmask."
 msgstr "Genmask kann nicht verschoben werden."
 
-#: src/routetoggle.py:368
+#: src/routetoggle.py.in:644
 #, python-brace-format
 msgid "Genmask {mask}."
 msgstr "Netzmaske {mask}."
 
-#: src/routetoggle.py:382
+#: src/routetoggle.py.in:665
 msgid "disabled"
 msgstr "deaktiviert"
 
-#: src/routetoggle.py:382
+#: src/routetoggle.py.in:665
 msgid "enabled"
 msgstr "aktiviert"
 
-#: src/routetoggle.py:385
+#: src/routetoggle.py.in:667
 #, python-brace-format
 msgid "Route {dest} {action}."
 msgstr "Eintrag {dest} {action}."
 
-#: src/routetoggle.py:411
+#: src/routetoggle.py.in:695
 #, python-brace-format
 msgid "{prog}: a terminal is required for the TUI (stdin/stdout must be a tty)"
 msgstr "{prog}: Für die TUI ist ein Terminal nötig (stdin/stdout müssen ttys sein)"
+
+#~ msgid "routetoggle — toggle routing entries"
+#~ msgstr "routetoggle — Routingeinträge umschalten"
+
+#~ msgid "Invalid metric."
+#~ msgstr "Ungültige Metrik."

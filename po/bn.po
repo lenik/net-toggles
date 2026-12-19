@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: net-toggles 3b1f339-dirty\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-11 12:32+0800\n"
+"POT-Creation-Date: 2026-12-19 19:11+0800\n"
 "PO-Revision-Date: 2026-04-24 22:31+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,181 +16,310 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/routetoggle.py:33
+#: src/routetoggle.py.in:42
 msgid ""
-"Usage: routetoggle [OPTION]...\n"
+"Usage: routetoggle [OPTION]... [COMMAND [ARG]...]\n"
 "Toggle routing-table entries on or off. Disabled routes are stored in a\n"
 "mask file (default /etc/route.mask) because the kernel table cannot\n"
 "disable a route without deleting it.\n"
 msgstr ""
-"ব্যবহার: routetoggle [অপশন]...\n"
+"ব্যবহার: routetoggle [অপশন]... [কমান্ড [আর্গ]...]\n"
 "রাউটিং টেবিলের এন্ট্রি চালু/বন্ধ করুন। নিষ্ক্রিয় রুট একটি\n"
 "মাস্ক ফাইলে রাখা হয় (ডিফল্ট /etc/route.mask), কারণ কার্নেল\n"
 "টেবিল মুছে না ফেলে রুট নিষ্ক্রিয় করতে পারে না।\n"
 
-#: src/routetoggle.py:40
+#: src/routetoggle.py.in:49
 msgid "Options passed through to route(8):\n"
 msgstr "route(8)-এ পাঠানো অপশন:\n"
 
-#: src/routetoggle.py:42
+#: src/routetoggle.py.in:51
 msgid "show numerical addresses\n"
 msgstr "সাংখ্যিক ঠিকানা দেখাও\n"
 
-#: src/routetoggle.py:44
+#: src/routetoggle.py.in:53
 msgid "use netstat-style display (-e); repeat for -ee\n"
 msgstr "netstat-শৈলীর প্রদর্শন (-e); -ee-এর জন্য পুনরাবৃত্তি\n"
 
-#: src/routetoggle.py:46
+#: src/routetoggle.py.in:55
 msgid "operate on the FIB routing table (default)\n"
 msgstr "FIB রাউটিং টেবিলে কাজ করো (ডিফল্ট)\n"
 
-#: src/routetoggle.py:48
+#: src/routetoggle.py.in:57
 msgid "operate on the routing cache\n"
 msgstr "রাউটিং ক্যাশে কাজ করো\n"
 
-#: src/routetoggle.py:51
+#: src/routetoggle.py.in:59
+msgid "select address family (inet or inet6)\n"
+msgstr "ঠিকানা পরিবার নির্বাচন করুন (inet বা inet6)\n"
+
+#: src/routetoggle.py.in:62
+msgid "backend: auto, route, or ip (default: auto)\n"
+msgstr "ব্যাকএন্ড: auto, route, বা ip (ডিফল্ট: auto)\n"
+
+#: src/routetoggle.py.in:64
+msgid "routing table name or id (uses ip backend)\n"
+msgstr "রাউটিং টেবিলের নাম বা আইডি (ip ব্যাকএন্ড ব্যবহার করে)\n"
+
+#: src/routetoggle.py.in:66
 #, python-brace-format
 msgid "file for disabled routes (default: {path})\n"
 msgstr "নিষ্ক্রিয় রুটের জন্য ফাইল (ডিফল্ট: {path})\n"
 
-#: src/routetoggle.py:53
+#: src/routetoggle.py.in:68
 msgid "repeat for more verbose logging\n"
 msgstr "বিস্তারিত লগের জন্য পুনরাবৃত্তি\n"
 
-#: src/routetoggle.py:55
+#: src/routetoggle.py.in:70
 msgid "display this help and exit\n"
 msgstr "এই সহায়তা দেখিয়ে প্রস্থান\n"
 
-#: src/routetoggle.py:57
+#: src/routetoggle.py.in:72
 msgid "output version information and exit\n"
 msgstr "সংস্করণ তথ্য দেখিয়ে প্রস্থান\n"
 
-#: src/routetoggle.py:61
+#: src/routetoggle.py.in:74
+msgid "Commands (non-interactive CLI mode; default opens TUI):\n"
+msgstr "কমান্ড (নন-ইন্টারঅ্যাক্টিভ CLI মোড; ডিফল্ট TUI খোলে):\n"
+
+#: src/routetoggle.py.in:76
+msgid "print active and masked routes\n"
+msgstr "সক্রিয় এবং মাস্ক করা রুট দেখাও\n"
+
+#: src/routetoggle.py.in:78
+msgid "disable matching active route(s) into mask file\n"
+msgstr "মিলে যাওয়া সক্রিয় রুট মাস্ক ফাইলে নিষ্ক্রিয় করো\n"
+
+#: src/routetoggle.py.in:80
+msgid "re-enable matching masked route(s)\n"
+msgstr "মিলে যাওয়া মাস্ক করা রুট পুনরায় সক্রিয় করো\n"
+
+#: src/routetoggle.py.in:82
+msgid "delete active routes listed in mask file\n"
+msgstr "মাস্ক ফাইলে তালিকাভুক্ত সক্রিয় রুট মুছে ফেলো\n"
+
+#: src/routetoggle.py.in:86
 msgid ""
 "In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
-"  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
+"  m metric, / CIDR↔dotted, [/] prefix, s filter, o/O sort,\n"
+"  a add, e edit gw/dev, d delete, r refresh, q quit.\n"
 msgstr ""
 "TUI-তে: ↑↓/jk সরান, g/G শুরু/শেষ, Space/Enter টগল,\n"
-"  m মেট্রিক, / CIDR↔ডটেড, [/] প্রিফিক্স সরান, r রিফ্রেশ, q প্রস্থান।\n"
+"  m মেট্রিক, / CIDR↔ডটেড, [/] প্রিফিক্স, s ফিল্টার, o/O সাজানো,\n"
+"  a যোগ, e সম্পাদনা, d মুছুন, r রিফ্রেশ, q প্রস্থান।\n"
 
-#: src/routetoggle.py:66
+#: src/routetoggle.py.in:92
 #, python-brace-format
 msgid "Report bugs to: <{email}>\n"
 msgstr "বাগ রিপোর্ট করুন: <{email}>\n"
 
-#: src/routetoggle.py:71
+#: src/routetoggle.py.in:97
 #, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
 msgstr "কপিরাইট (C) {year} {author}\n"
 
-#: src/routetoggle.py:72
+#: src/routetoggle.py.in:98
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "লাইসেন্স AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/routetoggle.py:73
+#: src/routetoggle.py.in:99
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "এটি মুক্ত সফটওয়্যার: আপনি এটি পরিবর্তন ও পুনর্বিতরণ করতে পারেন।\n"
 
-#: src/routetoggle.py:74
+#: src/routetoggle.py.in:100
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "এই প্রকল্প AI শোষণ ও AI আধিপত্যের বিরোধী।\n"
 
-#: src/routetoggle.py:77
+#: src/routetoggle.py.in:103
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "এই প্রকল্প নির্বিচার MIT-শৈলীর ও রাজনৈতিকভাবে সরল BSD-শৈলীর লাইসেন্স প্রত্যাখ্যান করে।\n"
 
-#: src/routetoggle.py:81
+#: src/routetoggle.py.in:107
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "আইন অনুমোদিত সীমায় কোনো ওয়ারেন্টি নেই।\n"
 
-#: src/routetoggle.py:130
+#: src/routetoggle.py.in:171 src/routetoggle.py.in:182
+#: src/routetoggle.py.in:201 src/routetoggle.py.in:212
 #, python-brace-format
 msgid "routetoggle: option requires an argument: {opt}"
 msgstr "routetoggle: অপশনের আর্গুমেন্ট প্রয়োজন: {opt}"
 
-#: src/routetoggle.py:139
+#: src/routetoggle.py.in:175
+msgid "routetoggle: unsupported family: {fam}"
+msgstr "routetoggle: অসমর্থিত পরিবার: {fam}"
+
+#: src/routetoggle.py.in:186 src/routetoggle.py.in:194
+msgid "routetoggle: invalid backend: {b}"
+msgstr "routetoggle: অবৈধ ব্যাকএন্ড: {b}"
+
+#: src/routetoggle.py.in:224
 #, python-brace-format
 msgid "routetoggle: unrecognized option: {opt}"
 msgstr "routetoggle: অচেনা অপশন: {opt}"
 
-#: src/routetoggle.py:140
+#: src/routetoggle.py.in:225
 msgid "Try 'routetoggle --help' for more information."
 msgstr "আরও তথ্যের জন্য 'routetoggle --help' চেষ্টা করুন।"
 
-#: src/routetoggle.py:173
-msgid "Metric: "
-msgstr "মেট্রিক: "
+#: src/routetoggle.py.in:261
+#, python-brace-format
+msgid "Applied mask file: disabled {n} route(s).\n"
+msgstr "মাস্ক ফাইল প্রয়োগ হয়েছে: {n}টি রুট নিষ্ক্রিয়।\n"
 
-#: src/routetoggle.py:223
+#: src/routetoggle.py.in:265
+msgid "routetoggle: {cmd} requires a target\n"
+msgstr "routetoggle: {cmd}-এর লক্ষ্য প্রয়োজন\n"
+
+#: src/routetoggle.py.in:281
+msgid "routetoggle: no matching route for '{target}'\n"
+msgstr "routetoggle: '{target}'-এর জন্য কোনো রুট মেলেনি\n"
+
+#: src/routetoggle.py.in:293
+msgid "Updated {n} route(s).\n"
+msgstr "{n}টি রুট আপডেট হয়েছে।\n"
+
+#: src/routetoggle.py.in:296
+msgid "routetoggle: unknown command: {cmd}\n"
+msgstr "routetoggle: অজানা কমান্ড: {cmd}\n"
+
+#: src/routetoggle.py.in:380
 #, python-brace-format
 msgid "Loaded {n} route(s)."
 msgstr "{n}টি রুট লোড হয়েছে।"
 
-#: src/routetoggle.py:237
-msgid "routetoggle — toggle routing entries"
-msgstr "routetoggle — রাউটিং এন্ট্রি টগল"
+#: src/routetoggle.py.in:401
+#, python-brace-format
+msgid "routetoggle ({fam}) — sort:{sort}"
+msgstr "routetoggle ({fam}) — সাজানো:{sort}"
 
-#: src/routetoggle.py:238
+#: src/routetoggle.py.in:404
 #, python-brace-format
 msgid "mask: {path}"
 msgstr "মাস্ক: {path}"
 
-#: src/routetoggle.py:259
+#: src/routetoggle.py.in:425
 msgid "(no routes)"
 msgstr "(কোনো রুট নেই)"
 
-#: src/routetoggle.py:281
-msgid "↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
-msgstr "↑↓/jk  g/G  Space টগল  m মেট্রিক  / cidr  [] প্রিফিক্স  r রিফ্রেশ  q প্রস্থান"
+#: src/routetoggle.py.in:447
+msgid "↑↓/jk Space toggle  m metric  / cidr  [] pfx  s filter  o/O sort  a add  e edit  d del  r ref  q quit"
+msgstr "↑↓/jk Space টগল  m মেট্রিক  / cidr  [] প্রিফিক্স  s ফিল্টার  o/O সাজানো  a যোগ  e সম্পাদনা  d মুছুন  r রিফ্রেশ  q প্রস্থান"
 
-#: src/routetoggle.py:318
+#: src/routetoggle.py.in:484
 msgid "Refreshed."
 msgstr "রিফ্রেশ হয়েছে।"
 
-#: src/routetoggle.py:323
+#: src/routetoggle.py.in:489
 msgid "Genmask display: CIDR (/24)."
 msgstr "জেনমাস্ক প্রদর্শন: CIDR (/24)।"
 
-#: src/routetoggle.py:325
+#: src/routetoggle.py.in:491
 msgid "Genmask display: dotted (255.255.255.0)."
 msgstr "জেনমাস্ক প্রদর্শন: ডটেড (255.255.255.0)।"
 
-#: src/routetoggle.py:335
+#: src/routetoggle.py.in:496
+msgid "Filter: "
+msgstr "ফিল্টার: "
+
+#: src/routetoggle.py.in:501
+#, python-brace-format
+msgid "Filter: {q}"
+msgstr "ফিল্টার: {q}"
+
+#: src/routetoggle.py.in:503
+msgid "Filter cleared."
+msgstr "ফিল্টার মুছে ফেলা হয়েছে।"
+
+#: src/routetoggle.py.in:509
+#, python-brace-format
+msgid "Sort by {key}."
+msgstr "{key} অনুযায়ী সাজানো।"
+
+#: src/routetoggle.py.in:514
+msgid "Sort order reversed."
+msgstr "সাজানোর ক্রম উল্টানো হয়েছে।"
+
+#: src/routetoggle.py.in:519
+msgid "Add route (dest[/pfx] [gw G] [metric M] [dev I]): "
+msgstr "রুট যোগ করুন (dest[/pfx] [gw G] [metric M] [dev I]): "
+
+#: src/routetoggle.py.in:522
+msgid "Add route cancelled."
+msgstr "রুট যোগ বাতিল।"
+
+#: src/routetoggle.py.in:530
+#, python-brace-format
+msgid "Added route {dest}."
+msgstr "রুট {dest} যোগ হয়েছে।"
+
+#: src/routetoggle.py.in:540
+msgid "Gateway Iface: "
+msgstr "গেটওয়ে ইন্টারফেস: "
+
+#: src/routetoggle.py.in:542 src/routetoggle.py.in:547
+msgid "Edit cancelled."
+msgstr "সম্পাদনা বাতিল।"
+
+#: src/routetoggle.py.in:562
+#, python-brace-format
+msgid "Updated route {dest}."
+msgstr "রুট {dest} আপডেট হয়েছে।"
+
+#: src/routetoggle.py.in:576
+#, python-brace-format
+msgid "Delete active route {dest} without masking? [y/N]: "
+msgstr "মাস্ক না করে সক্রিয় রুট {dest} মুছবেন? [y/N]: "
+
+#: src/routetoggle.py.in:581
+msgid "Delete cancelled."
+msgstr "মুছে ফেলা বাতিল।"
+
+#: src/routetoggle.py.in:592
+#, python-brace-format
+msgid "Deleted route {dest}."
+msgstr "রুট {dest} মুছে ফেলা হয়েছে।"
+
+#: src/routetoggle.py.in:602
+msgid "Metric: "
+msgstr "মেট্রিক: "
+
+#: src/routetoggle.py.in:605
 msgid "Metric edit cancelled."
 msgstr "মেট্রিক সম্পাদনা বাতিল।"
 
-#: src/routetoggle.py:339
-msgid "Invalid metric."
-msgstr "অবৈধ মেট্রিক।"
-
-#: src/routetoggle.py:347
+#: src/routetoggle.py.in:618
 #, python-brace-format
 msgid "Metric set to {metric}."
 msgstr "মেট্রিক {metric} এ সেট।"
 
-#: src/routetoggle.py:360
+#: src/routetoggle.py.in:630
 msgid "Cannot shift genmask."
 msgstr "জেনমাস্ক সরানো যাবে না।"
 
-#: src/routetoggle.py:368
+#: src/routetoggle.py.in:644
 #, python-brace-format
 msgid "Genmask {mask}."
 msgstr "জেনমাস্ক {mask}।"
 
-#: src/routetoggle.py:382
+#: src/routetoggle.py.in:665
 msgid "disabled"
 msgstr "নিষ্ক্রিয়"
 
-#: src/routetoggle.py:382
+#: src/routetoggle.py.in:665
 msgid "enabled"
 msgstr "সক্রিয়"
 
-#: src/routetoggle.py:385
+#: src/routetoggle.py.in:667
 #, python-brace-format
 msgid "Route {dest} {action}."
 msgstr "রুট {dest} {action}।"
 
-#: src/routetoggle.py:411
+#: src/routetoggle.py.in:695
 #, python-brace-format
 msgid "{prog}: a terminal is required for the TUI (stdin/stdout must be a tty)"
 msgstr "{prog}: TUI-এর জন্য টার্মিনাল দরকার (stdin/stdout tty হতে হবে)"
+
+#~ msgid "routetoggle — toggle routing entries"
+#~ msgstr "routetoggle — রাউটিং এন্ট্রি টগল"
+
+#~ msgid "Invalid metric."
+#~ msgstr "অবৈধ মেট্রিক।"

@@ -1,2 +1,4 @@
 src/routetoggle.py.in
 src/route_core.py
+src/route_ops.py
+src/route_tui.py

@@ -1,3 +1,14 @@
+net-toggles (0.2.0) unstable; urgency=medium
+
+  * Fix ninja look build/install target and implement TODO features.
+  * Add IPv6 (-4/-6/-A) and iproute2 (-b/--backend, -t/--table) support.
+  * TUI: s filter, o/O sort, a add route, e edit gw/iface, d delete.
+  * Add non-interactive CLI commands (list/status, enable, disable,
+    apply) and systemd/routetoggle-mask.service.
+  * Add iftoggle (/etc/if.mask) and hoststoggle (/etc/hosts) utilities.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sat, 19 Dec 2026 19:07:02 +0800
+
 net-toggles (0.1.0) unstable; urgency=medium
 
   * Replace cat-like example with routetoggle: ncurses TUI to

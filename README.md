@@ -24,26 +24,31 @@ re-enabled.
 sudo routetoggle [OPTION]...
 ```
 
-Options forwarded to `route`(8):
+Options forwarded to `route`(8) / backend options:
 
 - `-n`, `--numeric` — numerical addresses
 - `-e`, `--extend` — netstat-style display (`-e`; twice → `-ee`)
 - `-F`, `--fib` — FIB table (default)
 - `-C`, `--cache` — routing cache
-
-Other options:
-
+- `-4`, `-6`, `-A inet|inet6` — IPv4 or IPv6 routing table
+- `-b`, `--backend auto|route|ip` — choose `route`(8) or `ip-route`(8) backend
+- `-t`, `--table TABLE` — routing table name/id (uses `ip` backend)
 - `-m`, `--mask-file FILE` — mask file path (default `/etc/route.mask`)
-- `-v`, `--verbose`
-- `-h`, `--help`
-- `--version`
+
+Non-interactive CLI commands: `list` / `status`, `disable TARGET`, `enable TARGET`, `apply` (also used by `systemd/routetoggle-mask.service` on boot).
 
 TUI keys (less/top-style where practical):
 
 - `↑`/`↓` or `j`/`k` move; `g`/`G` top/bottom; `b`/`f` page
 - `Space`/`Enter` toggle (row stays in place when disabled)
 - `m` edit metric; `/` toggle dotted↔CIDR genmask; `[`/`]` shift prefix
+- `s` filter; `o`/`O` cycle/reverse sort; `a` add; `e` edit gw/dev; `d` delete
 - `r` refresh; `q` quit
+
+## Additional utilities
+
+- `iftoggle [-m FILE] [list|enable IF|disable IF|apply]` — toggle network interfaces UP/DOWN via `ip link` (default mask `/etc/if.mask`).
+- `hoststoggle [-f FILE] [list|enable PAT|disable PAT]` — toggle `/etc/hosts` entries in place with `#disabled ` markers.
 
 ## Build and test
 

@@ -1,18 +1,18 @@
 # TODO
 
-Future plans for `net-toggles` / `routetoggle`:
+Planned and completed features for `net-toggles`:
 
 ## `routetoggle`
 
-- **IPv6 (`-6` / `-A inet6`) support**: parse and toggle IPv6 routing tables alongside IPv4.
-- **`ip route` backend**: optional `iproute2` backend (`ip -j route show` / `ip route add|del`) for modern systems without `net-tools`, multiple routing tables (`table <id>`), and richer route attributes (`proto`, `scope`, `src`, `mtu`).
-- **Search / filter**: `/` or `f` filter bar to narrow down large routing tables by destination, gateway, or interface.
-- **Sorting**: sort rows by destination, metric, interface, or status (similar to `top`).
-- **Add / edit / delete routes**: interactive prompts to create a new route, edit gateway/interface, or permanently delete a masked entry.
-- **Persistence across reboot**: optional systemd unit or network hook to re-apply `/etc/route.mask` on boot.
-- **Non-interactive CLI mode**: subcommands or flags (`enable`, `disable`, `list`, `status`) for scripting without the TUI.
+- [x] **IPv6 (`-6` / `-A inet6`) support**: parse and toggle IPv6 routing tables alongside IPv4.
+- [x] **`ip route` backend**: `-b/--backend auto|route|ip` and `-t/--table TABLE` using `ip -j route show` / `ip route add|del`.
+- [x] **Search / filter**: `s` filter bar in TUI to narrow down routing tables by destination, gateway, genmask, or interface.
+- [x] **Sorting**: `o`/`O` in TUI to sort rows by original order, destination, metric, interface, or status (with reverse).
+- [x] **Add / edit / delete routes**: `a` to add a route, `e` to edit gateway/interface, `d`/`Del` to delete a masked or active route.
+- [x] **Persistence across reboot**: `systemd/routetoggle-mask.service` running `routetoggle apply` after `network-online.target`.
+- [x] **Non-interactive CLI mode**: `list`/`status`, `enable <target>`, `disable <target>`, `apply`.
 
 ## Other `net-toggles` utilities
 
-- `iftoggle` / `linktoggle`: toggle network interfaces up/down with saved state.
-- `dnstoggle` / `hoststoggle`: toggle entries in `/etc/hosts` or resolver configs.
+- [x] `iftoggle`: toggle network interfaces up/down via `ip link` with saved state in `/etc/if.mask` (TUI + CLI).
+- [x] `hoststoggle`: toggle entries in `/etc/hosts` in-place using `#disabled ` markers (TUI + CLI).

@@ -12,14 +12,23 @@ from typing import Sequence, TextIO
 
 from route_core import (
     DEFAULT_MASK_FILE,
+    SORT_KEYS,
     RouteViewItem,
+    apply_mask_file,
     apply_route_update,
+    delete_route,
+    disable_route,
+    enable_route,
+    filter_items,
     format_genmask,
     init_i18n,
     load_mask_file,
     merge_routes,
+    parse_add_route_spec,
+    run_route_mod,
     run_route_show,
     shift_genmask,
+    sort_items,
     toggle_route,
 )
 
@@ -30,7 +39,7 @@ _ = gettext.gettext
 def usage(out: TextIO) -> None:
     out.write(
         _(
-            "Usage: routetoggle [OPTION]...\n"
+            "Usage: routetoggle [OPTION]... [COMMAND [ARG]...]\n"
             "Toggle routing-table entries on or off. Disabled routes are stored in a\n"
             "mask file (default /etc/route.mask) because the kernel table cannot\n"
             "disable a route without deleting it.\n"
@@ -46,7 +55,13 @@ def usage(out: TextIO) -> None:
     out.write(_("operate on the FIB routing table (default)\n"))
     out.write("  -C, --cache        ")
     out.write(_("operate on the routing cache\n"))
+    out.write("  -4, -6, -A FAMILY  ")
+    out.write(_("select address family (inet or inet6)\n"))
     out.write("\n")
+    out.write("  -b, --backend NAME    ")
+    out.write(_("backend: auto, route, or ip (default: auto)\n"))
+    out.write("  -t, --table TABLE     ")
+    out.write(_("routing table name or id (uses ip backend)\n"))
     out.write("  -m, --mask-file FILE  ")
     out.write(_("file for disabled routes (default: {path})\n").format(path=DEFAULT_MASK_FILE))
     out.write("  -v, --verbose      ")
@@ -56,10 +71,21 @@ def usage(out: TextIO) -> None:
     out.write("      --version      ")
     out.write(_("output version information and exit\n"))
     out.write("\n")
+    out.write(_("Commands (non-interactive CLI mode; default opens TUI):\n"))
+    out.write("  list, status          ")
+    out.write(_("print active and masked routes\n"))
+    out.write("  disable TARGET        ")
+    out.write(_("disable matching active route(s) into mask file\n"))
+    out.write("  enable TARGET         ")
+    out.write(_("re-enable matching masked route(s)\n"))
+    out.write("  apply                 ")
+    out.write(_("delete active routes listed in mask file\n"))
+    out.write("\n")
     out.write(
         _(
             "In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
-            "  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
+            "  m metric, / CIDR↔dotted, [/] prefix, s filter, o/O sort,\n"
+            "  a add, e edit gw/dev, d delete, r refresh, q quit.\n"
         )
     )
     out.write("\n")
@@ -87,6 +113,10 @@ class Options:
     mask_file: str = DEFAULT_MASK_FILE
     verbose: int = 0
     extend: int = 0
+    family: str = "inet"
+    backend: str = "auto"
+    table: str = ""
+    command: list[str] = field(default_factory=list)
 
 
 def parse_args(args: Sequence[str]) -> Options | int:
@@ -95,6 +125,9 @@ def parse_args(args: Sequence[str]) -> Options | int:
     i = 0
     while i < len(args):
         a = args[i]
+        if a == "--":
+            opt.command.extend(args[i + 1 :])
+            break
         if a in ("-h", "--help"):
             usage(sys.stdout)
             return 0
@@ -125,6 +158,55 @@ def parse_args(args: Sequence[str]) -> Options | int:
             opt.route_opts.append("-C")
             i += 1
             continue
+        if a == "-4":
+            opt.family = "inet"
+            i += 1
+            continue
+        if a == "-6":
+            opt.family = "inet6"
+            i += 1
+            continue
+        if a == "-A":
+            if i + 1 >= len(args):
+                print(_("routetoggle: option requires an argument: {opt}").format(opt=a), file=sys.stderr)
+                return 1
+            fam = args[i + 1]
+            if fam not in ("inet", "inet6"):
+                print(_("routetoggle: unsupported family: {fam}").format(fam=fam), file=sys.stderr)
+                return 1
+            opt.family = fam
+            i += 2
+            continue
+        if a in ("-b", "--backend"):
+            if i + 1 >= len(args):
+                print(_("routetoggle: option requires an argument: {opt}").format(opt=a), file=sys.stderr)
+                return 1
+            b = args[i + 1]
+            if b not in ("auto", "route", "ip"):
+                print(_("routetoggle: invalid backend: {b}").format(b=b), file=sys.stderr)
+                return 1
+            opt.backend = b
+            i += 2
+            continue
+        if a.startswith("--backend="):
+            b = a.split("=", 1)[1]
+            if b not in ("auto", "route", "ip"):
+                print(_("routetoggle: invalid backend: {b}").format(b=b), file=sys.stderr)
+                return 1
+            opt.backend = b
+            i += 1
+            continue
+        if a in ("-t", "--table"):
+            if i + 1 >= len(args):
+                print(_("routetoggle: option requires an argument: {opt}").format(opt=a), file=sys.stderr)
+                return 1
+            opt.table = args[i + 1]
+            i += 2
+            continue
+        if a.startswith("--table="):
+            opt.table = a.split("=", 1)[1]
+            i += 1
+            continue
         if a in ("-m", "--mask-file"):
             if i + 1 >= len(args):
                 print(_("routetoggle: option requires an argument: {opt}").format(opt=a), file=sys.stderr)
@@ -136,6 +218,9 @@ def parse_args(args: Sequence[str]) -> Options | int:
             opt.mask_file = a.split("=", 1)[1]
             i += 1
             continue
+        if not a.startswith("-"):
+            opt.command.extend(args[i:])
+            break
         print(_("routetoggle: unrecognized option: {opt}").format(opt=a), file=sys.stderr)
         print(_("Try 'routetoggle --help' for more information."), file=sys.stderr)
         return 1
@@ -143,7 +228,6 @@ def parse_args(args: Sequence[str]) -> Options | int:
         opt.route_opts.append("-e")
     elif opt.extend >= 2:
         opt.route_opts.append("-ee")
-    # Prefer numeric columns in the TUI unless the user already chose.
     if "-n" not in opt.route_opts:
         opt.route_opts.insert(0, "-n")
     return opt
@@ -152,246 +236,71 @@ def parse_args(args: Sequence[str]) -> Options | int:
 def refresh_items(
     opt: Options, previous: Sequence[RouteViewItem] | None = None
 ) -> list[RouteViewItem]:
-    active, _ = run_route_show(opt.route_opts)
+    active, _ = run_route_show(
+        opt.route_opts, family=opt.family, backend=opt.backend, table=opt.table
+    )
     masked = load_mask_file(opt.mask_file)
-    return merge_routes(active, masked, previous)
+    return merge_routes(active, masked, previous, family=opt.family)
 
 
-def _clip(s: str, width: int) -> str:
-    if width <= 0:
-        return ""
-    if len(s) <= width:
-        return s.ljust(width)
-    if width <= 1:
-        return s[:width]
-    return s[: width - 1] + "..."
-
-
-def _prompt_metric(stdscr: curses.window, y: int, max_x: int, initial: str) -> str | None:
-    """Read a metric on the status line. Esc/empty cancel → None."""
-    buf = list(initial)
-    prompt = _("Metric: ")
-    curses.curs_set(1)
+def run_cli(opt: Options, out: TextIO = sys.stdout, err: TextIO = sys.stderr) -> int:
+    cmd = opt.command[0]
+    rest = opt.command[1:]
     try:
-        while True:
-            shown = prompt + "".join(buf)
-            stdscr.move(y, 0)
-            stdscr.clrtoeol()
-            stdscr.addnstr(y, 0, _clip(shown, max_x - 1), max_x - 1)
-            stdscr.move(y, min(len(shown), max_x - 2))
-            stdscr.refresh()
-            ch = stdscr.getch()
-            if ch in (27,):  # Esc
-                return None
-            if ch in (curses.KEY_ENTER, 10, 13):
-                text = "".join(buf).strip()
-                return text if text else None
-            if ch in (curses.KEY_BACKSPACE, 127, 8):
-                if buf:
-                    buf.pop()
-                continue
-            if 0 <= ch <= 255 and chr(ch).isdigit():
-                if len(buf) < 10:
-                    buf.append(chr(ch))
-                continue
-    finally:
-        curses.curs_set(0)
-
-
-def run_tui(stdscr: curses.window, opt: Options) -> int:
-    curses.curs_set(0)
-    stdscr.keypad(True)
-    if curses.has_colors():
-        curses.start_color()
-        curses.use_default_colors()
-        curses.init_pair(1, curses.COLOR_BLACK, curses.COLOR_CYAN)
-        curses.init_pair(2, curses.COLOR_GREEN, -1)
-        curses.init_pair(3, curses.COLOR_YELLOW, -1)
-        curses.init_pair(4, curses.COLOR_RED, -1)
-
-    items: list[RouteViewItem] = []
-    selected = 0
-    status = ""
-    status_err = False
-    cidr_display = False
-
-    def reload(msg: str = "", *, keep_order: bool = True) -> None:
-        nonlocal items, selected, status, status_err
-        try:
-            prev = items if keep_order and items else None
-            items = refresh_items(opt, prev)
-            status = msg or _("Loaded {n} route(s).").format(n=len(items))
-            status_err = False
-            if selected >= len(items):
-                selected = max(0, len(items) - 1)
-        except OSError as e:
-            items = []
-            status = str(e)
-            status_err = True
-
-    reload(keep_order=False)
-
-    while True:
-        stdscr.erase()
-        max_y, max_x = stdscr.getmaxyx()
-        title = _("routetoggle — toggle routing entries")
-        mask_info = _("mask: {path}").format(path=opt.mask_file)
-        stdscr.attron(curses.A_BOLD)
-        stdscr.addnstr(0, 0, title, max_x - 1)
-        stdscr.attroff(curses.A_BOLD)
-        if max_x > len(title) + len(mask_info) + 2:
-            stdscr.addnstr(0, max_x - len(mask_info) - 1, mask_info, len(mask_info))
-
-        genmask_hdr = "Prefix" if cidr_display else "Genmask"
-        header = (
-            f"{'#':>3}  {'St':<4}  "
-            f"{'Destination':<15} {'Gateway':<15} {genmask_hdr:<15} "
-            f"{'Flags':<6} {'Metric':<6} {'Iface'}"
-        )
-        stdscr.attron(curses.A_UNDERLINE)
-        stdscr.addnstr(1, 0, _clip(header, max_x - 1), max_x - 1)
-        stdscr.attroff(curses.A_UNDERLINE)
-
-        list_top = 2
-        list_bottom = max_y - 3
-        list_h = max(1, list_bottom - list_top + 1)
-        if not items:
-            stdscr.addnstr(list_top, 0, _("(no routes)"), max_x - 1)
-        else:
-            page_start = max(0, selected - list_h + 1) if selected >= list_h else 0
-            page_start = min(page_start, max(0, len(items) - list_h))
-            for row, idx in enumerate(range(page_start, min(len(items), page_start + list_h))):
-                item = items[idx]
-                dest, gw, mask, flags, metric, iface = item.entry.display_row()
-                mask_disp = format_genmask(mask, cidr_display)
+        if cmd in ("list", "status"):
+            items = refresh_items(opt)
+            for idx, item in enumerate(items, 1):
                 st = "[*]" if item.enabled else "[ ]"
-                line = (
-                    f"{idx + 1:3d}  {st:<4}  "
-                    f"{dest:<15} {gw:<15} {mask_disp:<15} "
-                    f"{flags:<6} {metric:<6} {iface}"
-                )
-                attr = curses.A_NORMAL
-                if idx == selected:
-                    attr = curses.color_pair(1) | curses.A_BOLD if curses.has_colors() else curses.A_REVERSE
-                elif not item.enabled and curses.has_colors():
-                    attr = curses.color_pair(3)
-                stdscr.addnstr(list_top + row, 0, _clip(line, max_x - 1), max_x - 1, attr)
-
-        help_line = _(
-            "↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
-        )
-        stdscr.addnstr(max_y - 2, 0, _clip(help_line, max_x - 1), max_x - 1, curses.A_DIM)
-
-        st_attr = curses.A_NORMAL
-        if status_err and curses.has_colors():
-            st_attr = curses.color_pair(4)
-        stdscr.addnstr(max_y - 1, 0, _clip(status, max_x - 1), max_x - 1, st_attr)
-        stdscr.refresh()
-
-        ch = stdscr.getch()
-        if ch in (ord("q"), ord("Q"), 27):
+                d, gw, mask, flags, metric, iface = item.entry.display_row()
+                out.write(f"{idx:3d}  {st}  {d:<18} {gw:<18} {mask:<15} {flags:<6} {metric:<6} {iface}\n")
             return 0
-        if ch in (curses.KEY_UP, ord("k")):
-            if items:
-                selected = (selected - 1) % len(items)
-            continue
-        if ch in (curses.KEY_DOWN, ord("j")):
-            if items:
-                selected = (selected + 1) % len(items)
-            continue
-        if ch == ord("g"):
-            selected = 0
-            continue
-        if ch == ord("G"):
-            if items:
-                selected = len(items) - 1
-            continue
-        if ch in (curses.KEY_PPAGE, ord("b")):
-            if items:
-                selected = max(0, selected - list_h)
-            continue
-        if ch in (curses.KEY_NPAGE, ord("f")):
-            if items:
-                selected = min(len(items) - 1, selected + list_h)
-            continue
-        if ch in (ord("r"), ord("R"), curses.KEY_RESIZE):
-            reload(_("Refreshed."), keep_order=ch == curses.KEY_RESIZE)
-            continue
-        if ch == ord("/"):
-            cidr_display = not cidr_display
-            status = (
-                _("Genmask display: CIDR (/24).")
-                if cidr_display
-                else _("Genmask display: dotted (255.255.255.0).")
+        if cmd == "apply":
+            n = apply_mask_file(
+                opt.mask_file, opt.route_opts, backend=opt.backend, table=opt.table
             )
-            status_err = False
-            continue
-        if ch == ord("m"):
-            if not items:
-                continue
-            item = items[selected]
-            edited = _prompt_metric(stdscr, max_y - 1, max_x, item.entry.metric)
-            if edited is None:
-                status = _("Metric edit cancelled.")
-                status_err = False
-                continue
-            if not edited.isdigit():
-                status = _("Invalid metric.")
-                status_err = True
-                continue
-            new_entry = item.entry.with_metric(edited)
-            try:
-                items[selected] = apply_route_update(
-                    item, new_entry, opt.mask_file, opt.route_opts
+            out.write(_("Applied mask file: disabled {n} route(s).\n").format(n=n))
+            return 0
+        if cmd in ("disable", "enable"):
+            if not rest:
+                err.write(_("routetoggle: {cmd} requires a target\n").format(cmd=cmd))
+                return 1
+            target = rest[0]
+            items = refresh_items(opt)
+            want_enabled = cmd == "disable"
+            matches = [
+                it
+                for it in items
+                if it.enabled == want_enabled
+                and (
+                    it.entry.destination == target
+                    or f"{it.entry.destination}{format_genmask(it.entry.genmask, True)}" == target
+                    or it.entry.iface == target
                 )
-                status = _("Metric set to {metric}.").format(metric=edited)
-                status_err = False
-            except OSError as e:
-                status = str(e)
-                status_err = True
-            continue
-        if ch in (ord("["), ord("]")):
-            if not items:
-                continue
-            item = items[selected]
-            delta = -1 if ch == ord("[") else 1
-            new_mask = shift_genmask(item.entry.genmask, delta)
-            if new_mask is None:
-                status = _("Cannot shift genmask.")
-                status_err = True
-                continue
-            new_entry = item.entry.with_genmask(new_mask)
-            try:
-                items[selected] = apply_route_update(
-                    item, new_entry, opt.mask_file, opt.route_opts
-                )
-                status = _("Genmask {mask}.").format(
-                    mask=format_genmask(new_mask, cidr_display)
-                )
-                status_err = False
-            except OSError as e:
-                status = str(e)
-                status_err = True
-            continue
-        if ch in (ord(" "), curses.KEY_ENTER, 10, 13):
-            if not items:
-                continue
-            item = items[selected]
-            try:
-                toggle_route(item, opt.mask_file, opt.route_opts)
-                action = _("disabled") if item.enabled else _("enabled")
-                # Keep row position: reload merged against current order.
-                reload(
-                    _("Route {dest} {action}.").format(
-                        dest=item.entry.destination, action=action
-                    ),
-                    keep_order=True,
-                )
-            except OSError as e:
-                status = str(e)
-                status_err = True
-            continue
+            ]
+            if not matches:
+                err.write(_("routetoggle: no matching route for '{target}'\n").format(target=target))
+                return 1
+            for it in matches:
+                if cmd == "disable":
+                    disable_route(
+                        it.entry, opt.mask_file, opt.route_opts, backend=opt.backend, table=opt.table
+                    )
+                else:
+                    enable_route(
+                        it.entry, opt.mask_file, opt.route_opts, backend=opt.backend, table=opt.table
+                    )
+            out.write(
+                _("Updated {n} route(s).\n").format(n=len(matches))
+            )
+            return 0
+        err.write(_("routetoggle: unknown command: {cmd}\n").format(cmd=cmd))
+        return 1
+    except OSError as e:
+        err.write(f"routetoggle: {e}\n")
+        return 1
 
+
+from route_tui import run_tui
 
 def main(argv: list[str]) -> int:
     global _
@@ -403,9 +312,11 @@ def main(argv: list[str]) -> int:
     opt = parsed
     if opt.verbose > 0:
         print(
-            f"{argv[0]}: route opts={' '.join(opt.route_opts)!r} mask={opt.mask_file!r}",
+            f"{argv[0]}: family={opt.family} backend={opt.backend} route_opts={' '.join(opt.route_opts)!r} mask={opt.mask_file!r}",
             file=sys.stderr,
         )
+    if opt.command:
+        return run_cli(opt)
     if not sys.stdin.isatty() or not sys.stdout.isatty():
         print(
             _("{prog}: a terminal is required for the TUI (stdin/stdout must be a tty)").format(

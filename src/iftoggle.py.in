@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+# Copyright (C) 2026 Lenik <net-toggles@bodz.net>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+from __future__ import annotations
+
+import curses
+import gettext
+import json
+import os
+import subprocess
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Sequence, TextIO
+
+from route_core import init_i18n
+
+_ = gettext.gettext
+
+DEFAULT_IF_MASK_FILE = "/etc/if.mask"
+IP_BIN = os.environ.get("IFTOGGLE_IP", "ip")
+
+
+@dataclass(frozen=True)
+class LinkEntry:
+    name: str
+    state: str
+    up: bool
+    mtu: str = ""
+    address: str = ""
+    link_type: str = ""
+
+
+def parse_ip_link_json(text: str) -> list[LinkEntry]:
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        return []
+    if not isinstance(data, list):
+        return []
+    entries: list[LinkEntry] = []
+    for obj in data:
+        if not isinstance(obj, dict):
+            continue
+        name = str(obj.get("ifname", ""))
+        if not name:
+            continue
+        flags = obj.get("flags") or []
+        up = "UP" in flags
+        entries.append(
+            LinkEntry(
+                name=name,
+                state=str(obj.get("operstate", "UNKNOWN")),
+                up=up,
+                mtu=str(obj.get("mtu", "")),
+                address=str(obj.get("address", "")),
+                link_type=str(obj.get("link_type", "")),
+            )
+        )
+    return entries
+
+
+def load_if_mask(path: str | Path) -> list[str]:
+    p = Path(path)
+    if not p.is_file():
+        return []
+    out: list[str] = []
+    for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+        s = line.strip()
+        if s and not s.startswith("#"):
+            out.append(s.split()[0])
+    return out
+
+
+def save_if_mask(path: str | Path, names: Sequence[str]) -> None:
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    lines = ["# iftoggle mask file — disabled network interfaces", *names]
+    tmp = p.with_suffix(p.suffix + ".tmp")
+    tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    tmp.replace(p)
+
+
+def run_link_show() -> list[LinkEntry]:
+    cmd = [IP_BIN, "-j", "link", "show"]
+    proc = subprocess.run(cmd, check=False, capture_output=True, text=True)
+    if proc.returncode != 0:
+        err = (proc.stderr or proc.stdout or "").strip() or f"exit {proc.returncode}"
+        raise OSError(f"{' '.join(cmd)}: {err}")
+    return parse_ip_link_json(proc.stdout)
+
+
+def set_link_state(name: str, up: bool) -> None:
+    cmd = [IP_BIN, "link", "set", "dev", name, "up" if up else "down"]
+    proc = subprocess.run(cmd, check=False, capture_output=True, text=True)
+    if proc.returncode != 0:
+        err = (proc.stderr or proc.stdout or "").strip() or f"exit {proc.returncode}"
+        raise OSError(f"{' '.join(cmd)}: {err}")
+
+
+def toggle_link(entry: LinkEntry, mask_path: str | Path) -> bool:
+    """Toggle interface UP/DOWN and update mask file. Returns new up state."""
+    masked = load_if_mask(mask_path)
+    if entry.up:
+        if entry.name not in masked:
+            masked.append(entry.name)
+            save_if_mask(mask_path, masked)
+        try:
+            set_link_state(entry.name, False)
+        except OSError:
+            save_if_mask(mask_path, [n for n in masked if n != entry.name])
+            raise
+        return False
+    set_link_state(entry.name, True)
+    new_masked = [n for n in masked if n != entry.name]
+    if len(new_masked) != len(masked):
+        save_if_mask(mask_path, new_masked)
+    return True
+
+
+def apply_if_mask(mask_path: str | Path) -> int:
+    masked = set(load_if_mask(mask_path))
+    if not masked:
+        return 0
+    count = 0
+    for entry in run_link_show():
+        if entry.name in masked and entry.up:
+            set_link_state(entry.name, False)
+            count += 1
+    return count
+
+
+def usage(out: TextIO) -> None:
+    out.write(
+        _(
+            "Usage: iftoggle [OPTION]... [COMMAND [ARG]...]\n"
+            "Toggle network interfaces UP or DOWN via ip-link(8), recording disabled\n"
+            "interfaces in a mask file (default /etc/if.mask).\n"
+        )
+    )
+    out.write("\n")
+    out.write("  -m, --mask-file FILE  ")
+    out.write(_("file for disabled interfaces (default: {path})\n").format(path=DEFAULT_IF_MASK_FILE))
+    out.write("  -h, --help         ")
+    out.write(_("display this help and exit\n"))
+    out.write("      --version      ")
+    out.write(_("output version information and exit\n"))
+    out.write("\n")
+    out.write(_("Commands: list | enable IFACE | disable IFACE | apply\n"))
+
+
+def version(out: TextIO) -> None:
+    out.write("iftoggle @VERSION@\n")
+    out.write(_("Copyright (C) {year} {author}\n").format(year=2026, author="Lenik"))
+    out.write(_("License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"))
+
+
+@dataclass
+class IfOptions:
+    mask_file: str = DEFAULT_IF_MASK_FILE
+    command: list[str] = field(default_factory=list)
+
+
+def parse_args(args: Sequence[str]) -> IfOptions | int:
+    opt = IfOptions()
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a in ("-h", "--help"):
+            usage(sys.stdout)
+            return 0
+        if a == "--version":
+            version(sys.stdout)
+            return 0
+        if a in ("-m", "--mask-file"):
+            if i + 1 >= len(args):
+                print(f"iftoggle: option requires an argument: {a}", file=sys.stderr)
+                return 1
+            opt.mask_file = args[i + 1]
+            i += 2
+            continue
+        if a.startswith("--mask-file="):
+            opt.mask_file = a.split("=", 1)[1]
+            i += 1
+            continue
+        if not a.startswith("-"):
+            opt.command.extend(args[i:])
+            break
+        print(f"iftoggle: unrecognized option: {a}", file=sys.stderr)
+        return 1
+    return opt
+
+
+def run_cli(opt: IfOptions, out: TextIO = sys.stdout, err: TextIO = sys.stderr) -> int:
+    cmd = opt.command[0]
+    rest = opt.command[1:]
+    try:
+        if cmd in ("list", "status"):
+            for idx, e in enumerate(run_link_show(), 1):
+                st = "[*]" if e.up else "[ ]"
+                out.write(f"{idx:3d}  {st}  {e.name:<18} {e.state:<10} {e.mtu:<6} {e.address}\n")
+            return 0
+        if cmd == "apply":
+            n = apply_if_mask(opt.mask_file)
+            out.write(f"Applied interface mask: downed {n} interface(s).\n")
+            return 0
+        if cmd in ("enable", "disable"):
+            if not rest:
+                err.write(f"iftoggle: {cmd} requires an interface name\n")
+                return 1
+            target = rest[0]
+            entries = [e for e in run_link_show() if e.name == target]
+            if not entries:
+                err.write(f"iftoggle: interface not found: {target}\n")
+                return 1
+            entry = entries[0]
+            want_up = cmd == "enable"
+            if entry.up != want_up:
+                toggle_link(entry, opt.mask_file)
+            return 0
+        err.write(f"iftoggle: unknown command: {cmd}\n")
+        return 1
+    except OSError as e:
+        err.write(f"iftoggle: {e}\n")
+        return 1
+
+
+def run_tui(stdscr: curses.window, opt: IfOptions) -> int:
+    curses.curs_set(0)
+    stdscr.keypad(True)
+    if curses.has_colors():
+        curses.start_color()
+        curses.use_default_colors()
+        curses.init_pair(1, curses.COLOR_BLACK, curses.COLOR_CYAN)
+        curses.init_pair(3, curses.COLOR_YELLOW, -1)
+        curses.init_pair(4, curses.COLOR_RED, -1)
+
+    items: list[LinkEntry] = []
+    selected = 0
+    status = ""
+    status_err = False
+
+    def reload(msg: str = "") -> None:
+        nonlocal items, selected, status, status_err
+        try:
+            items = run_link_show()
+            status = msg or f"Loaded {len(items)} interface(s)."
+            status_err = False
+            if selected >= len(items):
+                selected = max(0, len(items) - 1)
+        except OSError as e:
+            items = []
+            status = str(e)
+            status_err = True
+
+    reload()
+
+    while True:
+        stdscr.erase()
+        max_y, max_x = stdscr.getmaxyx()
+        stdscr.attron(curses.A_BOLD)
+        stdscr.addnstr(0, 0, f"iftoggle — mask: {opt.mask_file}", max_x - 1)
+        stdscr.attroff(curses.A_BOLD)
+        header = f"{'#':>3}  {'St':<4}  {'Interface':<18} {'State':<10} {'MTU':<6} {'Address'}"
+        stdscr.attron(curses.A_UNDERLINE)
+        stdscr.addnstr(1, 0, header.ljust(max_x - 1), max_x - 1)
+        stdscr.attroff(curses.A_UNDERLINE)
+
+        list_h = max(1, max_y - 4)
+        page_start = max(0, selected - list_h + 1) if selected >= list_h else 0
+        for row, idx in enumerate(range(page_start, min(len(items), page_start + list_h))):
+            e = items[idx]
+            st = "[*]" if e.up else "[ ]"
+            line = f"{idx + 1:3d}  {st:<4}  {e.name:<18} {e.state:<10} {e.mtu:<6} {e.address}"
+            attr = curses.A_NORMAL
+            if idx == selected:
+                attr = curses.color_pair(1) | curses.A_BOLD if curses.has_colors() else curses.A_REVERSE
+            elif not e.up and curses.has_colors():
+                attr = curses.color_pair(3)
+            stdscr.addnstr(2 + row, 0, line.ljust(max_x - 1), max_x - 1, attr)
+
+        stdscr.addnstr(max_y - 2, 0, "↑↓/jk move  g/G top/bottom  Space toggle  r refresh  q quit", max_x - 1, curses.A_DIM)
+        st_attr = curses.color_pair(4) if status_err and curses.has_colors() else curses.A_NORMAL
+        stdscr.addnstr(max_y - 1, 0, status, max_x - 1, st_attr)
+        stdscr.refresh()
+
+        ch = stdscr.getch()
+        if ch in (ord("q"), ord("Q"), 27):
+            return 0
+        if ch in (curses.KEY_UP, ord("k")) and items:
+            selected = (selected - 1) % len(items)
+        elif ch in (curses.KEY_DOWN, ord("j")) and items:
+            selected = (selected + 1) % len(items)
+        elif ch == ord("g"):
+            selected = 0
+        elif ch == ord("G") and items:
+            selected = len(items) - 1
+        elif ch in (ord("r"), ord("R"), curses.KEY_RESIZE):
+            reload("Refreshed.")
+        elif ch in (ord(" "), curses.KEY_ENTER, 10, 13) and items:
+            e = items[selected]
+            try:
+                new_up = toggle_link(e, opt.mask_file)
+                reload(f"{e.name} {'UP' if new_up else 'DOWN'}.")
+            except OSError as exc:
+                status = str(exc)
+                status_err = True
+
+
+def main(argv: list[str]) -> int:
+    global _
+    trans = init_i18n(argv[0])
+    _ = trans.gettext
+    parsed = parse_args(argv[1:])
+    if isinstance(parsed, int):
+        return parsed
+    if parsed.command:
+        return run_cli(parsed)
+    if not sys.stdin.isatty() or not sys.stdout.isatty():
+        print(f"{argv[0]}: a terminal is required for the TUI", file=sys.stderr)
+        return 1
+    try:
+        return curses.wrapper(run_tui, parsed)
+    except curses.error as e:
+        print(f"{argv[0]}: {e}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))

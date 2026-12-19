@@ -42,6 +42,15 @@ Display options *-n*, *-e*, *-F*, and *-C* are forwarded to *route*(8).
 *-C, --cache*::
   Operate on the routing cache (passed to *route*).
 
+*-4, -6, -A* _FAMILY_::
+  Select address family (*inet* or *inet6*).
+
+*-b, --backend* _NAME_::
+  Select backend: *auto*, *route*, or *ip*.
+
+*-t, --table* _TABLE_::
+  Operate on routing table _TABLE_ (uses the *ip* backend).
+
 *-m, --mask-file* _FILE_::
   Path of the mask file that holds disabled routes.
   Default: */etc/route.mask*.
@@ -80,6 +89,15 @@ Keys follow common *less*(1) / *top*(1) habits where practical.
 
 *[* / *]*::
   Shift the genmask prefix left/right by one bit (* /24* → * /23* or * /25*).
+
+*s*::
+  Filter routes by destination, gateway, genmask, or interface.
+
+*o* / *O*::
+  Cycle sort column (order, destination, metric, iface, status) / reverse sort.
+
+*a* / *e* / *d*::
+  Add a new route / edit gateway & interface / delete selected route.
 
 *r*::
   Reload the table and mask file.

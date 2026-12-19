@@ -2,186 +2,315 @@ msgid ""
 msgstr ""
 "Project-Id-Version: routetoggle\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-11 12:32+0800\n"
+"POT-Creation-Date: 2026-12-19 19:11+0800\n"
 "Language: th\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/routetoggle.py:33
+#: src/routetoggle.py.in:42
 msgid ""
-"Usage: routetoggle [OPTION]...\n"
+"Usage: routetoggle [OPTION]... [COMMAND [ARG]...]\n"
 "Toggle routing-table entries on or off. Disabled routes are stored in a\n"
 "mask file (default /etc/route.mask) because the kernel table cannot\n"
 "disable a route without deleting it.\n"
 msgstr ""
-"วิธีใช้: routetoggle [ตัวเลือก]...\n"
+"วิธีใช้: routetoggle [ตัวเลือก]... [คำสั่ง [อาร์ก]...]\n"
 "เปิดหรือปิดรายการในตารางเส้นทาง เส้นทางที่ปิดจะถูกเก็บในไฟล์มาสก์\n"
 "(ค่าเริ่มต้น /etc/route.mask) เพราะตารางของเคอร์เนลไม่สามารถ\n"
 "ปิดเส้นทางได้โดยไม่ลบ\n"
 
-#: src/routetoggle.py:40
+#: src/routetoggle.py.in:49
 msgid "Options passed through to route(8):\n"
 msgstr "ตัวเลือกที่ส่งต่อไปยัง route(8):\n"
 
-#: src/routetoggle.py:42
+#: src/routetoggle.py.in:51
 msgid "show numerical addresses\n"
 msgstr "แสดงที่อยู่แบบตัวเลข\n"
 
-#: src/routetoggle.py:44
+#: src/routetoggle.py.in:53
 msgid "use netstat-style display (-e); repeat for -ee\n"
 msgstr "แสดงแบบ netstat (-e); ซ้ำสำหรับ -ee\n"
 
-#: src/routetoggle.py:46
+#: src/routetoggle.py.in:55
 msgid "operate on the FIB routing table (default)\n"
 msgstr "ทำงานกับตารางเส้นทาง FIB (ค่าเริ่มต้น)\n"
 
-#: src/routetoggle.py:48
+#: src/routetoggle.py.in:57
 msgid "operate on the routing cache\n"
 msgstr "ทำงานกับแคชเส้นทาง\n"
 
-#: src/routetoggle.py:51
+#: src/routetoggle.py.in:59
+msgid "select address family (inet or inet6)\n"
+msgstr "เลือกตระกูลที่อยู่ (inet หรือ inet6)\n"
+
+#: src/routetoggle.py.in:62
+msgid "backend: auto, route, or ip (default: auto)\n"
+msgstr "แบ็กเอนด์: auto, route หรือ ip (ค่าเริ่มต้น: auto)\n"
+
+#: src/routetoggle.py.in:64
+msgid "routing table name or id (uses ip backend)\n"
+msgstr "ชื่อหรือรหัสตารางเส้นทาง (ใช้แบ็กเอนด์ ip)\n"
+
+#: src/routetoggle.py.in:66
 #, python-brace-format
 msgid "file for disabled routes (default: {path})\n"
 msgstr "నిలిపివేసిన మార్గాల ఫైలు (డిఫాల్ట్: {path})\n"
 
-#: src/routetoggle.py:53
+#: src/routetoggle.py.in:68
 msgid "repeat for more verbose logging\n"
 msgstr "ซ้ำเพื่อบันทึกรายละเอียดมากขึ้น\n"
 
-#: src/routetoggle.py:55
+#: src/routetoggle.py.in:70
 msgid "display this help and exit\n"
 msgstr "ఈ సహాయాన్ని చూపి నిష్క్రమించు\n"
 
-#: src/routetoggle.py:57
+#: src/routetoggle.py.in:72
 msgid "output version information and exit\n"
 msgstr "แสดงข้อมูลรุ่นแล้วออก\n"
 
-#: src/routetoggle.py:61
+#: src/routetoggle.py.in:74
+msgid "Commands (non-interactive CLI mode; default opens TUI):\n"
+msgstr "คำสั่ง (โหมด CLI แบบไม่โต้ตอบ ค่าเริ่มต้นเปิด TUI):\n"
+
+#: src/routetoggle.py.in:76
+msgid "print active and masked routes\n"
+msgstr "แสดงเส้นทางที่ใช้งานและที่ปิดไว้\n"
+
+#: src/routetoggle.py.in:78
+msgid "disable matching active route(s) into mask file\n"
+msgstr "ปิดเส้นทางที่ตรงกันลงในไฟล์มาสก์\n"
+
+#: src/routetoggle.py.in:80
+msgid "re-enable matching masked route(s)\n"
+msgstr "เปิดเส้นทางที่ปิดไว้ที่ตรงกันอีกครั้ง\n"
+
+#: src/routetoggle.py.in:82
+msgid "delete active routes listed in mask file\n"
+msgstr "ลบเส้นทางที่ใช้งานซึ่งอยู่ในไฟล์มาสก์\n"
+
+#: src/routetoggle.py.in:86
 msgid ""
 "In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
-"  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
+"  m metric, / CIDR↔dotted, [/] prefix, s filter, o/O sort,\n"
+"  a add, e edit gw/dev, d delete, r refresh, q quit.\n"
 msgstr ""
 "ใน TUI: ↑↓/jk เลื่อน, g/G ต้น/ท้าย, Space/Enter สลับ,\n"
-"  m เมตริก, / CIDR↔จุด, [/] เลื่อนพรีฟิกซ์, r รีเฟรช, q ออก.\n"
+"  m เมตริก, / CIDR↔จุด, [/] พรีฟิกซ์, s กรอง, o/O เรียง,\n"
+"  a เพิ่ม, e แก้ไข, d ลบ, r รีเฟรช, q ออก.\n"
 
-#: src/routetoggle.py:66
+#: src/routetoggle.py.in:92
 #, python-brace-format
 msgid "Report bugs to: <{email}>\n"
 msgstr "รายงานข้อบกพร่องถึง: <{email}>\n"
 
-#: src/routetoggle.py:71
+#: src/routetoggle.py.in:97
 #, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
 msgstr "ลิขสิทธิ์ (C) {year} {author}\n"
 
-#: src/routetoggle.py:72
+#: src/routetoggle.py.in:98
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "สัญญาอนุญาต AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/routetoggle.py:73
+#: src/routetoggle.py.in:99
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "นี่เป็นซอฟต์แวร์เสรี: คุณสามารถแก้ไขและแจกจ่ายต่อได้\n"
 
-#: src/routetoggle.py:74
+#: src/routetoggle.py.in:100
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "ఈ ప్రాజెక్టు AI దోపిడీకి, AI ఆధిపత్యానికి వ్యతిరేకం.\n"
 
-#: src/routetoggle.py:77
+#: src/routetoggle.py.in:103
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "โครงการนี้ปฏิเสธการอนุญาตแบบ MIT ที่ไร้ความคิดและการอนุญาตแบบ BSD ที่ไร้เดียงสาทางการเมือง\n"
 
-#: src/routetoggle.py:81
+#: src/routetoggle.py.in:107
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "ไม่มีการรับประกันใด ๆ เท่าที่กฎหมายอนุญาต\n"
 
-#: src/routetoggle.py:130
+#: src/routetoggle.py.in:171 src/routetoggle.py.in:182
+#: src/routetoggle.py.in:201 src/routetoggle.py.in:212
 #, python-brace-format
 msgid "routetoggle: option requires an argument: {opt}"
 msgstr "routetoggle: ตัวเลือกต้องการอาร์กิวเมนต์: {opt}"
 
-#: src/routetoggle.py:139
+#: src/routetoggle.py.in:175
+msgid "routetoggle: unsupported family: {fam}"
+msgstr "routetoggle: ไม่รองรับตระกูล: {fam}"
+
+#: src/routetoggle.py.in:186 src/routetoggle.py.in:194
+msgid "routetoggle: invalid backend: {b}"
+msgstr "routetoggle: แบ็กเอนด์ไม่ถูกต้อง: {b}"
+
+#: src/routetoggle.py.in:224
 #, python-brace-format
 msgid "routetoggle: unrecognized option: {opt}"
 msgstr "routetoggle: ไม่รู้จักตัวเลือก: {opt}"
 
-#: src/routetoggle.py:140
+#: src/routetoggle.py.in:225
 msgid "Try 'routetoggle --help' for more information."
 msgstr "ดูข้อมูลเพิ่มเติมด้วย 'routetoggle --help'"
 
-#: src/routetoggle.py:173
-msgid "Metric: "
-msgstr "เมตริก: "
+#: src/routetoggle.py.in:261
+#, python-brace-format
+msgid "Applied mask file: disabled {n} route(s).\n"
+msgstr "ใช้ไฟล์มาสก์แล้ว: ปิด {n} เส้นทาง\n"
 
-#: src/routetoggle.py:223
+#: src/routetoggle.py.in:265
+msgid "routetoggle: {cmd} requires a target\n"
+msgstr "routetoggle: {cmd} ต้องระบุเป้าหมาย\n"
+
+#: src/routetoggle.py.in:281
+msgid "routetoggle: no matching route for '{target}'\n"
+msgstr "routetoggle: ไม่พบเส้นทางที่ตรงกับ '{target}'\n"
+
+#: src/routetoggle.py.in:293
+msgid "Updated {n} route(s).\n"
+msgstr "อัปเดต {n} เส้นทางแล้ว\n"
+
+#: src/routetoggle.py.in:296
+msgid "routetoggle: unknown command: {cmd}\n"
+msgstr "routetoggle: ไม่รู้จักคำสั่ง: {cmd}\n"
+
+#: src/routetoggle.py.in:380
 #, python-brace-format
 msgid "Loaded {n} route(s)."
 msgstr "โหลด {n} เส้นทางแล้ว"
 
-#: src/routetoggle.py:237
-msgid "routetoggle — toggle routing entries"
-msgstr "routetoggle — வழித்தட உள்ளீடுகளை மாற்று"
+#: src/routetoggle.py.in:401
+#, python-brace-format
+msgid "routetoggle ({fam}) — sort:{sort}"
+msgstr "routetoggle ({fam}) — เรียง:{sort}"
 
-#: src/routetoggle.py:238
+#: src/routetoggle.py.in:404
 #, python-brace-format
 msgid "mask: {path}"
 msgstr "มาสก์: {path}"
 
-#: src/routetoggle.py:259
+#: src/routetoggle.py.in:425
 msgid "(no routes)"
 msgstr "(ไม่มีเส้นทาง)"
 
-#: src/routetoggle.py:281
-msgid "↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
-msgstr "↑↓/jk  g/G  Space สลับ  m เมตริก  / cidr  [] พรีฟิกซ์  r รีเฟรช  q ออก"
+#: src/routetoggle.py.in:447
+msgid "↑↓/jk Space toggle  m metric  / cidr  [] pfx  s filter  o/O sort  a add  e edit  d del  r ref  q quit"
+msgstr "↑↓/jk Space สลับ  m เมตริก  / cidr  [] pfx  s กรอง  o/O เรียง  a เพิ่ม  e แก้  d ลบ  r รีเฟรช  q ออก"
 
-#: src/routetoggle.py:318
+#: src/routetoggle.py.in:484
 msgid "Refreshed."
 msgstr "รีเฟรชแล้ว"
 
-#: src/routetoggle.py:323
+#: src/routetoggle.py.in:489
 msgid "Genmask display: CIDR (/24)."
 msgstr "แสดง Genmask: CIDR (/24)"
 
-#: src/routetoggle.py:325
+#: src/routetoggle.py.in:491
 msgid "Genmask display: dotted (255.255.255.0)."
 msgstr "แสดง Genmask: แบบจุด (255.255.255.0)"
 
-#: src/routetoggle.py:335
+#: src/routetoggle.py.in:496
+msgid "Filter: "
+msgstr "กรอง: "
+
+#: src/routetoggle.py.in:501
+#, python-brace-format
+msgid "Filter: {q}"
+msgstr "กรอง: {q}"
+
+#: src/routetoggle.py.in:503
+msgid "Filter cleared."
+msgstr "ล้างตัวกรองแล้ว"
+
+#: src/routetoggle.py.in:509
+#, python-brace-format
+msgid "Sort by {key}."
+msgstr "เรียงตาม {key}"
+
+#: src/routetoggle.py.in:514
+msgid "Sort order reversed."
+msgstr "กลับลำดับการเรียงแล้ว"
+
+#: src/routetoggle.py.in:519
+msgid "Add route (dest[/pfx] [gw G] [metric M] [dev I]): "
+msgstr "เพิ่มเส้นทาง (dest[/pfx] [gw G] [metric M] [dev I]): "
+
+#: src/routetoggle.py.in:522
+msgid "Add route cancelled."
+msgstr "ยกเลิกการเพิ่มเส้นทางแล้ว"
+
+#: src/routetoggle.py.in:530
+#, python-brace-format
+msgid "Added route {dest}."
+msgstr "เพิ่มเส้นทาง {dest} แล้ว"
+
+#: src/routetoggle.py.in:540
+msgid "Gateway Iface: "
+msgstr "เกตเวย์ อินเทอร์เฟซ: "
+
+#: src/routetoggle.py.in:542 src/routetoggle.py.in:547
+msgid "Edit cancelled."
+msgstr "ยกเลิกการแก้ไขแล้ว"
+
+#: src/routetoggle.py.in:562
+#, python-brace-format
+msgid "Updated route {dest}."
+msgstr "อัปเดตเส้นทาง {dest} แล้ว"
+
+#: src/routetoggle.py.in:576
+#, python-brace-format
+msgid "Delete active route {dest} without masking? [y/N]: "
+msgstr "ลบเส้นทาง {dest} โดยไม่เก็บในมาสก์หรือไม่? [y/N]: "
+
+#: src/routetoggle.py.in:581
+msgid "Delete cancelled."
+msgstr "ยกเลิกการลบแล้ว"
+
+#: src/routetoggle.py.in:592
+#, python-brace-format
+msgid "Deleted route {dest}."
+msgstr "ลบเส้นทาง {dest} แล้ว"
+
+#: src/routetoggle.py.in:602
+msgid "Metric: "
+msgstr "เมตริก: "
+
+#: src/routetoggle.py.in:605
 msgid "Metric edit cancelled."
 msgstr "ยกเลิกการแก้เมตริกแล้ว"
 
-#: src/routetoggle.py:339
-msgid "Invalid metric."
-msgstr "เมตริกไม่ถูกต้อง"
-
-#: src/routetoggle.py:347
+#: src/routetoggle.py.in:618
 #, python-brace-format
 msgid "Metric set to {metric}."
 msgstr "ตั้งเมตริกเป็น {metric} แล้ว"
 
-#: src/routetoggle.py:360
+#: src/routetoggle.py.in:630
 msgid "Cannot shift genmask."
 msgstr "เลื่อน Genmask ไม่ได้"
 
-#: src/routetoggle.py:368
+#: src/routetoggle.py.in:644
 #, python-brace-format
 msgid "Genmask {mask}."
 msgstr "Genmask {mask}"
 
-#: src/routetoggle.py:382
+#: src/routetoggle.py.in:665
 msgid "disabled"
 msgstr "ปิดแล้ว"
 
-#: src/routetoggle.py:382
+#: src/routetoggle.py.in:665
 msgid "enabled"
 msgstr "เปิดแล้ว"
 
-#: src/routetoggle.py:385
+#: src/routetoggle.py.in:667
 #, python-brace-format
 msgid "Route {dest} {action}."
 msgstr "เส้นทาง {dest} {action}"
 
-#: src/routetoggle.py:411
+#: src/routetoggle.py.in:695
 #, python-brace-format
 msgid "{prog}: a terminal is required for the TUI (stdin/stdout must be a tty)"
 msgstr "{prog}: TUI ต้องใช้เทอร์มินัล (stdin/stdout ต้องเป็น tty)"
+
+#~ msgid "routetoggle — toggle routing entries"
+#~ msgstr "routetoggle — வழித்தட உள்ளீடுகளை மாற்று"
+
+#~ msgid "Invalid metric."
+#~ msgstr "เมตริกไม่ถูกต้อง"

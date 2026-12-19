@@ -34,30 +34,35 @@ datadir = prefix / get_option('datadir')
 localedir = prefix / get_option('localedir')
 mandir = prefix / get_option('mandir')
 pkgdocdir = datadir / 'doc' / meson.project_name()
+pkgdatadir = datadir / meson.project_name()
 
 subdir('po')
 
-routetoggle_conf = configuration_data()
-routetoggle_conf.set('VERSION', meson.project_version())
+app_conf = configuration_data()
+app_conf.set('VERSION', meson.project_version())
 
-routetoggle_exe = configure_file(
-    input: 'src/routetoggle.py.in',
-    output: 'routetoggle',
-    configuration: routetoggle_conf,
-    install: true,
-    install_dir: bindir,
-    install_mode: 'rwxr-xr-x',
-)
+foreach app : ['routetoggle', 'iftoggle', 'hoststoggle']
+    configure_file(
+        input: 'src' / (app + '.py.in'),
+        output: app,
+        configuration: app_conf,
+        install: true,
+        install_dir: bindir,
+        install_mode: 'rwxr-xr-x',
+    )
+endforeach
 
-route_core_mod = custom_target(
-    'route_core',
-    input: 'src/route_core.py',
-    output: 'route_core.py',
-    command: ['cp', '@INPUT@', '@OUTPUT@'],
-    build_by_default: true,
-    install: true,
-    install_dir: bindir,
-)
+foreach mod : ['route_core', 'route_ops', 'route_tui']
+    custom_target(
+        mod,
+        input: 'src' / (mod + '.py'),
+        output: mod + '.py',
+        command: ['cp', '@INPUT@', '@OUTPUT@'],
+        build_by_default: true,
+        install: true,
+        install_dir: bindir,
+    )
+endforeach
 
 install_data(
     'routetoggle.bash',
@@ -66,10 +71,16 @@ install_data(
 )
 
 install_data(
+    'systemd/routetoggle-mask.service',
+    install_dir: pkgdatadir / 'systemd',
+)
+
+install_data(
     [
         'LICENSE',
         'README.md',
         'README-zh_CN.md',
+        'TODO.md',
     ],
     install_dir: pkgdocdir,
 )

@@ -22,26 +22,31 @@
 sudo routetoggle [选项]...
 ```
 
-传给 `route`(8) 的选项：
+传给 `route`(8) / 后端的选项：
 
 - `-n`, `--numeric` — 显示数字地址
 - `-e`, `--extend` — netstat 风格显示（`-e`；两次 → `-ee`）
 - `-F`, `--fib` — FIB 路由表（默认）
 - `-C`, `--cache` — 路由缓存
-
-其他选项：
-
+- `-4`, `-6`, `-A inet|inet6` — 选择 IPv4 或 IPv6 路由表
+- `-b`, `--backend auto|route|ip` — 选择 `route`(8) 或 `ip-route`(8) 后端
+- `-t`, `--table TABLE` — 指定路由表名称或编号（使用 `ip` 后端）
 - `-m`, `--mask-file FILE` — 掩码文件路径（默认 `/etc/route.mask`）
-- `-v`, `--verbose`
-- `-h`, `--help`
-- `--version`
+
+非交互 CLI 子命令：`list` / `status`、`disable TARGET`、`enable TARGET`、`apply`（开机持久化可启用 `systemd/routetoggle-mask.service`）。
 
 TUI 按键（尽量贴近 less/top）：
 
 - `↑`/`↓` 或 `j`/`k` 移动；`g`/`G` 首/末行；`b`/`f` 翻页
 - `Space`/`Enter` 切换（禁用后尽量保持原位置）
 - `m` 改 metric；`/` 点分↔CIDR 显示；`[`/`]` 左右移动前缀长度
+- `s` 过滤；`o`/`O` 切换/反转排序；`a` 添加；`e` 编辑网关/网卡；`d` 删除
 - `r` 刷新；`q` 退出
+
+## 其他工具
+
+- `iftoggle [-m FILE] [list|enable IF|disable IF|apply]` — 通过 `ip link` 开关网卡（默认掩码 `/etc/if.mask`）。
+- `hoststoggle [-f FILE] [list|enable PAT|disable PAT]` — 通过 `#disabled ` 原地开关 `/etc/hosts` 条目。
 
 ## 构建与测试
 

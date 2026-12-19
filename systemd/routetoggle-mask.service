@@ -1,0 +1,12 @@
+[Unit]
+Description=Apply routetoggle disabled-route mask file (/etc/route.mask)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/routetoggle apply
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

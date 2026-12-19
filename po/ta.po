@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: net-toggles 3b1f339-dirty\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-11 12:32+0800\n"
+"POT-Creation-Date: 2026-12-19 19:11+0800\n"
 "PO-Revision-Date: 2026-04-24 22:31+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,181 +16,310 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/routetoggle.py:33
+#: src/routetoggle.py.in:42
 msgid ""
-"Usage: routetoggle [OPTION]...\n"
+"Usage: routetoggle [OPTION]... [COMMAND [ARG]...]\n"
 "Toggle routing-table entries on or off. Disabled routes are stored in a\n"
 "mask file (default /etc/route.mask) because the kernel table cannot\n"
 "disable a route without deleting it.\n"
 msgstr ""
-"பயன்பாடு: routetoggle [விருப்பத்தேர்வு]...\n"
+"பயன்பாடு: routetoggle [விருப்பம்]... [கட்டளை [மதிப்பு]...]\n"
 "வழித்தட அட்டவணை உள்ளீடுகளை இயக்கவும்/முடக்கவும். முடக்கப்பட்ட\n"
 "வழித்தடங்கள் முகமூடி கோப்பில் சேமிக்கப்படும் (இயல்பு /etc/route.mask),\n"
 "ஏனெனில் கர்னல் அட்டவணை நீக்காமல் வழித்தடத்தை முடக்க முடியாது.\n"
 
-#: src/routetoggle.py:40
+#: src/routetoggle.py.in:49
 msgid "Options passed through to route(8):\n"
 msgstr "route(8)-க்கு அனுப்பப்படும் விருப்பங்கள்:\n"
 
-#: src/routetoggle.py:42
+#: src/routetoggle.py.in:51
 msgid "show numerical addresses\n"
 msgstr "எண் முகவரிகளைக் காட்டு\n"
 
-#: src/routetoggle.py:44
+#: src/routetoggle.py.in:53
 msgid "use netstat-style display (-e); repeat for -ee\n"
 msgstr "netstat பாணி காட்சி (-e); -eeக்கு மீண்டும்\n"
 
-#: src/routetoggle.py:46
+#: src/routetoggle.py.in:55
 msgid "operate on the FIB routing table (default)\n"
 msgstr "FIB வழித்தட அட்டவணையில் செயல்படு (இயல்பு)\n"
 
-#: src/routetoggle.py:48
+#: src/routetoggle.py.in:57
 msgid "operate on the routing cache\n"
 msgstr "வழித்தட தற்காலிக நினைவில் செயல்படு\n"
 
-#: src/routetoggle.py:51
+#: src/routetoggle.py.in:59
+msgid "select address family (inet or inet6)\n"
+msgstr "முகவரி குடும்பத்தைத் தேர்ந்தெடு (inet அல்லது inet6)\n"
+
+#: src/routetoggle.py.in:62
+msgid "backend: auto, route, or ip (default: auto)\n"
+msgstr "பின்புலம்: auto, route, அல்லது ip (இயல்பு: auto)\n"
+
+#: src/routetoggle.py.in:64
+msgid "routing table name or id (uses ip backend)\n"
+msgstr "வழித்தட அட்டவணை பெயர் அல்லது எண் (ip பின்புலம்)\n"
+
+#: src/routetoggle.py.in:66
 #, python-brace-format
 msgid "file for disabled routes (default: {path})\n"
 msgstr "முடக்கப்பட்ட வழித்தடங்களுக்கான கோப்பு (இயல்பு: {path})\n"
 
-#: src/routetoggle.py:53
+#: src/routetoggle.py.in:68
 msgid "repeat for more verbose logging\n"
 msgstr "மேலும் விரிவான பதிவுக்கு மீண்டும்\n"
 
-#: src/routetoggle.py:55
+#: src/routetoggle.py.in:70
 msgid "display this help and exit\n"
 msgstr "இந்த உதவியைக் காட்டி வெளியேறு\n"
 
-#: src/routetoggle.py:57
+#: src/routetoggle.py.in:72
 msgid "output version information and exit\n"
 msgstr "பதிப்பு தகவலைக் காட்டி வெளியேறு\n"
 
-#: src/routetoggle.py:61
+#: src/routetoggle.py.in:74
+msgid "Commands (non-interactive CLI mode; default opens TUI):\n"
+msgstr "கட்டளைகள் (ஊடாடா CLI பயன்முறை; இயல்பு TUI திறக்கும்):\n"
+
+#: src/routetoggle.py.in:76
+msgid "print active and masked routes\n"
+msgstr "செயலில் உள்ள மற்றும் முகமூடி வழித்தடங்களைக் காட்டு\n"
+
+#: src/routetoggle.py.in:78
+msgid "disable matching active route(s) into mask file\n"
+msgstr "பொருந்தும் செயலில் உள்ள வழித்தடங்களை முடக்கு\n"
+
+#: src/routetoggle.py.in:80
+msgid "re-enable matching masked route(s)\n"
+msgstr "பொருந்தும் முடக்கப்பட்ட வழித்தடங்களை மீண்டும் இயக்கு\n"
+
+#: src/routetoggle.py.in:82
+msgid "delete active routes listed in mask file\n"
+msgstr "முகமூடி கோப்பில் உள்ள செயலில் உள்ள வழித்தடங்களை நீக்கு\n"
+
+#: src/routetoggle.py.in:86
 msgid ""
 "In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
-"  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
+"  m metric, / CIDR↔dotted, [/] prefix, s filter, o/O sort,\n"
+"  a add, e edit gw/dev, d delete, r refresh, q quit.\n"
 msgstr ""
 "TUI-இல்: ↑↓/jk நகர்த்து, g/G முதல்/கடைசி, Space/Enter மாற்று,\n"
-"  m மெட்ரிக், / CIDR↔புள்ளி, [/] முன்னொட்டு நகர்த்து, r புதுப்பி, q வெளியேறு.\n"
+"  m மெட்ரிக், / CIDR↔புள்ளி, [/] முன்னொட்டு, s வடிகட்டி, o/O வரிசை,\n"
+"  a சேர், e திருத்து, d நீக்கு, r புதுப்பி, q வெளியேறு.\n"
 
-#: src/routetoggle.py:66
+#: src/routetoggle.py.in:92
 #, python-brace-format
 msgid "Report bugs to: <{email}>\n"
 msgstr "பிழைகளை அறிவிக்க: <{email}>\n"
 
-#: src/routetoggle.py:71
+#: src/routetoggle.py.in:97
 #, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
 msgstr "பதிப்புரிமை (C) {year} {author}\n"
 
-#: src/routetoggle.py:72
+#: src/routetoggle.py.in:98
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "உரிமம் AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/routetoggle.py:73
+#: src/routetoggle.py.in:99
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "இது கட்டற்ற மென்பொருள்: நீங்கள் மாற்றி மீண்டும் விநியோகிக்கலாம்.\n"
 
-#: src/routetoggle.py:74
+#: src/routetoggle.py.in:100
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "இந்த திட்டம் AI சுரண்டலுக்கும் AI மேலாதிக்கத்திற்கும் எதிரானது.\n"
 
-#: src/routetoggle.py:77
+#: src/routetoggle.py.in:103
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "இந்த திட்டம் சிந்தனையற்ற MIT-பாணி உரிமத்தையும் அரசியல் ரீதியாக அப்பாவியான BSD-பாணி உரிமத்தையும் நிராகரிக்கிறது.\n"
 
-#: src/routetoggle.py:81
+#: src/routetoggle.py.in:107
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "சட்டம் அனுமதிக்கும் வரை எந்த உத்தரவாதமும் இல்லை.\n"
 
-#: src/routetoggle.py:130
+#: src/routetoggle.py.in:171 src/routetoggle.py.in:182
+#: src/routetoggle.py.in:201 src/routetoggle.py.in:212
 #, python-brace-format
 msgid "routetoggle: option requires an argument: {opt}"
 msgstr "routetoggle: விருப்பத்திற்கு மதிப்பு தேவை: {opt}"
 
-#: src/routetoggle.py:139
+#: src/routetoggle.py.in:175
+msgid "routetoggle: unsupported family: {fam}"
+msgstr "routetoggle: ஆதரிக்கப்படாத குடும்பம்: {fam}"
+
+#: src/routetoggle.py.in:186 src/routetoggle.py.in:194
+msgid "routetoggle: invalid backend: {b}"
+msgstr "routetoggle: தவறான பின்புலம்: {b}"
+
+#: src/routetoggle.py.in:224
 #, python-brace-format
 msgid "routetoggle: unrecognized option: {opt}"
 msgstr "routetoggle: அறியாத விருப்பம்: {opt}"
 
-#: src/routetoggle.py:140
+#: src/routetoggle.py.in:225
 msgid "Try 'routetoggle --help' for more information."
 msgstr "மேலும் தகவலுக்கு 'routetoggle --help' முயல்க."
 
-#: src/routetoggle.py:173
-msgid "Metric: "
-msgstr "மெட்ரிக்: "
+#: src/routetoggle.py.in:261
+#, python-brace-format
+msgid "Applied mask file: disabled {n} route(s).\n"
+msgstr "முகமூடி கோப்பு பயன்படுத்தப்பட்டது: {n} வழித்தடம்(கள்) முடக்கப்பட்டன.\n"
 
-#: src/routetoggle.py:223
+#: src/routetoggle.py.in:265
+msgid "routetoggle: {cmd} requires a target\n"
+msgstr "routetoggle: {cmd}-க்கு இலக்கு தேவை\n"
+
+#: src/routetoggle.py.in:281
+msgid "routetoggle: no matching route for '{target}'\n"
+msgstr "routetoggle: '{target}'-க்கு பொருந்தும் வழித்தடம் இல்லை\n"
+
+#: src/routetoggle.py.in:293
+msgid "Updated {n} route(s).\n"
+msgstr "{n} வழித்தடம்(கள்) புதுப்பிக்கப்பட்டன.\n"
+
+#: src/routetoggle.py.in:296
+msgid "routetoggle: unknown command: {cmd}\n"
+msgstr "routetoggle: அறியாத கட்டளை: {cmd}\n"
+
+#: src/routetoggle.py.in:380
 #, python-brace-format
 msgid "Loaded {n} route(s)."
 msgstr "{n} வழித்தடம்(கள்) ஏற்றப்பட்டன."
 
-#: src/routetoggle.py:237
-msgid "routetoggle — toggle routing entries"
-msgstr "routetoggle — வழித்தட உள்ளீடுகளை மாற்று"
+#: src/routetoggle.py.in:401
+#, python-brace-format
+msgid "routetoggle ({fam}) — sort:{sort}"
+msgstr "routetoggle ({fam}) — வரிசை:{sort}"
 
-#: src/routetoggle.py:238
+#: src/routetoggle.py.in:404
 #, python-brace-format
 msgid "mask: {path}"
 msgstr "முகமூடி: {path}"
 
-#: src/routetoggle.py:259
+#: src/routetoggle.py.in:425
 msgid "(no routes)"
 msgstr "(வழித்தடங்கள் இல்லை)"
 
-#: src/routetoggle.py:281
-msgid "↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
-msgstr "↑↓/jk  g/G  Space மாற்று  m மெட்ரிக்  / cidr  [] முன்னொட்டு  r புதுப்பி  q வெளியேறு"
+#: src/routetoggle.py.in:447
+msgid "↑↓/jk Space toggle  m metric  / cidr  [] pfx  s filter  o/O sort  a add  e edit  d del  r ref  q quit"
+msgstr "↑↓/jk Space மாற்று  m மெட்ரிக்  / cidr  [] pfx  s வடி  o/O வரிசை  a சேர்  e திருத்து  d நீக்கு  r புது  q வெளி"
 
-#: src/routetoggle.py:318
+#: src/routetoggle.py.in:484
 msgid "Refreshed."
 msgstr "புதுப்பிக்கப்பட்டது."
 
-#: src/routetoggle.py:323
+#: src/routetoggle.py.in:489
 msgid "Genmask display: CIDR (/24)."
 msgstr "ஜென்மாஸ்க் காட்சி: CIDR (/24)."
 
-#: src/routetoggle.py:325
+#: src/routetoggle.py.in:491
 msgid "Genmask display: dotted (255.255.255.0)."
 msgstr "ஜென்மாஸ்க் காட்சி: புள்ளிவடிவம் (255.255.255.0)."
 
-#: src/routetoggle.py:335
+#: src/routetoggle.py.in:496
+msgid "Filter: "
+msgstr "வடிகட்டி: "
+
+#: src/routetoggle.py.in:501
+#, python-brace-format
+msgid "Filter: {q}"
+msgstr "வடிகட்டி: {q}"
+
+#: src/routetoggle.py.in:503
+msgid "Filter cleared."
+msgstr "வடிகட்டி நீக்கப்பட்டது."
+
+#: src/routetoggle.py.in:509
+#, python-brace-format
+msgid "Sort by {key}."
+msgstr "{key} படி வரிசை."
+
+#: src/routetoggle.py.in:514
+msgid "Sort order reversed."
+msgstr "வரிசை தலைகீழானது."
+
+#: src/routetoggle.py.in:519
+msgid "Add route (dest[/pfx] [gw G] [metric M] [dev I]): "
+msgstr "வழித்தடம் சேர் (dest[/pfx] [gw G] [metric M] [dev I]): "
+
+#: src/routetoggle.py.in:522
+msgid "Add route cancelled."
+msgstr "வழித்தடம் சேர்ப்பு ரத்து."
+
+#: src/routetoggle.py.in:530
+#, python-brace-format
+msgid "Added route {dest}."
+msgstr "வழித்தடம் {dest} சேர்க்கப்பட்டது."
+
+#: src/routetoggle.py.in:540
+msgid "Gateway Iface: "
+msgstr "நுழைவாயில் இடைமுகம்: "
+
+#: src/routetoggle.py.in:542 src/routetoggle.py.in:547
+msgid "Edit cancelled."
+msgstr "திருத்தம் ரத்து."
+
+#: src/routetoggle.py.in:562
+#, python-brace-format
+msgid "Updated route {dest}."
+msgstr "வழித்தடம் {dest} புதுப்பிக்கப்பட்டது."
+
+#: src/routetoggle.py.in:576
+#, python-brace-format
+msgid "Delete active route {dest} without masking? [y/N]: "
+msgstr "முகமூடி இல்லாமல் {dest} வழித்தடத்தை நீக்கவா? [y/N]: "
+
+#: src/routetoggle.py.in:581
+msgid "Delete cancelled."
+msgstr "நீக்கம் ரத்து."
+
+#: src/routetoggle.py.in:592
+#, python-brace-format
+msgid "Deleted route {dest}."
+msgstr "வழித்தடம் {dest} நீக்கப்பட்டது."
+
+#: src/routetoggle.py.in:602
+msgid "Metric: "
+msgstr "மெட்ரிக்: "
+
+#: src/routetoggle.py.in:605
 msgid "Metric edit cancelled."
 msgstr "மெட்ரிக் திருத்தம் ரத்து."
 
-#: src/routetoggle.py:339
-msgid "Invalid metric."
-msgstr "தவறான மெட்ரிக்."
-
-#: src/routetoggle.py:347
+#: src/routetoggle.py.in:618
 #, python-brace-format
 msgid "Metric set to {metric}."
 msgstr "மெட்ரிக் {metric} ஆக அமைக்கப்பட்டது."
 
-#: src/routetoggle.py:360
+#: src/routetoggle.py.in:630
 msgid "Cannot shift genmask."
 msgstr "ஜென்மாஸ்கை நகர்த்த முடியாது."
 
-#: src/routetoggle.py:368
+#: src/routetoggle.py.in:644
 #, python-brace-format
 msgid "Genmask {mask}."
 msgstr "ஜென்மாஸ்க் {mask}."
 
-#: src/routetoggle.py:382
+#: src/routetoggle.py.in:665
 msgid "disabled"
 msgstr "முடக்கப்பட்டது"
 
-#: src/routetoggle.py:382
+#: src/routetoggle.py.in:665
 msgid "enabled"
 msgstr "இயக்கப்பட்டது"
 
-#: src/routetoggle.py:385
+#: src/routetoggle.py.in:667
 #, python-brace-format
 msgid "Route {dest} {action}."
 msgstr "வழித்தடம் {dest} {action}."
 
-#: src/routetoggle.py:411
+#: src/routetoggle.py.in:695
 #, python-brace-format
 msgid "{prog}: a terminal is required for the TUI (stdin/stdout must be a tty)"
 msgstr "{prog}: TUI-க்கு முனையம் தேவை (stdin/stdout tty ஆக இருக்க வேண்டும்)"
+
+#~ msgid "routetoggle — toggle routing entries"
+#~ msgstr "routetoggle — வழித்தட உள்ளீடுகளை மாற்று"
+
+#~ msgid "Invalid metric."
+#~ msgstr "தவறான மெட்ரிக்."
