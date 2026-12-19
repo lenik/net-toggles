@@ -9,31 +9,45 @@ v{project-version}, {project-year}
 
 == Name
 
-routetoggle - concatenate files to standard output
+routetoggle - enable or disable routing-table entries (ncurses TUI)
 
 == Synopsis
 
-*routetoggle* [_OPTION_]... [_FILE_]...
+*routetoggle* [_OPTION_]...
 
 == Description
 
-Copy each _FILE_ to standard output in order.
-If _FILE_ is a single dash (*-*), read standard input at that position.
-If no _FILE_ is given, read standard input once.
+*routetoggle* shows the kernel IP routing table in an ncurses text UI and lets
+you toggle individual entries on or off.
 
-*routetoggle* is similar in spirit to *cat*(1): it writes the concatenation of
-inputs to standard output.
+The Linux routing table cannot disable a route in place; a disabled route must
+be deleted. *routetoggle* stores disabled entries in a mask file (default
+*/etc/route.mask*) and restores them with *route add* when re-enabled.
+
+Display options *-n*, *-e*, *-F*, and *-C* are forwarded to *route*(8).
 
 == Options
 
-*-v, --verbose*::
-  Print each file name (or ``standard input`` for *-*) to standard error
-  before copying that input.
-  Repeat for more verbose logging.
+*-n, --numeric*::
+  Show numerical addresses (passed to *route*).
+  If omitted, *routetoggle* still adds *-n* for stable TUI columns.
 
-*-q, --quiet*::
-  Suppress messages that would be printed by *--verbose*.
-  If both *--verbose* and *--quiet* are given, *--quiet* wins.
+*-e, --extend*::
+  Use netstat-style display (*route -e*).
+  Pass twice (or use *-ee* via two *-e* flags) for the long *-ee* form.
+
+*-F, --fib*::
+  Operate on the FIB routing table (passed to *route*; this is the default).
+
+*-C, --cache*::
+  Operate on the routing cache (passed to *route*).
+
+*-m, --mask-file* _FILE_::
+  Path of the mask file that holds disabled routes.
+  Default: */etc/route.mask*.
+
+*-v, --verbose*::
+  Print selected *route* options and mask path to standard error.
 
 *-h, --help*::
   Print a usage summary and exit successfully.
@@ -41,13 +55,62 @@ inputs to standard output.
 *--version*::
   Print version and license information and exit successfully.
 
+== Keys
+
+Keys follow common *less*(1) / *top*(1) habits where practical.
+
+*↑* / *↓* or *k* / *j*::
+  Move the selection.
+
+*g* / *G*::
+  Jump to the first / last entry.
+
+*b* / *f* or *PgUp* / *PgDn*::
+  Page up / page down.
+
+*Space* or *Enter*::
+  Toggle the selected route (delete + mask, or add + unmask).
+  The row stays in place after disable/enable.
+
+*m*::
+  Edit the metric of the selected route.
+
+*/*::
+  Toggle genmask display between dotted form (*255.255.255.0*) and CIDR (* /24*).
+
+*[* / *]*::
+  Shift the genmask prefix left/right by one bit (* /24* → * /23* or * /25*).
+
+*r*::
+  Reload the table and mask file.
+
+*q* or *Esc*::
+  Quit.
+
+== Files
+
+*/etc/route.mask*::
+  Default mask file. Lines are tab-separated fields:
+  Destination, Gateway, Genmask, Flags, Metric, Iface.
+  Lines starting with *#* are comments.
+
 == Exit status
 
 *0*::
   Success.
 
 *1*::
-  An error occurred (invalid options, unreadable file, or I/O error).
+  An error occurred (invalid options, *route* failure, or TUI error).
+
+== Notes
+
+Changing the routing table normally requires root privileges.
+Writing */etc/route.mask* also requires appropriate permissions; use
+*--mask-file* under a writable path when testing as a non-root user.
+
+== See also
+
+*route*(8), *netstat*(8), *ip-route*(8)
 
 == Author
 

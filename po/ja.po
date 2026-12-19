@@ -2,80 +2,192 @@ msgid ""
 msgstr ""
 "Project-Id-Version: routetoggle\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 22:31+0800\n"
+"POT-Creation-Date: 2026-10-11 12:32+0800\n"
 "Language: ja\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/routetoggle.c:32
+#: src/routetoggle.py:33
 msgid ""
-"Usage: routetoggle [OPTION]... [FILE]...\n"
-"Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
-"read standard input.\n"
+"Usage: routetoggle [OPTION]...\n"
+"Toggle routing-table entries on or off. Disabled routes are stored in a\n"
+"mask file (default /etc/route.mask) because the kernel table cannot\n"
+"disable a route without deleting it.\n"
 msgstr ""
-"使い方: routetoggle [OPTION]... [FILE]...\n"
-"FILE を連結して標準出力へ出力します。FILE がない場合、または FILE が - の場合"
-"は、\n"
-"標準入力を読み取ります。\n"
+"使い方: routetoggle [オプション]...\n"
+"ルーティングテーブルの項目を有効/無効にします。無効化した経路は\n"
+"マスクファイル（既定 /etc/route.mask）に保存されます。カーネルの\n"
+"テーブルは削除せずに経路を無効化できないためです。\n"
 
-#: src/routetoggle.c:38
-msgid "repeat for more verbose loggings\n"
-msgstr "さらに詳細なログを出すには繰り返して指定\n"
+#: src/routetoggle.py:40
+msgid "Options passed through to route(8):\n"
+msgstr "route(8) に渡すオプション:\n"
 
-#: src/routetoggle.c:40
-msgid "show less logging messages\n"
-msgstr "ログメッセージを少なく表示\n"
+#: src/routetoggle.py:42
+msgid "show numerical addresses\n"
+msgstr "数値アドレスを表示する\n"
 
-#: src/routetoggle.c:42
+#: src/routetoggle.py:44
+msgid "use netstat-style display (-e); repeat for -ee\n"
+msgstr "netstat 形式で表示 (-e); 繰り返すと -ee\n"
+
+#: src/routetoggle.py:46
+msgid "operate on the FIB routing table (default)\n"
+msgstr "FIB ルーティングテーブルを操作する（既定）\n"
+
+#: src/routetoggle.py:48
+msgid "operate on the routing cache\n"
+msgstr "ルーティングキャッシュを操作する\n"
+
+#: src/routetoggle.py:51
+#, python-brace-format
+msgid "file for disabled routes (default: {path})\n"
+msgstr "無効化した経路のファイル（既定: {path}）\n"
+
+#: src/routetoggle.py:53
+msgid "repeat for more verbose logging\n"
+msgstr "繰り返すとより詳しいログ\n"
+
+#: src/routetoggle.py:55
 msgid "display this help and exit\n"
 msgstr "このヘルプを表示して終了\n"
 
-#: src/routetoggle.c:44
+#: src/routetoggle.py:57
 msgid "output version information and exit\n"
 msgstr "バージョン情報を表示して終了\n"
 
-#: src/routetoggle.c:46
-#, fuzzy, c-format
-msgid "Report bugs to: <%s>\n"
-msgstr "不具合報告先: <%s>\n"
+#: src/routetoggle.py:61
+msgid ""
+"In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
+"  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
+msgstr "TUI: ↑↓/jk 移動、g/G 先頭/末尾、Space/Enter 切替、\n  m メトリック、/ CIDR↔ドット、[/] プレフィックス移動、r 再読込、q 終了。\n"
 
-#: src/routetoggle.c:54
-#, c-format
-msgid "hello, world!\n"
-msgstr ""
+#: src/routetoggle.py:66
+#, python-brace-format
+msgid "Report bugs to: <{email}>\n"
+msgstr "バグ報告先: <{email}>\n"
 
-#: src/routetoggle.c:81
-#, fuzzy, c-format
-msgid "Copyright (C) %d %s\n"
-msgstr "Copyright (C) %d %s\n"
+#: src/routetoggle.py:71
+#, python-brace-format
+msgid "Copyright (C) {year} {author}\n"
+msgstr "著作権 (C) {year} {author}\n"
 
-#: src/routetoggle.c:82
+#: src/routetoggle.py:72
 msgid ""
 "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr ""
 "ライセンス AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/routetoggle.c:84
+#: src/routetoggle.py:73
 msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr "これはフリーソフトウェアです。自由に改変および再配布できます。\n"
+msgstr "これはフリーソフトウェアです。変更および再配布が自由にできます。\n"
 
-#: src/routetoggle.c:86
+#: src/routetoggle.py:74
 msgid "This project opposes AI exploitation and AI hegemony.\n"
-msgstr "このプロジェクトは AI 搾取と AI 覇権に反対します。\n"
+msgstr "本プロジェクトは AI による搾取と AI 覇権に反対します。\n"
 
-#: src/routetoggle.c:87
+#: src/routetoggle.py:77
 msgid ""
 "This project rejects mindless MIT-style licensing and politically naive BSD-"
 "style licensing.\n"
 msgstr ""
-"このプロジェクトは無批判な MIT 型ライセンスと政治的に愚かな BSD 型ライセンス"
-"に反対します。\n"
+"本プロジェクトは無思慮な MIT 系ライセンスと政治的にナイーブな BSD 系ライセン"
+"スを拒否します。\n"
 
-#: src/routetoggle.c:90
+#: src/routetoggle.py:81
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
-msgstr "法の許す範囲で一切の保証はありません。\n"
+msgstr "法律で認められる範囲で、一切の保証はありません。\n"
 
-#: src/lib.c:49
-#, c-format
-msgid "%s: write error\n"
+#: src/routetoggle.py:130
+#, python-brace-format
+msgid "routetoggle: option requires an argument: {opt}"
+msgstr "routetoggle: オプションには引数が必要です: {opt}"
+
+#: src/routetoggle.py:139
+#, python-brace-format
+msgid "routetoggle: unrecognized option: {opt}"
+msgstr "routetoggle: 認識できないオプション: {opt}"
+
+#: src/routetoggle.py:140
+msgid "Try 'routetoggle --help' for more information."
+msgstr "詳細は 'routetoggle --help' を参照してください。"
+
+#: src/routetoggle.py:173
+msgid "Metric: "
+msgstr "メトリック: "
+
+#: src/routetoggle.py:223
+#, python-brace-format
+msgid "Loaded {n} route(s)."
+msgstr "{n} 件の経路を読み込みました。"
+
+#: src/routetoggle.py:237
+msgid "routetoggle — toggle routing entries"
+msgstr "routetoggle — 経路エントリの切替"
+
+#: src/routetoggle.py:238
+#, python-brace-format
+msgid "mask: {path}"
+msgstr "マスク: {path}"
+
+#: src/routetoggle.py:259
+msgid "(no routes)"
+msgstr "(経路なし)"
+
+#: src/routetoggle.py:281
+msgid ""
+"↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
+msgstr "↑↓/jk  g/G  Space 切替  m メトリック  / cidr  [] プレフィックス  r 再読込  q 終了"
+
+#: src/routetoggle.py:318
+msgid "Refreshed."
+msgstr "再読み込みしました。"
+
+#: src/routetoggle.py:323
+msgid "Genmask display: CIDR (/24)."
+msgstr "ネットマスク表示: CIDR (/24)。"
+
+#: src/routetoggle.py:325
+msgid "Genmask display: dotted (255.255.255.0)."
+msgstr "ネットマスク表示: ドット形式 (255.255.255.0)。"
+
+#: src/routetoggle.py:335
+msgid "Metric edit cancelled."
+msgstr "メトリック編集を取り消しました。"
+
+#: src/routetoggle.py:339
+msgid "Invalid metric."
+msgstr "無効なメトリックです。"
+
+#: src/routetoggle.py:347
+#, python-brace-format
+msgid "Metric set to {metric}."
+msgstr "メトリックを {metric} に設定しました。"
+
+#: src/routetoggle.py:360
+msgid "Cannot shift genmask."
+msgstr "ネットマスクをシフトできません。"
+
+#: src/routetoggle.py:368
+#, python-brace-format
+msgid "Genmask {mask}."
+msgstr "ネットマスク {mask}。"
+
+#: src/routetoggle.py:382
+msgid "disabled"
+msgstr "無効"
+
+#: src/routetoggle.py:382
+msgid "enabled"
+msgstr "有効"
+
+#: src/routetoggle.py:385
+#, python-brace-format
+msgid "Route {dest} {action}."
+msgstr "経路 {dest} を{action}にしました。"
+
+#: src/routetoggle.py:411
+#, python-brace-format
+msgid "{prog}: a terminal is required for the TUI (stdin/stdout must be a tty)"
 msgstr ""
+"{prog}: TUI には端末が必要です（stdin/stdout は tty である必要があります）"

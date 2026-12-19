@@ -1,35 +1,47 @@
 # net-toggles
 
-`net-toggles` 是一个 Python + Meson 命令行应用项目模板。  
-`routetoggle` 是此模板中的一个**示例应用**；同一仓库中可以继续添加更多应用。
+`net-toggles` 是一组基于 Python + Meson 的网络开关小工具。
+当前提供 **`routetoggle`**：用 ncurses TUI 启用/禁用路由表条目。
 
-## 仓库结构
+## 仓库布局
 
-- `src/` - Python 源码（示例 `routetoggle.py` 与共享辅助模块 `commons.py`）
+- `src/` - Python 源码（`routetoggle.py` 与辅助模块 `commons.py`）
 - `tests/` - Python 单元测试（`unittest`）
 - `debian/` - Debian 打包元数据
-- `po/` - gettext 翻译目录
-- `man/` - AsciiDoc man 页源文件（`man/*.adoc`）
+- `po/` - gettext 消息目录
+- `man/` - AsciiDoc 手册页源文件（`man/*.adoc`）
 - `meson.build` - 安装、测试与辅助目标
 
-## 示例应用：`routetoggle`
+## `routetoggle`
 
-`routetoggle` 是一个类似 `cat` 的工具：
+逐条开关内核 IP 路由表中的路由。路由表本身无法“禁用”某条路由，只能删除；
+因此被禁用的条目会暂存到掩码文件（默认 `/etc/route.mask`），重新启用时再
+通过 `route add` 写回。
 
 ```bash
-routetoggle [OPTION]... [FILE]...
+sudo routetoggle [选项]...
 ```
 
-- 如果未提供 `FILE`，则从 `stdin` 读取。
-- 如果某个 `FILE` 为 `-`，则在该位置从 `stdin` 读取。
-- 输出写入 `stdout`。
+传给 `route`(8) 的选项：
 
-支持的选项：
+- `-n`, `--numeric` — 显示数字地址
+- `-e`, `--extend` — netstat 风格显示（`-e`；两次 → `-ee`）
+- `-F`, `--fib` — FIB 路由表（默认）
+- `-C`, `--cache` — 路由缓存
 
+其他选项：
+
+- `-m`, `--mask-file FILE` — 掩码文件路径（默认 `/etc/route.mask`）
 - `-v`, `--verbose`
-- `-q`, `--quiet`
 - `-h`, `--help`
 - `--version`
+
+TUI 按键（尽量贴近 less/top）：
+
+- `↑`/`↓` 或 `j`/`k` 移动；`g`/`G` 首/末行；`b`/`f` 翻页
+- `Space`/`Enter` 切换（禁用后尽量保持原位置）
+- `m` 改 metric；`/` 点分↔CIDR 显示；`[`/`]` 左右移动前缀长度
+- `r` 刷新；`q` 退出
 
 ## 构建与测试
 
@@ -39,7 +51,9 @@ routetoggle [OPTION]... [FILE]...
 sudo apt install meson ninja-build python3 gettext asciidoctor
 ```
 
-### 配置并构建
+运行时需要 **net-tools** 提供的 `route`（修改路由通常还需要 root）。
+
+### 配置与构建
 
 使用绝对构建目录 `/build`：
 
@@ -54,22 +68,21 @@ ninja -C /build
 meson test -C /build
 ```
 
-Meson 通过 `python3 -m unittest discover` 执行 `tests/test_*.py`。
+Meson 会对 `tests/test_*.py` 执行 `python3 -m unittest discover`。
 
-## i18n（gettext）
+## 国际化（gettext）
 
 `routetoggle` 使用 `po/` 下的 gettext 翻译文件（`*.po` 与生成的 `.mo` 文件）。
 
-NetToggles 风格建议 `po/LINGUAS` 至少包含：**ar bn de es fr hi id it ja ko pt ru sv
-ta te th tr ur vi zh_CN zh_TW**（英文为 msgid 源语言；`zh-cn`/`zh-tw` 对应
-`zh_CN`/`zh_TW`）。
+建议 `po/LINGUAS` 至少覆盖：**ar bn de es fr hi id it ja ko pt ru sv ta te th
+tr ur vi zh_CN zh_TW**（英文为 msgid 源；`zh-cn`/`zh-tw` 对应 `zh_CN`/`zh_TW`）。
 
-- 安装后运行时从系统 locale 目录加载翻译。
+- 安装后的运行时从系统 locale 目录加载翻译。
 - 开发态运行（`/build/routetoggle`）若存在 `/build/po`，会优先使用项目内翻译资源。
 
-### 同步翻译词条
+### 同步翻译目录
 
-使用 `posync` 从当前源码字符串同步词条：
+用 `posync` 根据当前源码字符串更新目录：
 
 ```bash
 ninja -C /build posync
@@ -77,8 +90,8 @@ ninja -C /build posync
 
 `posync` 会：
 
-- 为 `po/LINGUAS` 中每种语言补齐缺失消息
-- 移除源码中已不再使用的废弃消息
+- 按 `po/LINGUAS` 为各语言补齐缺失消息
+- 删除源码中已不再使用的过时消息
 
 ### 构建翻译文件
 
@@ -86,33 +99,33 @@ ninja -C /build posync
 ninja -C /build
 ```
 
-### 快速测试语言
+### 快速本地化测试
 
-建议优先使用 `LANGUAGE=<lang>`，在开发环境中选择更稳定：
+开发环境中建议用 `LANGUAGE=<lang>` 以便稳定选择 gettext 语言：
 
 ```bash
 LANGUAGE=ja /build/routetoggle -h
 LANGUAGE=zh_CN /build/routetoggle -h
 ```
 
-`LANG=<lang>.<encoding>` 是否生效取决于系统是否已生成对应 locale。
+`LANG=<lang>.<encoding>` 取决于系统是否已生成该 locale。
 
-## 安装 / 符号链接辅助命令
+## 安装 / 符号链接辅助
 
-常规安装：
+正常安装：
 
 ```bash
 meson install -C /build
 ```
 
-调试符号链接工作流（在已配置的安装前缀下）：
+调试用符号链接（在已配置的 prefix 下）：
 
 ```bash
 ninja -C /build install-symlinks
 ninja -C /build uninstall-symlinks
 ```
 
-## Debian 打包
+## Debian 包
 
 ```bash
 dpkg-buildpackage -us -uc
@@ -123,5 +136,6 @@ dpkg-buildpackage -us -uc
 Copyright (C) 2026 Lenik <net-toggles@bodz.net>
 
 采用 **AGPL-3.0-or-later** 许可。  
-本项目明确反对 AI 剥削与 AI 霸权，反对无脑 MIT 式许可证和政治愚蠢的 BSD 式许可证。  
-完整文本及项目补充条款见 `LICENSE`。
+本项目明确反对 AI 剥削与 AI 霸权，并拒绝无脑 MIT 式许可证和政治愚蠢的
+BSD 式许可证。  
+完整文本与补充条款见 `LICENSE`。

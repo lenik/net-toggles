@@ -2,80 +2,192 @@ msgid ""
 msgstr ""
 "Project-Id-Version: routetoggle\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 22:31+0800\n"
+"POT-Creation-Date: 2026-10-11 12:32+0800\n"
 "Language: it\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/routetoggle.c:32
+#: src/routetoggle.py:33
 msgid ""
-"Usage: routetoggle [OPTION]... [FILE]...\n"
-"Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
-"read standard input.\n"
+"Usage: routetoggle [OPTION]...\n"
+"Toggle routing-table entries on or off. Disabled routes are stored in a\n"
+"mask file (default /etc/route.mask) because the kernel table cannot\n"
+"disable a route without deleting it.\n"
 msgstr ""
-"Uso: routetoggle [OPTION]... [FILE]...\n"
-"Concatena i FILE sull'output standard. Senza FILE, o quando FILE e -,\n"
-"legge dallo standard input.\n"
+"Uso: routetoggle [OPZIONE]...\n"
+"Abilita o disabilita voci della tabella di routing. Le rotte\n"
+"disabilitate sono salvate in un file maschera (predefinito\n"
+"/etc/route.mask) perché il kernel non può disabilitare una rotta senza "
+"eliminarla.\n"
 
-#: src/routetoggle.c:38
-msgid "repeat for more verbose loggings\n"
-msgstr "ripeti per ottenere log piu verbosi\n"
+#: src/routetoggle.py:40
+msgid "Options passed through to route(8):\n"
+msgstr "Opzioni inoltrate a route(8):\n"
 
-#: src/routetoggle.c:40
-msgid "show less logging messages\n"
-msgstr "mostra meno messaggi di log\n"
+#: src/routetoggle.py:42
+msgid "show numerical addresses\n"
+msgstr "mostra indirizzi numerici\n"
 
-#: src/routetoggle.c:42
+#: src/routetoggle.py:44
+msgid "use netstat-style display (-e); repeat for -ee\n"
+msgstr "visualizzazione stile netstat (-e); ripetere per -ee\n"
+
+#: src/routetoggle.py:46
+msgid "operate on the FIB routing table (default)\n"
+msgstr "opera sulla tabella di routing FIB (predefinito)\n"
+
+#: src/routetoggle.py:48
+msgid "operate on the routing cache\n"
+msgstr "opera sulla cache di routing\n"
+
+#: src/routetoggle.py:51
+#, python-brace-format
+msgid "file for disabled routes (default: {path})\n"
+msgstr "file per le rotte disabilitate (predefinito: {path})\n"
+
+#: src/routetoggle.py:53
+msgid "repeat for more verbose logging\n"
+msgstr "ripetere per registrazioni più dettagliate\n"
+
+#: src/routetoggle.py:55
 msgid "display this help and exit\n"
-msgstr "mostra questo aiuto ed esce\n"
+msgstr "mostra questo aiuto ed esci\n"
 
-#: src/routetoggle.c:44
+#: src/routetoggle.py:57
 msgid "output version information and exit\n"
-msgstr "mostra le informazioni di versione ed esce\n"
+msgstr "mostra le informazioni di versione ed esci\n"
 
-#: src/routetoggle.c:46
-#, fuzzy, c-format
-msgid "Report bugs to: <%s>\n"
-msgstr "Segnala bug a: <%s>\n"
+#: src/routetoggle.py:61
+msgid ""
+"In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
+"  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
+msgstr "Nella TUI: ↑↓/jk sposta, g/G inizio/fine, Spazio/Invio attiva,\n  m metrica, / CIDR↔punteggiata, [/] sposta prefisso, r aggiorna, q esci.\n"
 
-#: src/routetoggle.c:54
-#, c-format
-msgid "hello, world!\n"
-msgstr ""
+#: src/routetoggle.py:66
+#, python-brace-format
+msgid "Report bugs to: <{email}>\n"
+msgstr "Segnalare i bug a: <{email}>\n"
 
-#: src/routetoggle.c:81
-#, fuzzy, c-format
-msgid "Copyright (C) %d %s\n"
-msgstr "Copyright (C) %d %s\n"
+#: src/routetoggle.py:71
+#, python-brace-format
+msgid "Copyright (C) {year} {author}\n"
+msgstr "Copyright (C) {year} {author}\n"
 
-#: src/routetoggle.c:82
+#: src/routetoggle.py:72
 msgid ""
 "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr ""
 "Licenza AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/routetoggle.c:84
+#: src/routetoggle.py:73
 msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr "Questo e software libero: puoi modificarlo e ridistribuirlo.\n"
+msgstr "Questo è software libero: potete modificarlo e redistribuirlo.\n"
 
-#: src/routetoggle.c:86
+#: src/routetoggle.py:74
 msgid "This project opposes AI exploitation and AI hegemony.\n"
-msgstr ""
-"Questo progetto si oppone allo sfruttamento dell'IA e all'egemonia dell'IA.\n"
+msgstr "Questo progetto si oppone allo sfruttamento e all’egemonia dell’IA.\n"
 
-#: src/routetoggle.c:87
+#: src/routetoggle.py:77
 msgid ""
 "This project rejects mindless MIT-style licensing and politically naive BSD-"
 "style licensing.\n"
 msgstr ""
-"Questo progetto rifiuta licenze in stile MIT acritiche e licenze in stile "
-"BSD politicamente ingenue.\n"
+"Questo progetto rifiuta le licenze MIT acritiche e le licenze BSD "
+"politicamente ingenue.\n"
 
-#: src/routetoggle.c:90
+#: src/routetoggle.py:81
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
-msgstr "NON c'e ALCUNA GARANZIA, nei limiti consentiti dalla legge.\n"
+msgstr "NON VI È ALCUNA GARANZIA, nei limiti consentiti dalla legge.\n"
 
-#: src/lib.c:49
-#, c-format
-msgid "%s: write error\n"
-msgstr ""
+#: src/routetoggle.py:130
+#, python-brace-format
+msgid "routetoggle: option requires an argument: {opt}"
+msgstr "routetoggle: l’opzione richiede un argomento: {opt}"
+
+#: src/routetoggle.py:139
+#, python-brace-format
+msgid "routetoggle: unrecognized option: {opt}"
+msgstr "routetoggle: opzione non riconosciuta: {opt}"
+
+#: src/routetoggle.py:140
+msgid "Try 'routetoggle --help' for more information."
+msgstr "Provare «routetoggle --help» per ulteriori informazioni."
+
+#: src/routetoggle.py:173
+msgid "Metric: "
+msgstr "Metrica: "
+
+#: src/routetoggle.py:223
+#, python-brace-format
+msgid "Loaded {n} route(s)."
+msgstr "Caricate {n} rotta/e."
+
+#: src/routetoggle.py:237
+msgid "routetoggle — toggle routing entries"
+msgstr "routetoggle — attiva/disattiva voci di routing"
+
+#: src/routetoggle.py:238
+#, python-brace-format
+msgid "mask: {path}"
+msgstr "maschera: {path}"
+
+#: src/routetoggle.py:259
+msgid "(no routes)"
+msgstr "(nessuna rotta)"
+
+#: src/routetoggle.py:281
+msgid ""
+"↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
+msgstr "↑↓/jk  g/G  Spazio attiva  m metrica  / cidr  [] prefisso  r aggiorna  q esci"
+
+#: src/routetoggle.py:318
+msgid "Refreshed."
+msgstr "Aggiornato."
+
+#: src/routetoggle.py:323
+msgid "Genmask display: CIDR (/24)."
+msgstr "Visualizzazione genmask: CIDR (/24)."
+
+#: src/routetoggle.py:325
+msgid "Genmask display: dotted (255.255.255.0)."
+msgstr "Visualizzazione genmask: punteggiata (255.255.255.0)."
+
+#: src/routetoggle.py:335
+msgid "Metric edit cancelled."
+msgstr "Modifica metrica annullata."
+
+#: src/routetoggle.py:339
+msgid "Invalid metric."
+msgstr "Metrica non valida."
+
+#: src/routetoggle.py:347
+#, python-brace-format
+msgid "Metric set to {metric}."
+msgstr "Metrica impostata a {metric}."
+
+#: src/routetoggle.py:360
+msgid "Cannot shift genmask."
+msgstr "Impossibile spostare il genmask."
+
+#: src/routetoggle.py:368
+#, python-brace-format
+msgid "Genmask {mask}."
+msgstr "Genmask {mask}."
+
+#: src/routetoggle.py:382
+msgid "disabled"
+msgstr "disabilitata"
+
+#: src/routetoggle.py:382
+msgid "enabled"
+msgstr "abilitata"
+
+#: src/routetoggle.py:385
+#, python-brace-format
+msgid "Route {dest} {action}."
+msgstr "Rotta {dest} {action}."
+
+#: src/routetoggle.py:411
+#, python-brace-format
+msgid "{prog}: a terminal is required for the TUI (stdin/stdout must be a tty)"
+msgstr "{prog}: la TUI richiede un terminale (stdin/stdout devono essere tty)"

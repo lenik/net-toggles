@@ -7,79 +7,197 @@ msgid ""
 msgstr ""
 "Project-Id-Version: net-toggles 3b1f339-dirty\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 22:31+0800\n"
+"POT-Creation-Date: 2026-10-11 12:32+0800\n"
 "PO-Revision-Date: 2026-04-24 22:31+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=ASCII\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: src/routetoggle.c:32
+#: src/routetoggle.py:33
 msgid ""
-"Usage: routetoggle [OPTION]... [FILE]...\n"
-"Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
-"read standard input.\n"
+"Usage: routetoggle [OPTION]...\n"
+"Toggle routing-table entries on or off. Disabled routes are stored in a\n"
+"mask file (default /etc/route.mask) because the kernel table cannot\n"
+"disable a route without deleting it.\n"
 msgstr ""
+"Использование: routetoggle [ПАРАМЕТР]...\n"
+"Включает или отключает записи таблицы маршрутизации. Отключённые\n"
+"маршруты сохраняются в файле маски (по умолчанию /etc/route.mask),\n"
+"так как ядро не может отключить маршрут, не удалив его.\n"
 
-#: src/routetoggle.c:38
-msgid "repeat for more verbose loggings\n"
-msgstr ""
+#: src/routetoggle.py:40
+msgid "Options passed through to route(8):\n"
+msgstr "Параметры, передаваемые в route(8):\n"
 
-#: src/routetoggle.c:40
-msgid "show less logging messages\n"
-msgstr ""
+#: src/routetoggle.py:42
+msgid "show numerical addresses\n"
+msgstr "показывать числовые адреса\n"
 
-#: src/routetoggle.c:42
+#: src/routetoggle.py:44
+msgid "use netstat-style display (-e); repeat for -ee\n"
+msgstr "вывод в стиле netstat (-e); повторите для -ee\n"
+
+#: src/routetoggle.py:46
+msgid "operate on the FIB routing table (default)\n"
+msgstr "работать с таблицей маршрутизации FIB (по умолчанию)\n"
+
+#: src/routetoggle.py:48
+msgid "operate on the routing cache\n"
+msgstr "работать с кэшем маршрутизации\n"
+
+#: src/routetoggle.py:51
+#, python-brace-format
+msgid "file for disabled routes (default: {path})\n"
+msgstr "файл отключённых маршрутов (по умолчанию: {path})\n"
+
+#: src/routetoggle.py:53
+msgid "repeat for more verbose logging\n"
+msgstr "повторите для более подробного журнала\n"
+
+#: src/routetoggle.py:55
 msgid "display this help and exit\n"
-msgstr ""
+msgstr "показать эту справку и выйти\n"
 
-#: src/routetoggle.c:44
+#: src/routetoggle.py:57
 msgid "output version information and exit\n"
-msgstr ""
+msgstr "вывести сведения о версии и выйти\n"
 
-#: src/routetoggle.c:46
-#, c-format
-msgid "Report bugs to: <%s>\n"
-msgstr ""
+#: src/routetoggle.py:61
+msgid ""
+"In the TUI: ↑↓/jk move, g/G top/bottom, Space/Enter toggle,\n"
+"  m metric, / CIDR↔dotted genmask, [/] shift prefix, r refresh, q quit.\n"
+msgstr "В TUI: ↑↓/jk перемещение, g/G начало/конец, Space/Enter переключение,\n  m метрика, / CIDR↔точечная, [/] сдвиг префикса, r обновить, q выход.\n"
 
-#: src/routetoggle.c:54
-#, c-format
-msgid "hello, world!\n"
-msgstr ""
+#: src/routetoggle.py:66
+#, python-brace-format
+msgid "Report bugs to: <{email}>\n"
+msgstr "Сообщать об ошибках: <{email}>\n"
 
-#: src/routetoggle.c:81
-#, c-format
-msgid "Copyright (C) %d %s\n"
-msgstr ""
+#: src/routetoggle.py:71
+#, python-brace-format
+msgid "Copyright (C) {year} {author}\n"
+msgstr "Авторские права (C) {year} {author}\n"
 
-#: src/routetoggle.c:82
+#: src/routetoggle.py:72
 msgid ""
 "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr ""
+"Лицензия AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/routetoggle.c:84
+#: src/routetoggle.py:73
 msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr ""
+msgstr "Это свободное ПО: вы можете изменять и распространять его.\n"
 
-#: src/routetoggle.c:86
+#: src/routetoggle.py:74
 msgid "This project opposes AI exploitation and AI hegemony.\n"
-msgstr ""
+msgstr "Этот проект выступает против эксплуатации ИИ и гегемонии ИИ.\n"
 
-#: src/routetoggle.c:87
+#: src/routetoggle.py:77
 msgid ""
 "This project rejects mindless MIT-style licensing and politically naive BSD-"
 "style licensing.\n"
 msgstr ""
+"Этот проект отвергает бездумное лицензирование в стиле MIT и политически "
+"наивное в стиле BSD.\n"
 
-#: src/routetoggle.c:90
+#: src/routetoggle.py:81
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
-msgstr ""
+msgstr "НИКАКИХ ГАРАНТИЙ, в пределах, допускаемых законом.\n"
 
-#: src/lib.c:49
-#, c-format
-msgid "%s: write error\n"
-msgstr ""
+#: src/routetoggle.py:130
+#, python-brace-format
+msgid "routetoggle: option requires an argument: {opt}"
+msgstr "routetoggle: параметру нужен аргумент: {opt}"
+
+#: src/routetoggle.py:139
+#, python-brace-format
+msgid "routetoggle: unrecognized option: {opt}"
+msgstr "routetoggle: неизвестный параметр: {opt}"
+
+#: src/routetoggle.py:140
+msgid "Try 'routetoggle --help' for more information."
+msgstr "Для справки попробуйте «routetoggle --help»."
+
+#: src/routetoggle.py:173
+msgid "Metric: "
+msgstr "Метрика: "
+
+#: src/routetoggle.py:223
+#, python-brace-format
+msgid "Loaded {n} route(s)."
+msgstr "Загружено маршрутов: {n}."
+
+#: src/routetoggle.py:237
+msgid "routetoggle — toggle routing entries"
+msgstr "routetoggle — переключение маршрутов"
+
+#: src/routetoggle.py:238
+#, python-brace-format
+msgid "mask: {path}"
+msgstr "маска: {path}"
+
+#: src/routetoggle.py:259
+msgid "(no routes)"
+msgstr "(нет маршрутов)"
+
+#: src/routetoggle.py:281
+msgid ""
+"↑↓/jk  g/G  Space toggle  m metric  / cidr  [] prefix  r refresh  q quit"
+msgstr "↑↓/jk  g/G  Space перекл.  m метрика  / cidr  [] префикс  r обновить  q выход"
+
+#: src/routetoggle.py:318
+msgid "Refreshed."
+msgstr "Обновлено."
+
+#: src/routetoggle.py:323
+msgid "Genmask display: CIDR (/24)."
+msgstr "Отображение маски: CIDR (/24)."
+
+#: src/routetoggle.py:325
+msgid "Genmask display: dotted (255.255.255.0)."
+msgstr "Отображение маски: точечная (255.255.255.0)."
+
+#: src/routetoggle.py:335
+msgid "Metric edit cancelled."
+msgstr "Изменение метрики отменено."
+
+#: src/routetoggle.py:339
+msgid "Invalid metric."
+msgstr "Недопустимая метрика."
+
+#: src/routetoggle.py:347
+#, python-brace-format
+msgid "Metric set to {metric}."
+msgstr "Метрика установлена в {metric}."
+
+#: src/routetoggle.py:360
+msgid "Cannot shift genmask."
+msgstr "Нельзя сдвинуть маску сети."
+
+#: src/routetoggle.py:368
+#, python-brace-format
+msgid "Genmask {mask}."
+msgstr "Маска {mask}."
+
+#: src/routetoggle.py:382
+msgid "disabled"
+msgstr "отключён"
+
+#: src/routetoggle.py:382
+msgid "enabled"
+msgstr "включён"
+
+#: src/routetoggle.py:385
+#, python-brace-format
+msgid "Route {dest} {action}."
+msgstr "Маршрут {dest} {action}."
+
+#: src/routetoggle.py:411
+#, python-brace-format
+msgid "{prog}: a terminal is required for the TUI (stdin/stdout must be a tty)"
+msgstr "{prog}: для TUI нужен терминал (stdin/stdout должны быть tty)"

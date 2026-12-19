@@ -1,3 +1,21 @@
+net-toggles (0.1.0) unstable; urgency=medium
+
+  * Replace cat-like example with routetoggle: ncurses TUI to
+    enable/disable routes via /etc/route.mask.
+  * Pass -n/-e/-F/-C through to route(8); -m/--mask-file defaults to
+    /etc/route.mask.
+  * Add ncurses TUI to toggle routes (Space/Enter); store disabled
+    entries in the mask file.
+  * Update man page, README, bash completion, Debian Depends (net-
+    tools), and translations.
+  * Keep route row position after disable/enable (order-preserving
+    merge).
+  * TUI: m edit metric, / toggle CIDR genmask, [/] shift prefix; g/G/b/f
+    navigation.
+  * Rename --eextend typo to --extend and add TODO.md.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sat, 10 Oct 2026 22:08:22 +0800
+
 net-toggles (0.0.1) unstable; urgency=medium
 
   * Initial release

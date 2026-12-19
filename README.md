@@ -1,35 +1,49 @@
 # net-toggles
 
-`net-toggles` is a Python + Meson project template for small command-line apps.
-`routetoggle` is one **example app** in this template; more apps can be added in the same repository.
+`net-toggles` is a small Python + Meson toolkit for network-related toggle utilities.
+It currently ships **`routetoggle`**, an ncurses TUI to enable/disable routing-table
+entries.
 
 ## Repository layout
 
-- `src/` - Python sources (`routetoggle.py` example app and `commons.py` shared helpers)
+- `src/` - Python sources (`routetoggle.py` and `commons.py` helpers)
 - `tests/` - Python unit tests (`unittest`)
 - `debian/` - Debian packaging metadata
 - `po/` - gettext message catalogs
 - `man/` - AsciiDoc man page sources (`man/*.adoc`)
 - `meson.build` - install rules, tests, and helper targets
 
-## Example app: `routetoggle`
+## `routetoggle`
 
-`routetoggle` is a cat-like utility:
+Toggle individual kernel routing-table entries on or off. Because the routing
+table cannot “disable” a route without deleting it, disabled entries are stored
+in a mask file (default `/etc/route.mask`) and restored with `route add` when
+re-enabled.
 
 ```bash
-routetoggle [OPTION]... [FILE]...
+sudo routetoggle [OPTION]...
 ```
 
-- If no `FILE` is provided, it reads from `stdin`.
-- If a `FILE` is `-`, it reads from `stdin` at that position.
-- Output is written to `stdout`.
+Options forwarded to `route`(8):
 
-Supported options:
+- `-n`, `--numeric` — numerical addresses
+- `-e`, `--extend` — netstat-style display (`-e`; twice → `-ee`)
+- `-F`, `--fib` — FIB table (default)
+- `-C`, `--cache` — routing cache
 
+Other options:
+
+- `-m`, `--mask-file FILE` — mask file path (default `/etc/route.mask`)
 - `-v`, `--verbose`
-- `-q`, `--quiet`
 - `-h`, `--help`
 - `--version`
+
+TUI keys (less/top-style where practical):
+
+- `↑`/`↓` or `j`/`k` move; `g`/`G` top/bottom; `b`/`f` page
+- `Space`/`Enter` toggle (row stays in place when disabled)
+- `m` edit metric; `/` toggle dotted↔CIDR genmask; `[`/`]` shift prefix
+- `r` refresh; `q` quit
 
 ## Build and test
 
@@ -38,6 +52,8 @@ Supported options:
 ```bash
 sudo apt install meson ninja-build python3 gettext asciidoctor
 ```
+
+Runtime needs `route` from **net-tools** (and usually root to change routes).
 
 ### Configure and build
 

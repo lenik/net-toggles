@@ -5,12 +5,17 @@ _routetoggle()
 	local cur prev words cword
 	_init_completion || return
 
+	case "$prev" in
+	-m|--mask-file)
+		_filedir
+		return
+		;;
+	esac
+
 	if [[ $cur == -* ]]; then
-		COMPREPLY=($(compgen -W '--verbose --quiet --help --version' -- "$cur"))
+		COMPREPLY=($(compgen -W '--numeric --extend --fib --cache --mask-file --verbose --help --version -n -e -F -C -m -v -h' -- "$cur"))
 		return
 	fi
-
-	_filedir
 }
 
 complete -F _routetoggle routetoggle
